@@ -557,7 +557,7 @@ const {
 } = React;
 
 // ---------- Brand tokens ----------
-const APP_VERSAO = "1.9.30";
+const APP_VERSAO = "1.9.31";
 const NOVIDADES_KEY = `ponte-hub-novidades-visto-v${APP_VERSAO}`;
 const APP_CHECK_URL = "https://raw.githubusercontent.com/PonteRepresentacoes/ponte-hub/main/index.html";
 const NAVY = "#0B1220";
@@ -3085,7 +3085,7 @@ function Sidebar({
 function PopupNovidades({
   onFechar
 }) {
-  const novidadesLista = ["Prat-K: tabela de preços atualizada (cotação 21/08: 441 preços novos, 128 itens novos, 136 itens fora da lista marcados como excluídos) e dois descontos por item no pedido e na edição do orçamento — comercial 16,04% e extra 15% — em cascata sobre o preço de tabela; os preços dos itens, o catálogo e o PDF já saem com os descontos.", "Condições de pagamento: dá para adicionar vários prazos de uma vez (ex.: 42/56/70/84/98); o que estiver digitado no campo ou no nome também entra ao salvar.", "Modelos prontos de orçamento no Novo pedido: escolha a marca e aparecem os modelos por segmento (Material de construção, Material elétrico, Home center, Restaurante, Supermercado, Bazar…). Crie com \"Criar modelos sugeridos\" (itens mais vendidos pelo histórico), pelo catálogo ou salvando os itens do pedido; um toque em \"Aplicar ao pedido\" preenche os itens.", "Catálogo com \"Adicionar\" no próprio cartão (quantidade − / + e botão), como no Vesh: dentro do pedido/orçamento soma o item na hora; em Produtos monta um orçamento em andamento com a barra \"Criar orçamento\", que abre o Novo pedido já como Orçamento com os itens.", "Produtos: ao clicar num cartão do catálogo, a edição do item abre na hora (no topo da tela) e, ao salvar ou cancelar, você volta ao catálogo na mesma posição em que estava.", "App de Vendas: o cartão voltou a se chamar \"Central de Pedidos\" (pedidos, espelho e NF).", "Botão \"← Voltar\" em todas as telas (barra no topo, junto com \"🏠 Início\"): volta para a tela anterior ou fecha o formulário aberto. Funciona também com o botão voltar do celular e Alt+←.", "App de Vendas agora abre direto na tela de Ferramentas (a Rotina de Hoje é o primeiro cartão).", "Botão \"🔄 Atualizar e baixar dados\" no menu (e na tela de login): envia o que estiver pendente, baixa todos os dados para uso offline, busca a versão mais nova do app e reinicia sozinho.", "Tela de login: olhinho para mostrar/ocultar o código de acesso.", "App de Vendas redesenhado: Rotina de Hoje com contadores no topo, cartões enxutos e botões de ligar e WhatsApp direto no cliente; Ferramentas em grade de 2 colunas, agrupadas por uso.", "Modo offline: o Hub abre e funciona sem internet (consulta, orçamentos, pedidos). As alterações ficam salvas no aparelho e sincronizam sozinhas quando a rede volta; um aviso no canto mostra o estado. Abra o Hub uma vez com internet em cada aparelho para habilitar.", "Importação de planilha de preços reconhece listas com colunas \"Item\", \"Preço\", \"Lote Mult.\" e \"Linha\" (Prat-K); quando a planilha tem uma só coluna de preço, ela vira o preço de venda dos produtos novos.", "Kalipso: o frete só fica CIF a partir de R$ 7.000,00; abaixo disso o pedido/orçamento fica FOB automaticamente (você ainda pode trocar na mão no novo pedido). Vale também ao editar o orçamento.", "Importação por cotação em PDF: o preço da cotação agora vira o preço de venda dos produtos novos (e dos existentes que estavam sem preço); produto que já tem preço de venda só ganha a nova tabela.", "Importação de preços da fábrica agora aceita cotação em PDF (Kalipso, Taschibra e Goedert/Nobre): lê só os itens (código, descrição e preço), ignora o cliente e já liga ao produto existente pelo código, referência ou nome.", "Kalipso: orçamento (PDF) com quadro \"Condições Comerciais\" (pagamento, validade, frete CIF/FOB, transportadora e redespacho) e \"Observações Gerais\". Novos campos Redespacho e Validade da proposta no pedido, no orçamento e na edição.", "Kalipso: o campo \"Observação para o cliente\" já vem preenchido com o pedido mínimo para Roraima (R$ 2.000,00, despacho em SP para a transportadora do cliente) e o frete CIF a partir de R$ 7.000,00; também sai no PDF do orçamento.", "Catálogo do orçamento redesenhado (cabeçalho, cartões grandes com foto, total em destaque) e botões \"Catálogo\" e \"Catálogo s/ preço\" direto no cartão do orçamento, sem abrir a edição.", "Orçamento e pedido: \"Condição de pagamento\" agora é uma lista com os prazos da representada (Kalipso: 16 prazos), em vez de campo de digitação.", "PDF do orçamento (e catálogo do orçamento) agora traz a foto de cada produto.", "Orçamentos: botão \"Gerar orçamento\" (PDF com preços) e \"Sem preço\" direto no cartão do orçamento, sem precisar abrir a edição.", "Catálogo agrupado por linha (Kalipso: Jaguar, Leopardo, Kronos, Tatex, Nitrili-Ka…): títulos por linha e filtro \"Linha\" no catálogo do pedido e em Produtos.", "Catálogo do pedido: filtra pelo que for digitado no campo Produto (código, nome, marca, referência, código de barras ou C.A.), Enter abre o catálogo, cada item mostra quantidade mínima e caixa master e o preço da tabela escolhida. Quantidade no pedido agora segue o múltiplo mínimo do item.", "Busca de imagens do produto: a foto escolhida fica guardada no Cloudinary (não depende mais do site de origem).", "Pedido Kalipso: a tabela de preço é escolhida pela classificação do cliente (Premium −7%, Standard −5%, Basic/novo com faixas de comissão 7% a 3%) e mostra a comissão.", "Cadastro de produto: busca de imagens na web, campo de endereço da imagem, abrir busca do Google e enviar do aparelho.", "Óculos Kalipso agora com foto da cor da lente (amarela, cinza, incolor, verde, AF, espelhada).", "Fotos Kalipso corrigidas por cor e tamanho (luvas, óculos Ibiza/Cancun, coletes, cones, etc.) usando as fotos do site da Kalipso.", "PDF do orçamento agora traz CNPJ, inscrição estadual e endereço completo do cliente.", "Botão \"Atualizar Fotos\" na seção Produtos — aparece ao filtrar uma representada com fotos mapeadas (somente master).", "Aviso automático de nova versão — banner aparece quando há atualização disponível no servidor.", "Importação de tabelas aprimorada — captura Un, Qtd. mínima, C.A., Família e Referência (Estruturado) da Kalipso.", "Bug corrigido — coluna Embalagem agora mostra a unidade real (PC, PR…) em vez de \"Caixa master\".", "Tabela de produtos — colunas Qtd. Mínima, Caixa Master e Referência adicionadas à visualização padrão.", "Reordenação e exclusão de clientes — arraste para reorganizar a lista, estilo Canva."];
+  const novidadesLista = ["Importar cotação do cliente: no Novo pedido > Itens, o botão \"📥 Importar cotação do cliente\" lê o PDF/Excel que o cliente mandou (com ou sem preço), reconhece os itens pelo código, mostra a conferência (quantidades fora do lote, itens não encontrados) e monta o orçamento com os preços da tabela e os descontos por item. Identifica o cliente e o nº da cotação quando estiverem no arquivo.", "Prat-K: tabela de preços atualizada (cotação 21/08: 441 preços novos, 128 itens novos, 136 itens fora da lista marcados como excluídos) e dois descontos por item no pedido e na edição do orçamento — comercial 16,04% e extra 15% — em cascata sobre o preço de tabela; os preços dos itens, o catálogo e o PDF já saem com os descontos.", "Condições de pagamento: dá para adicionar vários prazos de uma vez (ex.: 42/56/70/84/98); o que estiver digitado no campo ou no nome também entra ao salvar.", "Modelos prontos de orçamento no Novo pedido: escolha a marca e aparecem os modelos por segmento (Material de construção, Material elétrico, Home center, Restaurante, Supermercado, Bazar…). Crie com \"Criar modelos sugeridos\" (itens mais vendidos pelo histórico), pelo catálogo ou salvando os itens do pedido; um toque em \"Aplicar ao pedido\" preenche os itens.", "Catálogo com \"Adicionar\" no próprio cartão (quantidade − / + e botão), como no Vesh: dentro do pedido/orçamento soma o item na hora; em Produtos monta um orçamento em andamento com a barra \"Criar orçamento\", que abre o Novo pedido já como Orçamento com os itens.", "Produtos: ao clicar num cartão do catálogo, a edição do item abre na hora (no topo da tela) e, ao salvar ou cancelar, você volta ao catálogo na mesma posição em que estava.", "App de Vendas: o cartão voltou a se chamar \"Central de Pedidos\" (pedidos, espelho e NF).", "Botão \"← Voltar\" em todas as telas (barra no topo, junto com \"🏠 Início\"): volta para a tela anterior ou fecha o formulário aberto. Funciona também com o botão voltar do celular e Alt+←.", "App de Vendas agora abre direto na tela de Ferramentas (a Rotina de Hoje é o primeiro cartão).", "Botão \"🔄 Atualizar e baixar dados\" no menu (e na tela de login): envia o que estiver pendente, baixa todos os dados para uso offline, busca a versão mais nova do app e reinicia sozinho.", "Tela de login: olhinho para mostrar/ocultar o código de acesso.", "App de Vendas redesenhado: Rotina de Hoje com contadores no topo, cartões enxutos e botões de ligar e WhatsApp direto no cliente; Ferramentas em grade de 2 colunas, agrupadas por uso.", "Modo offline: o Hub abre e funciona sem internet (consulta, orçamentos, pedidos). As alterações ficam salvas no aparelho e sincronizam sozinhas quando a rede volta; um aviso no canto mostra o estado. Abra o Hub uma vez com internet em cada aparelho para habilitar.", "Importação de planilha de preços reconhece listas com colunas \"Item\", \"Preço\", \"Lote Mult.\" e \"Linha\" (Prat-K); quando a planilha tem uma só coluna de preço, ela vira o preço de venda dos produtos novos.", "Kalipso: o frete só fica CIF a partir de R$ 7.000,00; abaixo disso o pedido/orçamento fica FOB automaticamente (você ainda pode trocar na mão no novo pedido). Vale também ao editar o orçamento.", "Importação por cotação em PDF: o preço da cotação agora vira o preço de venda dos produtos novos (e dos existentes que estavam sem preço); produto que já tem preço de venda só ganha a nova tabela.", "Importação de preços da fábrica agora aceita cotação em PDF (Kalipso, Taschibra e Goedert/Nobre): lê só os itens (código, descrição e preço), ignora o cliente e já liga ao produto existente pelo código, referência ou nome.", "Kalipso: orçamento (PDF) com quadro \"Condições Comerciais\" (pagamento, validade, frete CIF/FOB, transportadora e redespacho) e \"Observações Gerais\". Novos campos Redespacho e Validade da proposta no pedido, no orçamento e na edição.", "Kalipso: o campo \"Observação para o cliente\" já vem preenchido com o pedido mínimo para Roraima (R$ 2.000,00, despacho em SP para a transportadora do cliente) e o frete CIF a partir de R$ 7.000,00; também sai no PDF do orçamento.", "Catálogo do orçamento redesenhado (cabeçalho, cartões grandes com foto, total em destaque) e botões \"Catálogo\" e \"Catálogo s/ preço\" direto no cartão do orçamento, sem abrir a edição.", "Orçamento e pedido: \"Condição de pagamento\" agora é uma lista com os prazos da representada (Kalipso: 16 prazos), em vez de campo de digitação.", "PDF do orçamento (e catálogo do orçamento) agora traz a foto de cada produto.", "Orçamentos: botão \"Gerar orçamento\" (PDF com preços) e \"Sem preço\" direto no cartão do orçamento, sem precisar abrir a edição.", "Catálogo agrupado por linha (Kalipso: Jaguar, Leopardo, Kronos, Tatex, Nitrili-Ka…): títulos por linha e filtro \"Linha\" no catálogo do pedido e em Produtos.", "Catálogo do pedido: filtra pelo que for digitado no campo Produto (código, nome, marca, referência, código de barras ou C.A.), Enter abre o catálogo, cada item mostra quantidade mínima e caixa master e o preço da tabela escolhida. Quantidade no pedido agora segue o múltiplo mínimo do item.", "Busca de imagens do produto: a foto escolhida fica guardada no Cloudinary (não depende mais do site de origem).", "Pedido Kalipso: a tabela de preço é escolhida pela classificação do cliente (Premium −7%, Standard −5%, Basic/novo com faixas de comissão 7% a 3%) e mostra a comissão.", "Cadastro de produto: busca de imagens na web, campo de endereço da imagem, abrir busca do Google e enviar do aparelho.", "Óculos Kalipso agora com foto da cor da lente (amarela, cinza, incolor, verde, AF, espelhada).", "Fotos Kalipso corrigidas por cor e tamanho (luvas, óculos Ibiza/Cancun, coletes, cones, etc.) usando as fotos do site da Kalipso.", "PDF do orçamento agora traz CNPJ, inscrição estadual e endereço completo do cliente.", "Botão \"Atualizar Fotos\" na seção Produtos — aparece ao filtrar uma representada com fotos mapeadas (somente master).", "Aviso automático de nova versão — banner aparece quando há atualização disponível no servidor.", "Importação de tabelas aprimorada — captura Un, Qtd. mínima, C.A., Família e Referência (Estruturado) da Kalipso.", "Bug corrigido — coluna Embalagem agora mostra a unidade real (PC, PR…) em vez de \"Caixa master\".", "Tabela de produtos — colunas Qtd. Mínima, Caixa Master e Referência adicionadas à visualização padrão.", "Reordenação e exclusão de clientes — arraste para reorganizar a lista, estilo Canva."];
   return /*#__PURE__*/ /*#__PURE__*/React.createElement("div", {
     className: "fixed inset-0 flex items-end justify-center px-4 pb-6 pointer-events-none", style: { zIndex: 9999 }
   }, /*#__PURE__*/React.createElement("div", {
@@ -18445,6 +18445,112 @@ function maisVendidosDaMarca(rep, produtosDaRep, pedidos, clientes, segmento) {
     itens: r.slice(0, 12).map(e => ({ produtoId: e.prod.id, qtd: ajustarAoMultiplo(Math.round(e.qtd / Math.max(1, e.peds.size)) || 1, multiploMinimoDe(e.prod)) }))
   };
 }
+// ===== Importar cotação do cliente (PDF/Excel/CSV com código + quantidade, com ou sem preço) =====
+function chaveCodigoImport(v) { return String(v == null ? "" : v).toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^0+/, ""); }
+function numeroBRImport(v) {
+  const t = String(v == null ? "" : v).trim();
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) return Number(t.replace(/\./g, "").replace(",", "."));
+  if (/^\d+,\d+$/.test(t)) return Number(t.replace(",", "."));
+  if (/^\d+(\.\d+)?$/.test(t)) return Number(t);
+  return NaN;
+}
+function lerCotacaoDeLinhas(linhas, produtos, colQtd) {
+  const mapa = new Map();
+  produtos.forEach(pr => { const k = chaveCodigoImport(pr.codigo); if (k.length >= 4 && !mapa.has(k)) mapa.set(k, pr); });
+  const porProd = new Map(), naoAchados = [];
+  linhas.forEach(toks => {
+    if (!toks || !toks.length) return;
+    let ic = -1, prod = null;
+    for (let i = 0; i < toks.length; i++) { const k = chaveCodigoImport(toks[i]); if (k.length >= 4 && mapa.has(k)) { ic = i; prod = mapa.get(k); break; } }
+    const temQtdErp = toks.some(t => /^\d+,\d{3}$/.test(String(t)));
+    if (!prod) { if (temQtdErp) naoAchados.push(toks.join(" ")); return; }
+    let qtd = NaN, semQtd = false;
+    if (colQtd != null && colQtd >= 0) qtd = numeroBRImport(toks[colQtd]);
+    if (!(qtd > 0)) { const t = toks.slice(ic + 1).find(x => /^\d+,\d{3}$/.test(String(x))); if (t) qtd = numeroBRImport(t); }
+    if (!(qtd > 0)) { const ints = toks.slice(ic + 1).filter(x => /^\d+$/.test(String(x).trim())); if (ints.length) qtd = Number(ints[ints.length - 1]); }
+    if (!(qtd > 0)) { qtd = 1; semQtd = true; }
+    qtd = Math.round(qtd);
+    const ja = porProd.get(prod.id);
+    if (ja) { ja.qtd += qtd; ja.repetido = true; } else porProd.set(prod.id, { prod, qtd, semQtd });
+  });
+  return { itens: Array.from(porProd.values()), naoAchados };
+}
+async function lerArquivoCotacaoCliente(file, produtos) {
+  const nome = (file.name || "").toLowerCase();
+  const buf = await file.arrayBuffer();
+  let textoTopo = "", res;
+  if (/\.pdf$/.test(nome) || file.type === "application/pdf") {
+    const linhas = await pdfParaLinhas(buf);
+    textoTopo = linhas.slice(0, 40).join(" \n ");
+    res = lerCotacaoDeLinhas(linhas.map(l => l.split(/\s+/).filter(Boolean)), produtos, -1);
+  } else {
+    const wb = XLSX.read(buf, { type: "array" });
+    const linhas = [];
+    let colQtd = -1;
+    wb.SheetNames.forEach(sn => {
+      const m = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: "", raw: true });
+      if (colQtd < 0) for (let r = 0; r < Math.min(m.length, 20) && colQtd < 0; r++) (m[r] || []).forEach((c, j) => { if (colQtd < 0 && /\b(qtd|qtde|qt|quant\w*|qde)\b/i.test(String(c))) colQtd = j; });
+      m.forEach((row, r) => { if (r < 12) textoTopo += " " + row.join(" "); linhas.push(row.map(c => String(c == null ? "" : c).trim())); });
+    });
+    res = lerCotacaoDeLinhas(linhas, produtos, colQtd);
+  }
+  const m1 = textoTopo.match(/Cota[çc][ãa]o[^\d\n]{0,40}(\d{3,})/i);
+  return { itens: res.itens, naoAchados: res.naoAchados, numero: m1 ? m1[1] : "", textoTopo };
+}
+function ImportarCotacaoCliente({ produtos, representada, clientes, clienteId, precoDe, onConfirmar }) {
+  const [est, setEst] = useState(null); // null | {carregando} | {erro} | {itens,naoAchados,numero,clienteSug,arquivo}
+  const inputRef = useRef(null);
+  const abrir = () => { if (!representada) { setEst({ erro: "Escolha a representada na aba Cabeçalho antes de importar." }); return; } if (inputRef.current) inputRef.current.click(); };
+  const aoEscolher = async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    setEst({ carregando: true, arquivo: f.name });
+    try {
+      const r = await lerArquivoCotacaoCliente(f, produtos);
+      const tNorm = normalizarNomeEmpresa(r.textoTopo);
+      const cands = (clientes || []).filter(c => !c.excluido && normalizarNomeEmpresa(c.nome).length >= 5 && tNorm.includes(normalizarNomeEmpresa(c.nome)));
+      setEst({ ...r, arquivo: f.name, clienteSug: cands.length === 1 ? cands[0] : null });
+    } catch (err) { setEst({ erro: "Não consegui ler o arquivo: " + (err && err.message ? err.message : err), arquivo: f.name }); }
+  };
+  const linhas = est && est.itens ? est.itens.map(it => {
+    const preco = Number(precoDe(it.prod)) || 0, mm = multiploMinimoDe(it.prod) || 0;
+    const avisos = [];
+    if (mm > 1 && it.qtd % mm !== 0) avisos.push("fora do múltiplo (lote " + mm + ")");
+    if (!preco) avisos.push("sem preço no catálogo");
+    if (it.semQtd) avisos.push("sem quantidade no arquivo (usei 1)");
+    if (it.repetido) avisos.push("código repetido: somei");
+    return { ...it, preco, avisos };
+  }) : [];
+  const total = linhas.reduce((a, l) => a + l.preco * l.qtd, 0);
+  const nAvisos = linhas.filter(l => l.avisos.length).length;
+  const btn = { fontSize: 12, fontWeight: 700, padding: "6px 12px", borderRadius: 6, border: "1px solid " + LINE, color: INK, background: "transparent", cursor: "pointer" };
+  return React.createElement("div", { className: "space-y-2" },
+    React.createElement("input", { ref: inputRef, type: "file", accept: ".pdf,.xlsx,.xls,.csv", style: { display: "none" }, onChange: aoEscolher }),
+    React.createElement("button", { type: "button", onClick: abrir, style: { ...btn, borderColor: ROYAL, color: ROYAL } }, "📥 Importar cotação do cliente (PDF / Excel)"),
+    est && est.carregando && React.createElement("p", { className: "text-xs", style: { color: "var(--mudo, #7a95b0)" } }, "Lendo " + est.arquivo + "…"),
+    est && est.erro && React.createElement("p", { className: "text-xs font-semibold", style: { color: "#b91c1c" } }, est.erro),
+    est && est.itens && React.createElement("div", { className: "rounded-lg border px-3 py-3", style: { borderColor: ROYAL, background: "var(--card)" } },
+      React.createElement("p", { className: "text-sm font-bold", style: { color: INK } }, "Cotação" + (est.numero ? " nº " + est.numero : "") + " — " + linhas.length + " itens reconhecidos" + (est.naoAchados.length ? ", " + est.naoAchados.length + " não encontrados" : "")),
+      est.clienteSug && !clienteId && React.createElement("p", { className: "text-xs mt-1", style: { color: INK } }, "Cliente identificado no arquivo: " + est.clienteSug.nome + " (será selecionado ao adicionar)."),
+      React.createElement("p", { className: "text-xs mt-1", style: { color: "var(--mudo, #7a95b0)" } }, "Os preços vêm da tabela do catálogo (com os descontos por item, se houver); preço enviado pelo cliente é ignorado. Quantidades ficam como o cliente pediu."),
+      React.createElement("div", { style: { maxHeight: 300, overflowY: "auto", marginTop: 8 } },
+        React.createElement("table", { style: { width: "100%", fontSize: 12, borderCollapse: "collapse" } },
+          React.createElement("thead", null, React.createElement("tr", { style: { textAlign: "left", color: "var(--mudo, #7a95b0)" } }, ["Código", "Produto", "Qtd", "Preço", "Total", ""].map((h, i) => React.createElement("th", { key: i, style: { padding: "3px 6px", fontWeight: 700, textAlign: i >= 2 && i <= 4 ? "right" : "left" } }, h)))),
+          React.createElement("tbody", null, linhas.map(l => React.createElement("tr", { key: l.prod.id, style: { borderTop: "1px solid " + LINE } },
+            React.createElement("td", { style: { padding: "3px 6px", fontFamily: "monospace", whiteSpace: "nowrap" } }, l.prod.codigo),
+            React.createElement("td", { style: { padding: "3px 6px" } }, l.prod.nome),
+            React.createElement("td", { style: { padding: "3px 6px", textAlign: "right" } }, l.qtd),
+            React.createElement("td", { style: { padding: "3px 6px", textAlign: "right", whiteSpace: "nowrap" } }, l.preco ? brl(l.preco) : "—"),
+            React.createElement("td", { style: { padding: "3px 6px", textAlign: "right", whiteSpace: "nowrap" } }, l.preco ? brl(l.preco * l.qtd) : "—"),
+            React.createElement("td", { style: { padding: "3px 6px", color: "#b45309", fontSize: 11 } }, l.avisos.length ? "⚠ " + l.avisos.join("; ") : "")))))),
+      React.createElement("p", { className: "text-sm font-bold mt-2", style: { color: INK } }, "Total dos itens: " + brl(total) + (nAvisos ? " · " + nAvisos + " com aviso" : "")),
+      est.naoAchados.length > 0 && React.createElement("div", { className: "mt-2 text-xs", style: { color: "#b45309" } },
+        React.createElement("p", { className: "font-bold" }, "Não encontrei no catálogo desta representada (adicione na mão ou cadastre o produto):"),
+        est.naoAchados.slice(0, 15).map((t, i) => React.createElement("p", { key: i, style: { fontFamily: "monospace" } }, t.length > 110 ? t.slice(0, 110) + "…" : t))),
+      React.createElement("div", { className: "flex gap-2 mt-3" },
+        React.createElement("button", { type: "button", disabled: !linhas.length, onClick: () => { onConfirmar(linhas, { clienteId: est.clienteSug ? est.clienteSug.id : "", numero: est.numero, arquivo: est.arquivo, avisos: nAvisos, naoAchados: est.naoAchados.length }); setEst(null); }, style: { ...btn, background: ROYAL, color: "#fff", borderColor: ROYAL, opacity: linhas.length ? 1 : 0.5 } }, "Adicionar " + linhas.length + " itens ao pedido"),
+        React.createElement("button", { type: "button", onClick: () => setEst(null), style: btn }, "Cancelar"))));
+}
 function ModelosProntos({ representada, produtos, pedidosEspelho, clientes, modelos, setModelos, itensAtuais, tabelaPreco, onAplicar }) {
   const produtosDaRep = (produtos || []).filter(p => !p.excluido && norm(p.representada) === norm(representada));
   const meus = (modelos || []).filter(m => norm(m.representada) === norm(representada));
@@ -18836,6 +18942,30 @@ function NovoPedidoEspelho({
       });
       return novo;
     });
+  };
+  // Importar cotação do cliente: soma os itens reconhecidos (preço da tabela + descontos por item).
+  const importarCotacaoCliente = (lista, meta) => {
+    setItens(prev => {
+      const novo = prev.slice();
+      lista.forEach(({ prod, qtd }) => {
+        const i = novo.findIndex(x => x.produtoId === prod.id);
+        if (i >= 0) novo[i] = { ...novo[i], quantidade: (Number(novo[i].quantidade) || 0) + qtd };
+        else novo.push({
+          id: uid(),
+          produto: (prod.codigo ? `${prod.codigo} ${prod.nome}` : prod.nome).replace(/\s+/g, " ").trim(),
+          produtoId: prod.id,
+          codigo: prod.codigo || "",
+          qtdCaixaMaster: Number(prod.qtdEmbalagem) > 0 ? Number(prod.qtdEmbalagem) : 0,
+          quantidade: qtd,
+          precoUnitario: Number(precoNovo(prod, tabelaPreco)) || 0
+        });
+      });
+      return novo;
+    });
+    if (itens.length === 0 && status === "Pedido") setStatus("Orçamento");
+    if (meta.clienteId && !clienteId) setClienteId(meta.clienteId);
+    if (meta.numero && !ordemCompra) setOrdemCompra("COT " + meta.numero);
+    setAvisoCarrinhoOrc("Cotação importada: " + lista.length + (lista.length === 1 ? " item" : " itens") + (meta.avisos ? " (" + meta.avisos + " com aviso, veja a aba Itens)" : "") + (meta.naoAchados ? " · " + meta.naoAchados + " não encontrados no catálogo" : "") + ". Confira cliente, condição de pagamento e a aba Itens.");
   };
   const qtdNoPedidoNovo = prod => { const it = itens.find(x => x.produtoId === prod.id); return it ? Number(it.quantidade) || 0 : 0; };
   // Aplica um modelo pronto (marca × segmento): soma os itens; preços seguem a tabela atual.
@@ -19502,7 +19632,14 @@ function NovoPedidoEspelho({
   React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-3" },
     React.createElement(Field, { label: "% Desconto comercial" }, React.createElement("input", { type: "number", step: "0.01", value: descItC, onChange: e => setDescItC(e.target.value), className: "w-full border rounded-md px-3 py-2 text-sm", style: { borderColor: LINE } })),
     React.createElement(Field, { label: "% Desconto extra" }, React.createElement("input", { type: "number", step: "0.01", value: descItE, onChange: e => setDescItE(e.target.value), className: "w-full border rounded-md px-3 py-2 text-sm", style: { borderColor: LINE } }))),
-  React.createElement("p", { className: "text-[11px] mt-2", style: { color: "var(--mudo, #7a95b0)" } }, "Em cascata sobre o preço de tabela: tabela × (1 − comercial) × (1 − extra). O preço de cada item já fica com os descontos e acompanha se você mudar os percentuais.")), /*#__PURE__*/React.createElement("div", {
+  React.createElement("p", { className: "text-[11px] mt-2", style: { color: "var(--mudo, #7a95b0)" } }, "Em cascata sobre o preço de tabela: tabela × (1 − comercial) × (1 − extra). O preço de cada item já fica com os descontos e acompanha se você mudar os percentuais.")), representada && React.createElement(ImportarCotacaoCliente, {
+    produtos: produtosDaRepresentada,
+    representada: representada,
+    clientes: clientes,
+    clienteId: clienteId,
+    precoDe: p => precoNovo(p, tabelaPreco),
+    onConfirmar: importarCotacaoCliente
+  }), /*#__PURE__*/React.createElement("div", {
     className: "rounded-lg border border-blue-200 bg-blue-50 px-4 py-3"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-sm font-bold text-blue-800 mb-1"

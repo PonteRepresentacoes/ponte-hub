@@ -557,7 +557,7 @@ const {
 } = React;
 
 // ---------- Brand tokens ----------
-const APP_VERSAO = "1.9.43";
+const APP_VERSAO = "1.9.44";
 const NOVIDADES_KEY = `ponte-hub-novidades-visto-v${APP_VERSAO}`;
 const APP_CHECK_URL = "https://raw.githubusercontent.com/PonteRepresentacoes/ponte-hub/main/index.html";
 const NAVY = "#0B1220";
@@ -2495,7 +2495,7 @@ function CadastroPublico() {
     style: {
       color: "#9db3cc"
     }
-  }, "Regime de tributação"), /*#__PURE__*/React.createElement("select", {
+  }, "Regime de tributação"), /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.regimeTributario,
     onChange: set("regimeTributario"),
     className: "mt-1 w-full rounded-md px-3 py-2 text-sm",
@@ -3054,7 +3054,7 @@ function Sidebar({
     style: {
       color: "#9db3cc"
     }
-  }, "Sair após"), /*#__PURE__*/React.createElement("select", {
+  }, "Sair após"), /*#__PURE__*/React.createElement(SelectBusca, {
     value: autoSair,
     onChange: e => setAutoSair(Number(e.target.value)),
     className: "flex-1 text-[11px] font-semibold rounded-full px-2 py-1 border outline-none",
@@ -3085,7 +3085,7 @@ function Sidebar({
 function PopupNovidades({
   onFechar
 }) {
-  const novidadesLista = ["Cliente duplicado bloqueado: ao cadastrar um cliente que já está no sistema (mesmo CNPJ, ou mesmo nome quando falta o CNPJ) aparece um alerta e o cadastro é bloqueado — na Ficha Rápida, em Clientes, na importação de cadastros pendentes e de planilha e ao adicionar prospect.", "Ficha do cliente: no quadro \"Oportunidade SUFRAMA\" o botão \"🔎 Consultar na SUFRAMA\" fica ao lado do número da inscrição e abre a consulta de situação cadastral da SUFRAMA em outra aba, para quando a busca automática não trouxer a inscrição.", "Escolher cliente: o campo Cliente agora aceita digitar parte do nome para buscar (a lista com a seta continua funcionando) — no Novo pedido, na edição do orçamento, na Ficha Rápida, relatórios e demais telas.", "Fotos dos produtos: no catálogo (cartões), na tabela de produtos e na edição do produto a foto agora aparece inteira, ajustada ao tamanho do cartão (fundo branco), em vez de cortada — vale para as imagens que você envia direto no sistema.", "Referência da fábrica: aparece em cada item do pedido/orçamento (no Novo pedido, na edição e no detalhe do orçamento) e no PDF e no catálogo do orçamento, na coluna \"Ref. fábrica\" (vem do campo Referência do cadastro do produto).", "IPI à parte no orçamento: o IPI de cada produto (% do cadastro, ex.: Prat-K) aparece destacado no resultado do pedido, na edição do orçamento, no PDF e na mensagem do WhatsApp, somado em \"Total com IPI\". A caixa \"Excluir IPI do orçamento\" tira o IPI de tudo; o total do pedido (e a comissão) continuam sem IPI.", "Novo pedido: o quadro \"Descontos por item\" (comercial e extra) agora fica logo abaixo do botão Ver catálogo, perto da lista de itens.", "Descontos por item: cada item do pedido e do orçamento ganhou seus próprios campos de desconto comercial e extra, livres para editar (recalcula só o preço daquele item; \"↺ padrão\" volta ao desconto geral).", "Prat-K: os campos Desconto comercial (16,04%) e Desconto extra (15%) por item agora vêm sempre preenchidos no pedido e na edição do orçamento, mesmo que a política da representada seja regravada por outro aparelho.", "Ficha Rápida: ao escolher \"Cliente já cadastrado\" aparece só a lista de clientes; a busca por CNPJ e a ficha abrem depois que você escolhe o cliente.", "Catálogo no celular: agora mostra 3 itens por linha (cartões compactos, com quantidade e botão Add em cada um). Fotos das luvas Kalipso corrigidas: 93 modelos que mostravam só os pictogramas das normas (EN 388, EN 407…) passaram a mostrar a luva; K-30 e Faixa Lombar ganharam foto.", "Importar cotação ou ordem de compra do cliente (Novo pedido > Itens) agora lê também PDFs sem preço, só com código e quantidade (ex.: cotação da Perin para a Prat-K): casa pelo código, usa o preço da tabela com os descontos por item, mantém a quantidade pedida e avisa o que está fora do múltiplo do lote; também seleciona representada, cliente e nº da cotação quando estão no arquivo.", "Prat-K: tabela de preços atualizada (cotação 21/08: 441 preços novos, 128 itens novos, 136 itens fora da lista marcados como excluídos) e dois descontos por item no pedido e na edição do orçamento — comercial 16,04% e extra 15% — em cascata sobre o preço de tabela; os preços dos itens, o catálogo e o PDF já saem com os descontos.", "Condições de pagamento: dá para adicionar vários prazos de uma vez (ex.: 42/56/70/84/98); o que estiver digitado no campo ou no nome também entra ao salvar.", "Modelos prontos de orçamento no Novo pedido: escolha a marca e aparecem os modelos por segmento (Material de construção, Material elétrico, Home center, Restaurante, Supermercado, Bazar…). Crie com \"Criar modelos sugeridos\" (itens mais vendidos pelo histórico), pelo catálogo ou salvando os itens do pedido; um toque em \"Aplicar ao pedido\" preenche os itens.", "Catálogo com \"Adicionar\" no próprio cartão (quantidade − / + e botão), como no Vesh: dentro do pedido/orçamento soma o item na hora; em Produtos monta um orçamento em andamento com a barra \"Criar orçamento\", que abre o Novo pedido já como Orçamento com os itens.", "Produtos: ao clicar num cartão do catálogo, a edição do item abre na hora (no topo da tela) e, ao salvar ou cancelar, você volta ao catálogo na mesma posição em que estava.", "App de Vendas: o cartão voltou a se chamar \"Central de Pedidos\" (pedidos, espelho e NF).", "Botão \"← Voltar\" em todas as telas (barra no topo, junto com \"🏠 Início\"): volta para a tela anterior ou fecha o formulário aberto. Funciona também com o botão voltar do celular e Alt+←.", "App de Vendas agora abre direto na tela de Ferramentas (a Rotina de Hoje é o primeiro cartão).", "Botão \"🔄 Atualizar e baixar dados\" no menu (e na tela de login): envia o que estiver pendente, baixa todos os dados para uso offline, busca a versão mais nova do app e reinicia sozinho.", "Tela de login: olhinho para mostrar/ocultar o código de acesso.", "App de Vendas redesenhado: Rotina de Hoje com contadores no topo, cartões enxutos e botões de ligar e WhatsApp direto no cliente; Ferramentas em grade de 2 colunas, agrupadas por uso.", "Modo offline: o Hub abre e funciona sem internet (consulta, orçamentos, pedidos). As alterações ficam salvas no aparelho e sincronizam sozinhas quando a rede volta; um aviso no canto mostra o estado. Abra o Hub uma vez com internet em cada aparelho para habilitar.", "Importação de planilha de preços reconhece listas com colunas \"Item\", \"Preço\", \"Lote Mult.\" e \"Linha\" (Prat-K); quando a planilha tem uma só coluna de preço, ela vira o preço de venda dos produtos novos.", "Kalipso: o frete só fica CIF a partir de R$ 7.000,00; abaixo disso o pedido/orçamento fica FOB automaticamente (você ainda pode trocar na mão no novo pedido). Vale também ao editar o orçamento.", "Importação por cotação em PDF: o preço da cotação agora vira o preço de venda dos produtos novos (e dos existentes que estavam sem preço); produto que já tem preço de venda só ganha a nova tabela.", "Importação de preços da fábrica agora aceita cotação em PDF (Kalipso, Taschibra e Goedert/Nobre): lê só os itens (código, descrição e preço), ignora o cliente e já liga ao produto existente pelo código, referência ou nome.", "Kalipso: orçamento (PDF) com quadro \"Condições Comerciais\" (pagamento, validade, frete CIF/FOB, transportadora e redespacho) e \"Observações Gerais\". Novos campos Redespacho e Validade da proposta no pedido, no orçamento e na edição.", "Kalipso: o campo \"Observação para o cliente\" já vem preenchido com o pedido mínimo para Roraima (R$ 2.000,00, despacho em SP para a transportadora do cliente) e o frete CIF a partir de R$ 7.000,00; também sai no PDF do orçamento.", "Catálogo do orçamento redesenhado (cabeçalho, cartões grandes com foto, total em destaque) e botões \"Catálogo\" e \"Catálogo s/ preço\" direto no cartão do orçamento, sem abrir a edição.", "Orçamento e pedido: \"Condição de pagamento\" agora é uma lista com os prazos da representada (Kalipso: 16 prazos), em vez de campo de digitação.", "PDF do orçamento (e catálogo do orçamento) agora traz a foto de cada produto.", "Orçamentos: botão \"Gerar orçamento\" (PDF com preços) e \"Sem preço\" direto no cartão do orçamento, sem precisar abrir a edição.", "Catálogo agrupado por linha (Kalipso: Jaguar, Leopardo, Kronos, Tatex, Nitrili-Ka…): títulos por linha e filtro \"Linha\" no catálogo do pedido e em Produtos.", "Catálogo do pedido: filtra pelo que for digitado no campo Produto (código, nome, marca, referência, código de barras ou C.A.), Enter abre o catálogo, cada item mostra quantidade mínima e caixa master e o preço da tabela escolhida. Quantidade no pedido agora segue o múltiplo mínimo do item.", "Busca de imagens do produto: a foto escolhida fica guardada no Cloudinary (não depende mais do site de origem).", "Pedido Kalipso: a tabela de preço é escolhida pela classificação do cliente (Premium −7%, Standard −5%, Basic/novo com faixas de comissão 7% a 3%) e mostra a comissão.", "Cadastro de produto: busca de imagens na web, campo de endereço da imagem, abrir busca do Google e enviar do aparelho.", "Óculos Kalipso agora com foto da cor da lente (amarela, cinza, incolor, verde, AF, espelhada).", "Fotos Kalipso corrigidas por cor e tamanho (luvas, óculos Ibiza/Cancun, coletes, cones, etc.) usando as fotos do site da Kalipso.", "PDF do orçamento agora traz CNPJ, inscrição estadual e endereço completo do cliente.", "Botão \"Atualizar Fotos\" na seção Produtos — aparece ao filtrar uma representada com fotos mapeadas (somente master).", "Aviso automático de nova versão — banner aparece quando há atualização disponível no servidor.", "Importação de tabelas aprimorada — captura Un, Qtd. mínima, C.A., Família e Referência (Estruturado) da Kalipso.", "Bug corrigido — coluna Embalagem agora mostra a unidade real (PC, PR…) em vez de \"Caixa master\".", "Tabela de produtos — colunas Qtd. Mínima, Caixa Master e Referência adicionadas à visualização padrão.", "Reordenação e exclusão de clientes — arraste para reorganizar a lista, estilo Canva."];
+  const novidadesLista = ["Busca em todos os seletores: qualquer lista com 8 ou mais opções (clientes, produtos, representadas, vendedores, transportadoras…) agora permite digitar para filtrar, mantendo a seta; listas curtas continuam como estavam. Inclui \"Já é cliente cadastrado?\" no cadastro de prospect.", "Cliente duplicado bloqueado: ao cadastrar um cliente que já está no sistema (mesmo CNPJ, ou mesmo nome quando falta o CNPJ) aparece um alerta e o cadastro é bloqueado — na Ficha Rápida, em Clientes, na importação de cadastros pendentes e de planilha e ao adicionar prospect.", "Ficha do cliente: no quadro \"Oportunidade SUFRAMA\" o botão \"🔎 Consultar na SUFRAMA\" fica ao lado do número da inscrição e abre a consulta de situação cadastral da SUFRAMA em outra aba, para quando a busca automática não trouxer a inscrição.", "Escolher cliente: o campo Cliente agora aceita digitar parte do nome para buscar (a lista com a seta continua funcionando) — no Novo pedido, na edição do orçamento, na Ficha Rápida, relatórios e demais telas.", "Fotos dos produtos: no catálogo (cartões), na tabela de produtos e na edição do produto a foto agora aparece inteira, ajustada ao tamanho do cartão (fundo branco), em vez de cortada — vale para as imagens que você envia direto no sistema.", "Referência da fábrica: aparece em cada item do pedido/orçamento (no Novo pedido, na edição e no detalhe do orçamento) e no PDF e no catálogo do orçamento, na coluna \"Ref. fábrica\" (vem do campo Referência do cadastro do produto).", "IPI à parte no orçamento: o IPI de cada produto (% do cadastro, ex.: Prat-K) aparece destacado no resultado do pedido, na edição do orçamento, no PDF e na mensagem do WhatsApp, somado em \"Total com IPI\". A caixa \"Excluir IPI do orçamento\" tira o IPI de tudo; o total do pedido (e a comissão) continuam sem IPI.", "Novo pedido: o quadro \"Descontos por item\" (comercial e extra) agora fica logo abaixo do botão Ver catálogo, perto da lista de itens.", "Descontos por item: cada item do pedido e do orçamento ganhou seus próprios campos de desconto comercial e extra, livres para editar (recalcula só o preço daquele item; \"↺ padrão\" volta ao desconto geral).", "Prat-K: os campos Desconto comercial (16,04%) e Desconto extra (15%) por item agora vêm sempre preenchidos no pedido e na edição do orçamento, mesmo que a política da representada seja regravada por outro aparelho.", "Ficha Rápida: ao escolher \"Cliente já cadastrado\" aparece só a lista de clientes; a busca por CNPJ e a ficha abrem depois que você escolhe o cliente.", "Catálogo no celular: agora mostra 3 itens por linha (cartões compactos, com quantidade e botão Add em cada um). Fotos das luvas Kalipso corrigidas: 93 modelos que mostravam só os pictogramas das normas (EN 388, EN 407…) passaram a mostrar a luva; K-30 e Faixa Lombar ganharam foto.", "Importar cotação ou ordem de compra do cliente (Novo pedido > Itens) agora lê também PDFs sem preço, só com código e quantidade (ex.: cotação da Perin para a Prat-K): casa pelo código, usa o preço da tabela com os descontos por item, mantém a quantidade pedida e avisa o que está fora do múltiplo do lote; também seleciona representada, cliente e nº da cotação quando estão no arquivo.", "Prat-K: tabela de preços atualizada (cotação 21/08: 441 preços novos, 128 itens novos, 136 itens fora da lista marcados como excluídos) e dois descontos por item no pedido e na edição do orçamento — comercial 16,04% e extra 15% — em cascata sobre o preço de tabela; os preços dos itens, o catálogo e o PDF já saem com os descontos.", "Condições de pagamento: dá para adicionar vários prazos de uma vez (ex.: 42/56/70/84/98); o que estiver digitado no campo ou no nome também entra ao salvar.", "Modelos prontos de orçamento no Novo pedido: escolha a marca e aparecem os modelos por segmento (Material de construção, Material elétrico, Home center, Restaurante, Supermercado, Bazar…). Crie com \"Criar modelos sugeridos\" (itens mais vendidos pelo histórico), pelo catálogo ou salvando os itens do pedido; um toque em \"Aplicar ao pedido\" preenche os itens.", "Catálogo com \"Adicionar\" no próprio cartão (quantidade − / + e botão), como no Vesh: dentro do pedido/orçamento soma o item na hora; em Produtos monta um orçamento em andamento com a barra \"Criar orçamento\", que abre o Novo pedido já como Orçamento com os itens.", "Produtos: ao clicar num cartão do catálogo, a edição do item abre na hora (no topo da tela) e, ao salvar ou cancelar, você volta ao catálogo na mesma posição em que estava.", "App de Vendas: o cartão voltou a se chamar \"Central de Pedidos\" (pedidos, espelho e NF).", "Botão \"← Voltar\" em todas as telas (barra no topo, junto com \"🏠 Início\"): volta para a tela anterior ou fecha o formulário aberto. Funciona também com o botão voltar do celular e Alt+←.", "App de Vendas agora abre direto na tela de Ferramentas (a Rotina de Hoje é o primeiro cartão).", "Botão \"🔄 Atualizar e baixar dados\" no menu (e na tela de login): envia o que estiver pendente, baixa todos os dados para uso offline, busca a versão mais nova do app e reinicia sozinho.", "Tela de login: olhinho para mostrar/ocultar o código de acesso.", "App de Vendas redesenhado: Rotina de Hoje com contadores no topo, cartões enxutos e botões de ligar e WhatsApp direto no cliente; Ferramentas em grade de 2 colunas, agrupadas por uso.", "Modo offline: o Hub abre e funciona sem internet (consulta, orçamentos, pedidos). As alterações ficam salvas no aparelho e sincronizam sozinhas quando a rede volta; um aviso no canto mostra o estado. Abra o Hub uma vez com internet em cada aparelho para habilitar.", "Importação de planilha de preços reconhece listas com colunas \"Item\", \"Preço\", \"Lote Mult.\" e \"Linha\" (Prat-K); quando a planilha tem uma só coluna de preço, ela vira o preço de venda dos produtos novos.", "Kalipso: o frete só fica CIF a partir de R$ 7.000,00; abaixo disso o pedido/orçamento fica FOB automaticamente (você ainda pode trocar na mão no novo pedido). Vale também ao editar o orçamento.", "Importação por cotação em PDF: o preço da cotação agora vira o preço de venda dos produtos novos (e dos existentes que estavam sem preço); produto que já tem preço de venda só ganha a nova tabela.", "Importação de preços da fábrica agora aceita cotação em PDF (Kalipso, Taschibra e Goedert/Nobre): lê só os itens (código, descrição e preço), ignora o cliente e já liga ao produto existente pelo código, referência ou nome.", "Kalipso: orçamento (PDF) com quadro \"Condições Comerciais\" (pagamento, validade, frete CIF/FOB, transportadora e redespacho) e \"Observações Gerais\". Novos campos Redespacho e Validade da proposta no pedido, no orçamento e na edição.", "Kalipso: o campo \"Observação para o cliente\" já vem preenchido com o pedido mínimo para Roraima (R$ 2.000,00, despacho em SP para a transportadora do cliente) e o frete CIF a partir de R$ 7.000,00; também sai no PDF do orçamento.", "Catálogo do orçamento redesenhado (cabeçalho, cartões grandes com foto, total em destaque) e botões \"Catálogo\" e \"Catálogo s/ preço\" direto no cartão do orçamento, sem abrir a edição.", "Orçamento e pedido: \"Condição de pagamento\" agora é uma lista com os prazos da representada (Kalipso: 16 prazos), em vez de campo de digitação.", "PDF do orçamento (e catálogo do orçamento) agora traz a foto de cada produto.", "Orçamentos: botão \"Gerar orçamento\" (PDF com preços) e \"Sem preço\" direto no cartão do orçamento, sem precisar abrir a edição.", "Catálogo agrupado por linha (Kalipso: Jaguar, Leopardo, Kronos, Tatex, Nitrili-Ka…): títulos por linha e filtro \"Linha\" no catálogo do pedido e em Produtos.", "Catálogo do pedido: filtra pelo que for digitado no campo Produto (código, nome, marca, referência, código de barras ou C.A.), Enter abre o catálogo, cada item mostra quantidade mínima e caixa master e o preço da tabela escolhida. Quantidade no pedido agora segue o múltiplo mínimo do item.", "Busca de imagens do produto: a foto escolhida fica guardada no Cloudinary (não depende mais do site de origem).", "Pedido Kalipso: a tabela de preço é escolhida pela classificação do cliente (Premium −7%, Standard −5%, Basic/novo com faixas de comissão 7% a 3%) e mostra a comissão.", "Cadastro de produto: busca de imagens na web, campo de endereço da imagem, abrir busca do Google e enviar do aparelho.", "Óculos Kalipso agora com foto da cor da lente (amarela, cinza, incolor, verde, AF, espelhada).", "Fotos Kalipso corrigidas por cor e tamanho (luvas, óculos Ibiza/Cancun, coletes, cones, etc.) usando as fotos do site da Kalipso.", "PDF do orçamento agora traz CNPJ, inscrição estadual e endereço completo do cliente.", "Botão \"Atualizar Fotos\" na seção Produtos — aparece ao filtrar uma representada com fotos mapeadas (somente master).", "Aviso automático de nova versão — banner aparece quando há atualização disponível no servidor.", "Importação de tabelas aprimorada — captura Un, Qtd. mínima, C.A., Família e Referência (Estruturado) da Kalipso.", "Bug corrigido — coluna Embalagem agora mostra a unidade real (PC, PR…) em vez de \"Caixa master\".", "Tabela de produtos — colunas Qtd. Mínima, Caixa Master e Referência adicionadas à visualização padrão.", "Reordenação e exclusão de clientes — arraste para reorganizar a lista, estilo Canva."];
   return /*#__PURE__*/ /*#__PURE__*/React.createElement("div", {
     className: "fixed inset-0 flex items-end justify-center px-4 pb-6 pointer-events-none", style: { zIndex: 9999 }
   }, /*#__PURE__*/React.createElement("div", {
@@ -4407,7 +4407,7 @@ function DiagnosticoComercial({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Marca / Representada"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: marca,
     onChange: e => setMarca(e.target.value),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -6981,7 +6981,7 @@ function FichaRapida({
     style: { background: ROYAL }
   }, "🔎 Consultar na SUFRAMA"))), /*#__PURE__*/React.createElement(Field, {
     label: "Situação"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: ficha.suframaSituacao,
     onChange: set("suframaSituacao"),
     className: "w-full border rounded-md px-3 py-2 text-sm bg-white",
@@ -7119,7 +7119,7 @@ function FichaRapida({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Vendedor"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: ficha.vendedorId || "",
     onChange: e => setFicha(f => ({
       ...f,
@@ -7144,7 +7144,7 @@ function FichaRapida({
     className: "grid grid-cols-1 md:grid-cols-2 gap-3"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Contribuinte"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: ficha.contribuinte,
     onChange: set("contribuinte"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -7155,7 +7155,7 @@ function FichaRapida({
     value: ""
   }, "Selecione..."), /*#__PURE__*/React.createElement("option", null, "Contribuinte"), /*#__PURE__*/React.createElement("option", null, "Não Contribuinte"), /*#__PURE__*/React.createElement("option", null, "Isento"))), /*#__PURE__*/React.createElement(Field, {
     label: "Regime tributário"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: ficha.regimeTributario,
     onChange: set("regimeTributario"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -7345,7 +7345,7 @@ function FichaRapida({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Segmento"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: ficha.segmento,
     onChange: set("segmento"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -7465,7 +7465,7 @@ function FichaRapida({
     subtitle: cadastroAtivo.length > 0 ? "Condições cadastradas em ADM → Condições" : "Usando lista padrão — cadastre as suas em ADM → Condições"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex gap-2 mb-3"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: novaCondicao,
     onChange: e => setNovaCondicao(e.target.value),
     className: "flex-1 border rounded-md px-3 py-2 text-sm",
@@ -7813,7 +7813,7 @@ function FichaRapida({
   /*#__PURE__*/
   React.createElement(Field, {
     label: "Tipo de pessoa"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: ficha.tipoPessoa,
     onChange: set("tipoPessoa"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -7846,7 +7846,7 @@ function FichaRapida({
   /*#__PURE__*/
   React.createElement(Field, {
     label: "Sexo"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: ficha.sexo,
     onChange: set("sexo"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -7860,7 +7860,7 @@ function FichaRapida({
   /*#__PURE__*/
   React.createElement(Field, {
     label: "Estado civil"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: ficha.estadoCivil,
     onChange: set("estadoCivil"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -7874,7 +7874,7 @@ function FichaRapida({
   /*#__PURE__*/
   React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Field, {
     label: "Aniversário — dia"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: ficha.aniversarioDia,
     onChange: set("aniversarioDia"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -7893,7 +7893,7 @@ function FichaRapida({
     value: d
   }, d)))), /*#__PURE__*/React.createElement(Field, {
     label: "Aniversário — mês"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: ficha.aniversarioMes,
     onChange: set("aniversarioMes"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -7973,7 +7973,7 @@ function FichaRapida({
   /*#__PURE__*/
   React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Field, {
     label: "Origem do cliente"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: ficha.origemCliente,
     onChange: set("origemCliente"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -8005,7 +8005,7 @@ function FichaRapida({
   /*#__PURE__*/
   React.createElement(Field, {
     label: "Perfil de compra"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: ficha.perfilCompra,
     onChange: set("perfilCompra"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -9158,7 +9158,7 @@ function RelatorioForaDeLinha({
     value: c.id
   }, c.nome)))), /*#__PURE__*/React.createElement(Field, {
     label: "Indústria"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: filtroRep,
     onChange: e => {
       setFiltroRep(e.target.value);
@@ -10283,7 +10283,7 @@ function MixClientes({
     className: "grid grid-cols-1 md:grid-cols-2 gap-3 mb-3"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Cliente da planilha"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: clienteEscolhidoId,
     onChange: e => {
       setClienteEscolhidoId(e.target.value);
@@ -10304,7 +10304,7 @@ function MixClientes({
     value: c.id
   }, c.nome)))), /*#__PURE__*/React.createElement(Field, {
     label: "Indústria (representada)"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: representada,
     onChange: e => setRepresentada(e.target.value),
     "aria-label": "Indústria do mix",
@@ -10991,7 +10991,7 @@ function AnalisePreditiva({
   React.createElement("option", {
     key: c.id,
     value: c.id
-  }, c.nome))), /*#__PURE__*/React.createElement("select", {
+  }, c.nome))), /*#__PURE__*/React.createElement(SelectBusca, {
     value: produtoId,
     onChange: e => setProdutoId(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm",
@@ -11326,7 +11326,7 @@ function FilaAtendimento({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Origem"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.origem,
     onChange: set("origem"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -11340,7 +11340,7 @@ function FilaAtendimento({
     key: o
   }, o)))), /*#__PURE__*/React.createElement(Field, {
     label: "Já é cliente cadastrado? (opcional)"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBuscaCliente, {
     value: form.clienteId,
     onChange: set("clienteId"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -11357,7 +11357,7 @@ function FilaAtendimento({
     value: c.id
   }, c.nome)))), /*#__PURE__*/React.createElement(Field, {
     label: "Responsável"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.vendedorId,
     onChange: set("vendedorId"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -11486,7 +11486,7 @@ function FilaAtendimento({
       style: {
         borderColor: LINE
       }
-    }, /*#__PURE__*/React.createElement("select", {
+    }, /*#__PURE__*/React.createElement(SelectBusca, {
       value: motivoSelecionado,
       onChange: e => setMotivoSelecionado(e.target.value),
       className: "w-full text-[10px] border rounded px-1 py-1",
@@ -11526,7 +11526,7 @@ function FilaAtendimento({
         color: INK
       },
       title: ETAPAS_ATENDIMENTO[ETAPAS_ATENDIMENTO.indexOf(l.etapa) - 1]
-    }, "◀"), /*#__PURE__*/React.createElement("select", {
+    }, "◀"), /*#__PURE__*/React.createElement(SelectBusca, {
       value: l.etapa,
       onChange: e => moverEtapa(l.id, e.target.value),
       className: "text-[10px] border rounded px-1 py-0.5 flex-1",
@@ -11865,7 +11865,7 @@ function AtualizarPorAudio({
     }
   }))), /*#__PURE__*/React.createElement("label", {
     className: "text-[10px] block"
-  }, "Etapa", /*#__PURE__*/React.createElement("select", {
+  }, "Etapa", /*#__PURE__*/React.createElement(SelectBusca, {
     value: sugestao.etapa,
     onChange: e => setSugestao(s => ({
       ...s,
@@ -12355,7 +12355,7 @@ function FunilVendas({
   }, !meuId &&
   /*#__PURE__*/
   /*#__PURE__*/
-  React.createElement("select", {
+  React.createElement(SelectBusca, {
     value: filtroResponsavel,
     onChange: e => setFiltroResponsavel(e.target.value),
     "aria-label": "Filtrar por atendente",
@@ -12374,7 +12374,7 @@ function FunilVendas({
   React.createElement("option", {
     key: v.id,
     value: v.id
-  }, v.nome))), /*#__PURE__*/React.createElement("select", {
+  }, v.nome))), /*#__PURE__*/React.createElement(SelectBusca, {
     value: filtroCliente,
     onChange: e => setFiltroCliente(e.target.value),
     className: "border rounded-md px-2 py-2 text-xs font-semibold max-w-[220px]",
@@ -12612,7 +12612,7 @@ function FunilVendas({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Representada"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.representada,
     onChange: set("representada"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -12634,7 +12634,7 @@ function FunilVendas({
   }, ["g", "u", "t"].map(eixo =>
   /*#__PURE__*/
   /*#__PURE__*/
-  React.createElement("select", {
+  React.createElement(SelectBusca, {
     key: eixo,
     value: form[`gut${eixo.toUpperCase()}`] || 0,
     onChange: e => setForm({
@@ -12671,7 +12671,7 @@ function FunilVendas({
     className: "text-[10px] text-slate-400 mt-1"
   }, "Preencha os três pra calcular a prioridade. Sem isso vale “", form.prioridade, "”.")), /*#__PURE__*/React.createElement(Field, {
     label: "Etapa inicial"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.etapa,
     onChange: set("etapa"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -12725,7 +12725,7 @@ function FunilVendas({
   }, nomeResponsavel(meuId)) :
   /*#__PURE__*/
   /*#__PURE__*/
-  React.createElement("select", {
+  React.createElement(SelectBusca, {
     value: form.vendedorId,
     onChange: set("vendedorId"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -12778,7 +12778,7 @@ function FunilVendas({
     className: "grid grid-cols-1 md:grid-cols-2 gap-3"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Fábrica / representada"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: importFabrica,
     onChange: e => setImportFabrica(e.target.value),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -12881,7 +12881,7 @@ function FunilVendas({
     className: "px-2 py-1 whitespace-nowrap"
   }, l.situacao), /*#__PURE__*/React.createElement("td", {
     className: "px-2 py-1"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: l.status,
     onChange: e => setImportPreview(prev => prev.map((r, j) => j === i ? {
       ...r,
@@ -13078,7 +13078,7 @@ function FunilVendas({
         style: {
           borderColor: LINE
         }
-      }, /*#__PURE__*/React.createElement("select", {
+      }, /*#__PURE__*/React.createElement(SelectBusca, {
         value: motivoSelecionado,
         onChange: e => setMotivoSelecionado(e.target.value),
         className: "w-full text-[10px] border rounded px-1 py-1",
@@ -13118,7 +13118,7 @@ function FunilVendas({
           color: INK
         },
         title: ETAPAS_FUNIL[ETAPAS_FUNIL.indexOf(n.etapa) - 1]
-      }, "◀"), /*#__PURE__*/React.createElement("select", {
+      }, "◀"), /*#__PURE__*/React.createElement(SelectBusca, {
         value: n.etapa,
         onChange: e => moverEtapa(n.id, e.target.value),
         className: "text-[10px] border rounded px-1 py-0.5 flex-1",
@@ -13349,7 +13349,7 @@ function Televendas({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "UF"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.uf,
     onChange: set("uf"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -13365,7 +13365,7 @@ function Televendas({
     key: uf
   }, uf)))), /*#__PURE__*/React.createElement(Field, {
     label: "Marca / Representada"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.representada,
     onChange: set("representada"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -13391,7 +13391,7 @@ function Televendas({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Prioridade"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.prioridade,
     onChange: set("prioridade"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -13400,7 +13400,7 @@ function Televendas({
     }
   }, /*#__PURE__*/React.createElement("option", null, "Alta"), /*#__PURE__*/React.createElement("option", null, "Média"), /*#__PURE__*/React.createElement("option", null, "Baixa"))), /*#__PURE__*/React.createElement(Field, {
     label: "Etapa inicial"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.etapa,
     onChange: set("etapa"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -13424,7 +13424,7 @@ function Televendas({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Responsável"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.vendedorId,
     onChange: set("vendedorId"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -13564,7 +13564,7 @@ function Televendas({
         style: {
           borderColor: LINE
         }
-      }, /*#__PURE__*/React.createElement("select", {
+      }, /*#__PURE__*/React.createElement(SelectBusca, {
         value: motivoSelecionado,
         onChange: e => setMotivoSelecionado(e.target.value),
         className: "w-full text-[10px] border rounded px-1 py-1",
@@ -13604,7 +13604,7 @@ function Televendas({
           color: INK
         },
         title: ETAPAS_TELEVENDAS[ETAPAS_TELEVENDAS.indexOf(l.etapa) - 1]
-      }, "◀"), /*#__PURE__*/React.createElement("select", {
+      }, "◀"), /*#__PURE__*/React.createElement(SelectBusca, {
         value: l.etapa,
         onChange: e => moverEtapa(l.id, e.target.value),
         className: "text-[10px] border rounded px-1 py-0.5 flex-1",
@@ -13835,7 +13835,7 @@ function Interacoes({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Origem/Canal"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.origem,
     onChange: set("origem"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -13859,7 +13859,7 @@ function Interacoes({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Representada"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.representada,
     onChange: set("representada"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -13875,7 +13875,7 @@ function Interacoes({
     key: r.id
   }, r.nome)))), /*#__PURE__*/React.createElement(Field, {
     label: "Usuário (vendedor)"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.vendedorId,
     onChange: set("vendedorId"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -13892,7 +13892,7 @@ function Interacoes({
     value: v.id
   }, v.nome)))), /*#__PURE__*/React.createElement(Field, {
     label: "Vincular a um negócio do Funil (opcional)"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.negocioId,
     onChange: set("negocioId"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -13909,7 +13909,7 @@ function Interacoes({
     value: n.id
   }, n.titulo, " — ", n.clienteNome)))), /*#__PURE__*/React.createElement(Field, {
     label: "Vincular a um chamado L.R.A (opcional)"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.chamadoLraId,
     onChange: set("chamadoLraId"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -13926,7 +13926,7 @@ function Interacoes({
     value: c.id
   }, c.protocolo, " — ", c.clienteNome)))), /*#__PURE__*/React.createElement(Field, {
     label: "Tipo de objeção (se houve)"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.tipoObjecao,
     onChange: set("tipoObjecao"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -13976,7 +13976,7 @@ function Interacoes({
     }
   }, "Cancelar"))), /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap items-center gap-3"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: filtroCliente,
     onChange: e => setFiltroCliente(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm",
@@ -13988,7 +13988,7 @@ function Interacoes({
   /*#__PURE__*/
   React.createElement("option", {
     key: c
-  }, c))), /*#__PURE__*/React.createElement("select", {
+  }, c))), /*#__PURE__*/React.createElement(SelectBusca, {
     value: filtroOrigem,
     onChange: e => setFiltroOrigem(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm",
@@ -14363,7 +14363,7 @@ function Agenda({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Tipo"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.tipo,
     onChange: set("tipo"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -14433,7 +14433,7 @@ function Agenda({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Responsável"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.vendedorId,
     onChange: set("vendedorId"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -14450,7 +14450,7 @@ function Agenda({
     value: v.id
   }, v.nome)))), /*#__PURE__*/React.createElement(Field, {
     label: "Vincular a um negócio do Funil (opcional)"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.negocioId,
     onChange: set("negocioId"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -15185,7 +15185,7 @@ function ClientesProximos({
   /*#__PURE__*/
   React.createElement(Field, {
     label: "Vendedor"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: filtroVendedorId,
     onChange: e => setFiltroVendedorId(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm",
@@ -15397,7 +15397,7 @@ function NovoChamadoLRA({
     className: "grid grid-cols-1 md:grid-cols-2 gap-3"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Tipo de ocorrência"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: tipoOcorrencia,
     onChange: e => setTipoOcorrencia(e.target.value),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -15437,7 +15437,7 @@ function NovoChamadoLRA({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Tipo de produto (prazo legal)"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: tipoProduto,
     onChange: e => setTipoProduto(e.target.value),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -15748,7 +15748,7 @@ function HistoricoLRA({
           color: INK
         },
         title: ETAPAS_LRA_KANBAN[ETAPAS_LRA_KANBAN.indexOf(etapa) - 1]
-      }, "◀"), /*#__PURE__*/React.createElement("select", {
+      }, "◀"), /*#__PURE__*/React.createElement(SelectBusca, {
         value: etapaDoStatus(c.status),
         onChange: e => moverEtapa(c.id, e.target.value),
         className: "text-[10px] border rounded px-1 py-0.5 flex-1",
@@ -16008,7 +16008,7 @@ function AcompanhamentoVendas({
     }
   }, "→")), /*#__PURE__*/React.createElement(Field, {
     label: "Representada"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: representadaFiltro,
     onChange: e => setRepresentadaFiltro(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm",
@@ -16022,7 +16022,7 @@ function AcompanhamentoVendas({
     key: r
   }, r)))), /*#__PURE__*/React.createElement(Field, {
     label: "Vendedor"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: vendedorFiltro,
     onChange: e => setVendedorFiltro(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm",
@@ -16620,7 +16620,7 @@ function ImportarHistoricoPedidos({
     subtitle: "Cada fábrica tem um formato de arquivo diferente. Escolha aqui ANTES de importar — isso define a qual representada os pedidos pertencem. Pedidos com situação “Cancelado” não são importados."
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-col gap-2"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: fabricaFixa,
     onChange: e => setFabricaFixa(e.target.value),
     className: "w-full md:w-80 border-2 rounded-md px-3 py-2 text-sm font-semibold",
@@ -17692,7 +17692,7 @@ function ImportarNFeXML({
       className: "pr-3"
     }, /*#__PURE__*/React.createElement("span", {
       className: "text-slate-400"
-    }, i.nf.natOp), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("select", {
+    }, i.nf.natOp), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement(SelectBusca, {
       value: i.tipo,
       onChange: e => setO(i.nf.chaveAcesso, {
         tipo: e.target.value
@@ -17708,7 +17708,7 @@ function ImportarNFeXML({
       className: "text-amber-600"
     }, " conferir")), /*#__PURE__*/React.createElement("td", {
       className: "pr-3"
-    }, /*#__PURE__*/React.createElement("select", {
+    }, /*#__PURE__*/React.createElement(SelectBusca, {
       value: i.representada,
       onChange: e => setO(i.nf.chaveAcesso, {
         representada: e.target.value
@@ -17861,7 +17861,7 @@ function CompararOrcamentoNF({
     value: c.id
   }, c.nome, comNF.get(c.id) ? ` (${comNF.get(c.id)} pedidos com NF)` : "")))), /*#__PURE__*/React.createElement(Field, {
     label: "Representada"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: representada || repUsada,
     onChange: e => setRepresentada(e.target.value),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -18641,55 +18641,96 @@ function IpiCaixa({ ipi, excluir, onChange }) {
       React.createElement("b", { style: { color: INK } }, "Excluir IPI do orçamento"),
       React.createElement("span", { className: "block text-[11px]", style: { color: "var(--mudo, #7a95b0)" } }, excluir ? "IPI fora do orçamento (não aparece no total nem no PDF)." : "IPI estimado dos itens: " + brl(ipi) + " — aparece à parte, somado ao total com IPI. Marque para tirar.")));
 }
-// Seletor de cliente com busca: mantém a seta da lista e deixa digitar parte do nome para filtrar. Recebe as mesmas props/<option> de um <select>.
+// Seletor com busca (Carlos, 03/12/2026): mantém a seta da lista e deixa digitar para filtrar. Recebe as mesmas props/<option> de um <select>.
+// Listas curtas (menos de 8 opções) e seleção múltipla continuam como <select> comum; <SelectBuscaCliente> sempre tem busca.
 function textoDeNo(n) {
   if (n == null || n === false) return "";
   if (Array.isArray(n)) return n.map(textoDeNo).join("");
   if (typeof n === "object" && n.props) return textoDeNo(n.props.children);
   return String(n);
 }
+function opcoesDeSelect(children) {
+  const out = [];
+  const coletar = n => {
+    React.Children.toArray(n).forEach(ch => {
+      if (ch && ch.type === "option") out.push({ v: String(ch.props.value == null ? textoDeNo(ch.props.children) : ch.props.value), t: textoDeNo(ch.props.children) });
+      else if (ch && ch.props && ch.props.children) coletar(ch.props.children);
+    });
+  };
+  coletar(children);
+  return out;
+}
+const TOKEN_LAYOUT_SELECT = /^(?:[a-z0-9]+:)*(?:flex(?:-.+)?|grow|shrink(?:-0)?|basis-.+|w-.+|min-w-.+|max-w-.+|self-.+|col-span-.+|m[trblxy]?-.+|order-.+)$/;
+function SelectBusca(props) {
+  const ops = opcoesDeSelect(props.children);
+  if (props.multiple || props.size > 1 || ops.length < 8) return React.createElement("select", props);
+  return React.createElement(SelectBuscaCliente, { ...props, dica: "Digite para buscar..." });
+}
 function SelectBuscaCliente(props) {
   const { value, onChange, children, disabled, className, style } = props;
   const [aberto, setAberto] = useState(false);
   const [busca, setBusca] = useState("");
   const [idx, setIdx] = useState(0);
-  const opcoes = [];
-  const coletar = n => {
-    React.Children.toArray(n).forEach(ch => {
-      if (ch && ch.type === "option") opcoes.push({ v: String(ch.props.value == null ? textoDeNo(ch.props.children) : ch.props.value), t: textoDeNo(ch.props.children) });
-      else if (ch && ch.props && ch.props.children) coletar(ch.props.children);
-    });
-  };
-  coletar(children);
+  const [pos, setPos] = useState(null);
+  const inputRef = useRef(null);
+  const listaRef = useRef(null);
+  const opcoes = opcoesDeSelect(children);
   const vAtual = String(value == null ? "" : value);
   const atual = opcoes.find(o => o.v === vAtual);
   const vazio = opcoes.find(o => o.v === "");
-  const q = norm(busca);
-  const lista = opcoes.filter(o => o.v !== "" && (!q || norm(o.t).includes(q)));
-  const escolher = v => { onChange({ target: { value: v } }); setAberto(false); setBusca(""); };
-  const textoAtual = atual && atual.v !== "" ? atual.t : "";
-  return React.createElement("div", { style: { position: "relative" } },
+  const nn = v => String(v || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const q = nn(busca).trim();
+  const lista = opcoes.filter(o => o.v !== "" && (!q || nn(o.t).includes(q)));
+  const escolher = v => { onChange({ target: { value: v }, currentTarget: { value: v }, preventDefault() {}, stopPropagation() {} }); setAberto(false); setBusca(""); };
+  const textoAtual = atual ? atual.t : "";
+  const abrir = () => {
+    if (disabled) return;
+    const el = inputRef.current;
+    if (el) {
+      const r = el.getBoundingClientRect();
+      const abaixo = window.innerHeight - r.bottom;
+      const emCima = abaixo < 190 && r.top > abaixo;
+      setPos(emCima ? { left: r.left, width: r.width, bottom: window.innerHeight - r.top + 2, maxHeight: Math.min(260, r.top - 12) } : { left: r.left, width: r.width, top: r.bottom + 2, maxHeight: Math.max(120, Math.min(260, abaixo - 12)) });
+    }
+    setAberto(true);
+  };
+  useEffect(() => {
+    if (!aberto) return;
+    const fechar = e => { if (e && e.target && listaRef.current && listaRef.current.contains(e.target)) return; setAberto(false); setBusca(""); };
+    window.addEventListener("scroll", fechar, true);
+    window.addEventListener("resize", fechar);
+    return () => { window.removeEventListener("scroll", fechar, true); window.removeEventListener("resize", fechar); };
+  }, [aberto]);
+  const cls = String(className || "");
+  const classeWrapper = cls.split(/\s+/).filter(t => TOKEN_LAYOUT_SELECT.test(t)).join(" ");
+  const st = style || {};
+  const estWrapper = { position: "relative" };
+  const estInput = { ...st, width: "100%", paddingRight: 30, cursor: disabled ? "not-allowed" : "text" };
+  ["width", "minWidth", "maxWidth", "flex", "margin", "marginTop", "marginBottom", "marginLeft", "marginRight", "alignSelf"].forEach(k => { if (st[k] != null) { estWrapper[k] = st[k]; } });
+  ["margin", "marginTop", "marginBottom", "marginLeft", "marginRight", "flex", "alignSelf"].forEach(k => { delete estInput[k]; });
+  return React.createElement("div", { className: classeWrapper, style: estWrapper },
     React.createElement("input", {
-      type: "text", autoComplete: "off", disabled, className,
+      ref: inputRef, type: "text", autoComplete: "off", disabled, className,
+      id: props.id, title: props.title, name: props.name,
       "aria-label": props["aria-label"], "data-testid": props["data-testid"],
       value: aberto ? busca : textoAtual,
-      placeholder: aberto ? (textoAtual || "Digite o nome do cliente...") : (vazio ? vazio.t : "Selecione..."),
-      style: { ...(style || {}), paddingRight: 30, cursor: disabled ? "not-allowed" : "text" },
-      onFocus: () => { setAberto(true); setBusca(""); setIdx(0); },
-      onClick: () => setAberto(true),
-      onChange: e => { setBusca(e.target.value); setAberto(true); setIdx(0); },
+      placeholder: aberto ? (textoAtual || props.dica || "Digite o nome do cliente...") : (vazio ? vazio.t : "Selecione..."),
+      style: estInput,
+      onFocus: () => { setBusca(""); setIdx(0); abrir(); },
+      onClick: () => { if (!aberto) abrir(); },
+      onChange: e => { setBusca(e.target.value); setIdx(0); if (!aberto) abrir(); },
       onBlur: () => setTimeout(() => setAberto(false), 150),
       onKeyDown: e => {
-        if (e.key === "ArrowDown") { e.preventDefault(); setAberto(true); setIdx(i => Math.min(i + 1, Math.max(lista.length - 1, 0))); }
+        if (e.key === "ArrowDown") { e.preventDefault(); if (!aberto) abrir(); setIdx(i => Math.min(i + 1, Math.max(lista.length - 1, 0))); }
         else if (e.key === "ArrowUp") { e.preventDefault(); setIdx(i => Math.max(i - 1, 0)); }
         else if (e.key === "Enter") { if (aberto && lista[idx]) { e.preventDefault(); escolher(lista[idx].v); } }
         else if (e.key === "Escape") { setAberto(false); setBusca(""); }
       }
     }),
     React.createElement("span", { "aria-hidden": "true", style: { position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", pointerEvents: "none", fontSize: 10, opacity: .6 } }, "▼"),
-    aberto && !disabled && React.createElement("div", { "data-testid": "cliente-lista", style: { position: "absolute", left: 0, right: 0, top: "calc(100% + 2px)", zIndex: 60, maxHeight: 260, overflowY: "auto", background: "var(--card, #fff)", color: "inherit", border: "1px solid var(--line, #cbd5e1)", borderRadius: 8, boxShadow: "0 8px 24px rgba(0,0,0,.25)" } },
+    aberto && !disabled && pos && React.createElement("div", { ref: listaRef, "data-testid": "cliente-lista", style: { position: "fixed", left: pos.left, width: pos.width, top: pos.top, bottom: pos.bottom, zIndex: 9999, maxHeight: pos.maxHeight, overflowY: "auto", background: "var(--card, #fff)", color: "var(--ink, inherit)", border: "1px solid var(--line, #cbd5e1)", borderRadius: 8, boxShadow: "0 8px 24px rgba(0,0,0,.3)" } },
       vazio && !busca && vazio.t && React.createElement("div", { onMouseDown: e => { e.preventDefault(); escolher(""); }, style: { padding: "8px 12px", fontSize: 13, opacity: .6, fontStyle: "italic", cursor: "pointer" } }, vazio.t),
-      lista.length === 0 && React.createElement("div", { style: { padding: "8px 12px", fontSize: 13, opacity: .6 } }, "Nenhum cliente encontrado"),
+      lista.length === 0 && React.createElement("div", { style: { padding: "8px 12px", fontSize: 13, opacity: .6 } }, "Nada encontrado"),
       lista.map((o, i) => React.createElement("div", { key: o.v, onMouseDown: e => { e.preventDefault(); escolher(o.v); }, onMouseEnter: () => setIdx(i), style: { padding: "8px 12px", fontSize: 13, cursor: "pointer", fontWeight: o.v === vAtual ? 700 : 400, background: i === idx ? "rgba(59,130,246,.18)" : "transparent" } }, o.t))));
 }
 function ModelosProntos({ representada, produtos, pedidosEspelho, clientes, modelos, setModelos, itensAtuais, tabelaPreco, onAplicar }) {
@@ -19573,7 +19614,7 @@ function NovoPedidoEspelho({
     className: "grid grid-cols-1 md:grid-cols-2 gap-3"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Empresa / Representada *"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: representada,
     onChange: e => setRepresentada(e.target.value),
     className: "w-full border-2 rounded-md px-3 py-2 text-sm",
@@ -19625,7 +19666,7 @@ function NovoPedidoEspelho({
     onChange: e => setConsumidorFinal(e.target.checked)
   }), "Consumidor final (venda sem cliente cadastrado)"), /*#__PURE__*/React.createElement(Field, {
     label: "Vendedor"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: vendedorId,
     onChange: e => setVendedorId(e.target.value),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -19642,7 +19683,7 @@ function NovoPedidoEspelho({
     value: v.id
   }, v.nome)))), /*#__PURE__*/React.createElement(Field, {
     label: "Status"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: status,
     onChange: e => setStatus(e.target.value),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -19651,7 +19692,7 @@ function NovoPedidoEspelho({
     }
   }, /*#__PURE__*/React.createElement("option", null, "Pedido"), /*#__PURE__*/React.createElement("option", null, "Amostra"), /*#__PURE__*/React.createElement("option", null, "Orçamento"), /*#__PURE__*/React.createElement("option", null, "Bonificação"), /*#__PURE__*/React.createElement("option", null, "Troca"))), /*#__PURE__*/React.createElement(Field, {
     label: "Situação"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: situacao,
     onChange: e => setSituacao(e.target.value),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -19697,7 +19738,7 @@ function NovoPedidoEspelho({
     return conds.length > 0 ?
     /*#__PURE__*/
     /*#__PURE__*/
-    React.createElement("select", {
+    React.createElement(SelectBusca, {
       value: condicaoPagamento,
       onChange: e => setCondicaoPagamento(e.target.value),
       className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -19726,7 +19767,7 @@ function NovoPedidoEspelho({
     });
   })()), /*#__PURE__*/React.createElement(Field, {
     label: "Forma de pagamento"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: formaPagamento,
     onChange: e => setFormaPagamento(e.target.value),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -19793,7 +19834,7 @@ function NovoPedidoEspelho({
   }, tabelasDisponiveis.length > 0 ?
   /*#__PURE__*/
   /*#__PURE__*/
-  React.createElement("select", {
+  React.createElement(SelectBusca, {
     value: tabelaPreco,
     onChange: e => setTabelaPreco(e.target.value),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -20289,7 +20330,7 @@ function NovoPedidoEspelho({
     className: "grid grid-cols-1 md:grid-cols-2 gap-3"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Frete"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: frete,
     onChange: e => { freteManualRef.current = true; setFrete(e.target.value); },
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -20537,7 +20578,7 @@ function SelectCondicaoPagamento({ valor, onChange, condicoes, representada, cla
     return React.createElement("input", { value: atual, onChange: e => onChange(e.target.value), placeholder: representada ? "Nenhum prazo cadastrado para esta representada — digite" : "Escolha a representada", className, style });
   }
   const rotulo = c => c.nome + (c.representada ? "" : " (todas)") + (c.prazos && c.prazos.length && !/dia|vista/i.test(c.nome) ? " — " + c.prazos.join("/") + " dias" : "");
-  return React.createElement("select", { value: atual, onChange: e => onChange(e.target.value), className, style },
+  return React.createElement(SelectBusca, { value: atual, onChange: e => onChange(e.target.value), className, style },
     React.createElement("option", { value: "" }, "Selecione o prazo..."),
     atual && !conds.some(c => c.nome === atual) && React.createElement("option", { value: atual }, atual + " (atual)"),
     conds.map(c => React.createElement("option", { key: c.id || c.nome, value: c.nome }, rotulo(c))));
@@ -21029,7 +21070,7 @@ ${condicoesComerciaisHTML(orc) || (orc.obsCliente ? `<div class="obs"><strong>Ob
     style: {
       borderColor: LINE
     }
-  }), /*#__PURE__*/React.createElement("select", {
+  }), /*#__PURE__*/React.createElement(SelectBusca, {
     value: filtroSituacao,
     onChange: e => setFiltroSituacao(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm",
@@ -21190,7 +21231,7 @@ ${condicoesComerciaisHTML(orc) || (orc.obsCliente ? `<div class="obs"><strong>Ob
       className: "flex items-center gap-1.5"
     }, /*#__PURE__*/React.createElement("span", {
       className: "text-[10px] font-bold text-slate-400 uppercase tracking-wide"
-    }, "Situação:"), /*#__PURE__*/React.createElement("select", {
+    }, "Situação:"), /*#__PURE__*/React.createElement(SelectBusca, {
       value: situacao,
       onChange: e => atualizarSituacao(p.id, e.target.value),
       className: "text-[11px] border rounded-md px-2 py-1 font-semibold",
@@ -21273,7 +21314,7 @@ ${condicoesComerciaisHTML(orc) || (orc.obsCliente ? `<div class="obs"><strong>Ob
       className: "grid grid-cols-1 md:grid-cols-3 gap-3"
     }, /*#__PURE__*/React.createElement(Field, {
       label: "Representada"
-    }, /*#__PURE__*/React.createElement("select", {
+    }, /*#__PURE__*/React.createElement(SelectBusca, {
       value: form.representada,
       onChange: setF("representada"),
       className: inputCls,
@@ -21313,7 +21354,7 @@ ${condicoesComerciaisHTML(orc) || (orc.obsCliente ? `<div class="obs"><strong>Ob
       style: estiloLinha
     })), /*#__PURE__*/React.createElement(Field, {
       label: "Vendedor"
-    }, /*#__PURE__*/React.createElement("select", {
+    }, /*#__PURE__*/React.createElement(SelectBusca, {
       value: form.vendedorId,
       onChange: e => {
         const v = vendedoresAtivos.find(x => x.id === e.target.value);
@@ -21791,7 +21832,7 @@ function ListaPedidosEspelho({
     placeholder: "🔎 Buscar cliente, nº do pedido, NF, ordem de compra…",
     className: "flex-1 min-w-[220px] border rounded-md px-3 py-2 text-sm",
     style: estiloLinha
-  }), /*#__PURE__*/React.createElement("select", {
+  }), /*#__PURE__*/React.createElement(SelectBusca, {
     value: filtroRep,
     onChange: e => {
       setFiltroRep(e.target.value);
@@ -21806,7 +21847,7 @@ function ListaPedidosEspelho({
   }, "⚠️ Sem representada (", semRepCount, ")"), opcoesRep.map(r => /*#__PURE__*/React.createElement("option", {
     key: r,
     value: r
-  }, r))), /*#__PURE__*/React.createElement("select", {
+  }, r))), /*#__PURE__*/React.createElement(SelectBusca, {
     value: filtroTipo,
     onChange: e => {
       setFiltroTipo(e.target.value);
@@ -21885,7 +21926,7 @@ function ListaPedidosEspelho({
     className: "grid grid-cols-1 md:grid-cols-4 gap-3"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Tipo"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: lote.tipo,
     onChange: e => setLote(l => ({
       ...l,
@@ -21900,7 +21941,7 @@ function ListaPedidosEspelho({
     value: t
   }, TIPO_PEDIDO_ROTULO[t])))), /*#__PURE__*/React.createElement(Field, {
     label: "Representada"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: lote.representada,
     onChange: e => setLote(l => ({
       ...l,
@@ -21915,7 +21956,7 @@ function ListaPedidosEspelho({
     value: r
   }, r)))), /*#__PURE__*/React.createElement(Field, {
     label: "Vendedor"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: lote.vendedorId,
     onChange: e => setLote(l => ({
       ...l,
@@ -22012,7 +22053,7 @@ function ListaPedidosEspelho({
     className: "grid grid-cols-1 md:grid-cols-3 gap-3"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Representada"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.representada,
     onChange: setF("representada"),
     className: inputCls,
@@ -22052,7 +22093,7 @@ function ListaPedidosEspelho({
     style: estiloLinha
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Vendedor"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.vendedorId,
     onChange: e => {
       const v = vendedoresAtivos.find(x => x.id === e.target.value);
@@ -22071,7 +22112,7 @@ function ListaPedidosEspelho({
     value: v.id
   }, v.nome)))), /*#__PURE__*/React.createElement(Field, {
     label: "Tipo"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.status,
     onChange: setF("status"),
     className: inputCls,
@@ -22089,7 +22130,7 @@ function ListaPedidosEspelho({
     style: estiloLinha
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Faturamento"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.pedidoStatus,
     onChange: setF("pedidoStatus"),
     className: inputCls,
@@ -22650,7 +22691,7 @@ function NovaDevolucaoNFD({
     className: "grid grid-cols-1 md:grid-cols-2 gap-3"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Motivo da devolução"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: motivo,
     onChange: e => setMotivo(e.target.value),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -22878,7 +22919,7 @@ function SeletorCategoria({
   const mostraOutro = categoria === "Outro";
   return /*#__PURE__*/ /*#__PURE__*/React.createElement("div", {
     className: `grid grid-cols-1 ${mostraOutro ? "sm:grid-cols-2" : ""} gap-2 ${className}`
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: categoria,
     onChange: e => onChangeCategoria(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm",
@@ -23132,7 +23173,7 @@ function Equipe({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Cor de identificação"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.cor,
     onChange: set("cor"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -23244,7 +23285,7 @@ function Equipe({
     className: "grid grid-cols-1 md:grid-cols-3 gap-3"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Período para fechamento"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.flexPeriodo,
     onChange: set("flexPeriodo"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -23342,7 +23383,7 @@ function Equipe({
     style: {
       borderColor: LINE
     }
-  }), /*#__PURE__*/React.createElement("select", {
+  }), /*#__PURE__*/React.createElement(SelectBusca, {
     value: novoTreinamentoTipo,
     onChange: e => setNovoTreinamentoTipo(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm",
@@ -24500,7 +24541,7 @@ function Clientes({
     }
   }, buscaMsg), /*#__PURE__*/React.createElement("div", {
     className: "mt-3 flex flex-col md:flex-row gap-3"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: vendedorId,
     onChange: e => setVendedorId(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm flex-1",
@@ -25149,7 +25190,7 @@ function ImportadorMapeavel({
     style: {
       color: INK
     }
-  }, c.label), /*#__PURE__*/React.createElement("select", {
+  }, c.label), /*#__PURE__*/React.createElement(SelectBusca, {
     value: mapeamento[c.id] || "",
     onChange: e => setMapeamento(m => ({
       ...m,
@@ -25765,7 +25806,7 @@ function ImportarFaixasFabrica({
     }
   }, "3. Preço padrão do produto"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-slate-500 mb-2"
-  }, "É o preço usado quando o pedido não tem faixa escolhida."), /*#__PURE__*/React.createElement("select", {
+  }, "É o preço usado quando o pedido não tem faixa escolhida."), /*#__PURE__*/React.createElement(SelectBusca, {
     value: padrao,
     onChange: e => setPadrao(e.target.value),
     "aria-label": "Preço padrão",
@@ -26037,7 +26078,7 @@ function ImportarTabelaPrecoRepresentada({
     className: "flex flex-wrap gap-3 mb-4"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Representada"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: representadaId,
     onChange: e => setRepresentadaId(e.target.value),
     className: "w-full md:w-72 border rounded-md px-3 py-2 text-sm",
@@ -26224,7 +26265,7 @@ function ImportacaoFotosLote({
     className: "flex flex-wrap items-center gap-3 mb-3"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Vincular fotos pelo campo"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: campoVinculo,
     onChange: e => setCampoVinculo(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm",
@@ -26281,7 +26322,7 @@ function ImportacaoFotosLote({
     src: a.previewUrl,
     alt: "",
     className: "w-10 h-10 object-contain bg-white rounded"
-  }), /*#__PURE__*/React.createElement("select", {
+  }), /*#__PURE__*/React.createElement(SelectBusca, {
     value: a.produtoId,
     onChange: e => alterarProduto(idx, e.target.value),
     className: "flex-1 border rounded-md px-2 py-1 text-sm",
@@ -26493,7 +26534,7 @@ function CatalogoGrid({ filtrados, marcas, filtroMarca, setFiltroMarca, onEditar
     ),
     temLinhas && React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" } },
       React.createElement("label", { style: { fontSize: 12, fontWeight: 700, color: INK } }, "Linha:"),
-      React.createElement("select", {
+      React.createElement(SelectBusca, {
         value: selAtual,
         onChange: function(e) { setLinhaSel(e.target.value); },
         style: { fontSize: 13, padding: "6px 10px", borderRadius: 8, border: "1px solid " + LINE, background: "var(--card)", color: INK, maxWidth: "100%" }
@@ -28408,7 +28449,7 @@ function Produtos({
     }
   }, "Cancelar"))), /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap items-center gap-3"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: filtroRepresentada,
     onChange: e => setFiltroRepresentada(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm",
@@ -28806,7 +28847,7 @@ function CondicoesPagamentoCadastro({
     }))
   }), " Acréscimo"))), /*#__PURE__*/React.createElement(Field, {
     label: "Associar com a representada"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.representada,
     onChange: set("representada"),
     className: "w-full border rounded-md px-3 py-2 text-sm mt-1",
@@ -29292,7 +29333,7 @@ function PoliticaComercialCampos({
     className: "grid grid-cols-1 md:grid-cols-3 gap-3"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Situação do contrato"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: p.status,
     onChange: e => setP("status", e.target.value),
     "aria-label": "Situação do contrato",
@@ -29318,7 +29359,7 @@ function PoliticaComercialCampos({
     className: "md:col-span-3"
   }, inp("vigencia", "ex: 12 meses, renova automático"))), /*#__PURE__*/React.createElement(Field, {
     label: "Exclusividade"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: p.exclusividade,
     onChange: e => setP("exclusividade", e.target.value),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -30260,7 +30301,7 @@ function RepresentadasCadastro({
     className: "grid grid-cols-1 md:grid-cols-2 gap-3"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "Casas decimais no preço do produto"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.casasDecimaisPreco,
     onChange: set("casasDecimaisPreco"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -30275,7 +30316,7 @@ function RepresentadasCadastro({
     value: n
   }, n)))), /*#__PURE__*/React.createElement(Field, {
     label: "Casas decimais na quantidade (venda fracionada)"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.casasDecimaisQuantidade,
     onChange: set("casasDecimaisQuantidade"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -30312,7 +30353,7 @@ function RepresentadasCadastro({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Agendar próxima visita"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.agendarProximaVisita,
     onChange: set("agendarProximaVisita"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -30327,7 +30368,7 @@ function RepresentadasCadastro({
     value: "nunca"
   }, "Nunca agendar"))), /*#__PURE__*/React.createElement(Field, {
     label: "Gerar cobrança"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.gerarCobranca,
     onChange: set("gerarCobranca"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -30342,7 +30383,7 @@ function RepresentadasCadastro({
     value: "nunca"
   }, "Nunca gerar"))), /*#__PURE__*/React.createElement(Field, {
     label: "Venda com estoque zerado"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.vendaEstoqueZerado,
     onChange: set("vendaEstoqueZerado"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -30357,7 +30398,7 @@ function RepresentadasCadastro({
     value: "avisar"
   }, "Avisar, mas permitir"))), /*#__PURE__*/React.createElement(Field, {
     label: "Mensagem para cliente em atraso"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.mensagemClienteAtraso,
     onChange: set("mensagemClienteAtraso"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -30791,7 +30832,7 @@ function TransportadorasCadastro({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Contribuinte"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.contribuinte,
     onChange: set("contribuinte"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -31178,7 +31219,7 @@ function Metas({
     }
   })), /*#__PURE__*/React.createElement(Field, {
     label: "Representada"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: form.representada,
     onChange: set("representada"),
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -32417,7 +32458,7 @@ function FluxoCaixa({
     style: {
       borderColor: LINE
     }
-  }), /*#__PURE__*/React.createElement("select", {
+  }), /*#__PURE__*/React.createElement(SelectBusca, {
     value: tipo,
     onChange: e => setTipo(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm",
@@ -32609,7 +32650,7 @@ function FluxoCaixa({
       }
     })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
       className: "text-[10px] font-bold uppercase text-slate-400"
-    }, "Tipo"), /*#__PURE__*/React.createElement("select", {
+    }, "Tipo"), /*#__PURE__*/React.createElement(SelectBusca, {
       value: editForm.tipo,
       onChange: setEF("tipo"),
       className: "w-full border rounded-md px-3 py-2 text-sm mt-0.5",
@@ -32622,7 +32663,7 @@ function FluxoCaixa({
       value: "saida"
     }, "Saída"))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
       className: "text-[10px] font-bold uppercase text-slate-400"
-    }, "Etiqueta"), /*#__PURE__*/React.createElement("select", {
+    }, "Etiqueta"), /*#__PURE__*/React.createElement(SelectBusca, {
       value: editForm.tag,
       onChange: setEF("tag"),
       className: "w-full border rounded-md px-3 py-2 text-sm mt-0.5",
@@ -32812,7 +32853,7 @@ function ContasPagar({
     }
   })), /*#__PURE__*/React.createElement("div", {
     className: "mt-3 flex flex-wrap items-end gap-3"
-  }, /*#__PURE__*/React.createElement("select", {
+  }, /*#__PURE__*/React.createElement(SelectBusca, {
     value: vendedorId,
     onChange: e => setVendedorId(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm w-full md:w-64",
@@ -33020,7 +33061,7 @@ function ContasReceber({
     outroValor: descricaoOutro,
     onChangeOutro: setDescricaoOutro,
     className: "md:col-span-2"
-  }), /*#__PURE__*/React.createElement("select", {
+  }), /*#__PURE__*/React.createElement(SelectBusca, {
     value: representada,
     onChange: e => setRepresentada(e.target.value),
     className: "border rounded-md px-3 py-2 text-sm",

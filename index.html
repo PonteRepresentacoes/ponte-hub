@@ -625,7 +625,7 @@ const {
 } = React;
 
 // ---------- Brand tokens ----------
-const APP_VERSAO = "1.9.46";
+const APP_VERSAO = "1.9.47";
 const NOVIDADES_KEY = `ponte-hub-novidades-visto-v${APP_VERSAO}`;
 const APP_CHECK_URL = "https://raw.githubusercontent.com/PonteRepresentacoes/ponte-hub/main/index.html";
 const NAVY = "#0B1220";
@@ -3153,7 +3153,7 @@ function Sidebar({
 function PopupNovidades({
   onFechar
 }) {
-  const novidadesLista = ["Proteção contra aparelho desatualizado: se outro aparelho salvou alterações mais novas, o Hub agora junta as mudanças dos dois (item a item) em vez de gravar por cima, e guarda uma cópia de segurança do que estava no servidor. Evita perder, por exemplo, a política de uma representada ou pedidos feitos em outro aparelho.", "Ordem de compra do cliente em PDF \"Solicitação de Cotação de Preços\" (colunas Código, Referência, UM, Quantidade e peso, sem preço — ex.: Brasmol → Prat-K): a importação agora casa pela Referência com o catálogo, lê a quantidade da coluna certa, usa o preço da tabela com os descontos por item e escolhe o cliente pelo CNPJ (matriz ou filial).", "Busca em todos os seletores: qualquer lista com 8 ou mais opções (clientes, produtos, representadas, vendedores, transportadoras…) agora permite digitar para filtrar, mantendo a seta; listas curtas continuam como estavam. Inclui \"Já é cliente cadastrado?\" no cadastro de prospect.", "Cliente duplicado bloqueado: ao cadastrar um cliente que já está no sistema (mesmo CNPJ, ou mesmo nome quando falta o CNPJ) aparece um alerta e o cadastro é bloqueado — na Ficha Rápida, em Clientes, na importação de cadastros pendentes e de planilha e ao adicionar prospect.", "Ficha do cliente: no quadro \"Oportunidade SUFRAMA\" o botão \"🔎 Consultar na SUFRAMA\" fica ao lado do número da inscrição e abre a consulta de situação cadastral da SUFRAMA em outra aba, para quando a busca automática não trouxer a inscrição.", "Escolher cliente: o campo Cliente agora aceita digitar parte do nome para buscar (a lista com a seta continua funcionando) — no Novo pedido, na edição do orçamento, na Ficha Rápida, relatórios e demais telas.", "Fotos dos produtos: no catálogo (cartões), na tabela de produtos e na edição do produto a foto agora aparece inteira, ajustada ao tamanho do cartão (fundo branco), em vez de cortada — vale para as imagens que você envia direto no sistema.", "Referência da fábrica: aparece em cada item do pedido/orçamento (no Novo pedido, na edição e no detalhe do orçamento) e no PDF e no catálogo do orçamento, na coluna \"Ref. fábrica\" (vem do campo Referência do cadastro do produto).", "IPI à parte no orçamento: o IPI de cada produto (% do cadastro, ex.: Prat-K) aparece destacado no resultado do pedido, na edição do orçamento, no PDF e na mensagem do WhatsApp, somado em \"Total com IPI\". A caixa \"Excluir IPI do orçamento\" tira o IPI de tudo; o total do pedido (e a comissão) continuam sem IPI.", "Novo pedido: o quadro \"Descontos por item\" (comercial e extra) agora fica logo abaixo do botão Ver catálogo, perto da lista de itens.", "Descontos por item: cada item do pedido e do orçamento ganhou seus próprios campos de desconto comercial e extra, livres para editar (recalcula só o preço daquele item; \"↺ padrão\" volta ao desconto geral).", "Prat-K: os campos Desconto comercial (16,04%) e Desconto extra (15%) por item agora vêm sempre preenchidos no pedido e na edição do orçamento, mesmo que a política da representada seja regravada por outro aparelho.", "Ficha Rápida: ao escolher \"Cliente já cadastrado\" aparece só a lista de clientes; a busca por CNPJ e a ficha abrem depois que você escolhe o cliente.", "Catálogo no celular: agora mostra 3 itens por linha (cartões compactos, com quantidade e botão Add em cada um). Fotos das luvas Kalipso corrigidas: 93 modelos que mostravam só os pictogramas das normas (EN 388, EN 407…) passaram a mostrar a luva; K-30 e Faixa Lombar ganharam foto.", "Importar cotação ou ordem de compra do cliente (Novo pedido > Itens) agora lê também PDFs sem preço, só com código e quantidade (ex.: cotação da Perin para a Prat-K): casa pelo código, usa o preço da tabela com os descontos por item, mantém a quantidade pedida e avisa o que está fora do múltiplo do lote; também seleciona representada, cliente e nº da cotação quando estão no arquivo.", "Prat-K: tabela de preços atualizada (cotação 21/08: 441 preços novos, 128 itens novos, 136 itens fora da lista marcados como excluídos) e dois descontos por item no pedido e na edição do orçamento — comercial 16,04% e extra 15% — em cascata sobre o preço de tabela; os preços dos itens, o catálogo e o PDF já saem com os descontos.", "Condições de pagamento: dá para adicionar vários prazos de uma vez (ex.: 42/56/70/84/98); o que estiver digitado no campo ou no nome também entra ao salvar.", "Modelos prontos de orçamento no Novo pedido: escolha a marca e aparecem os modelos por segmento (Material de construção, Material elétrico, Home center, Restaurante, Supermercado, Bazar…). Crie com \"Criar modelos sugeridos\" (itens mais vendidos pelo histórico), pelo catálogo ou salvando os itens do pedido; um toque em \"Aplicar ao pedido\" preenche os itens.", "Catálogo com \"Adicionar\" no próprio cartão (quantidade − / + e botão), como no Vesh: dentro do pedido/orçamento soma o item na hora; em Produtos monta um orçamento em andamento com a barra \"Criar orçamento\", que abre o Novo pedido já como Orçamento com os itens.", "Produtos: ao clicar num cartão do catálogo, a edição do item abre na hora (no topo da tela) e, ao salvar ou cancelar, você volta ao catálogo na mesma posição em que estava.", "App de Vendas: o cartão voltou a se chamar \"Central de Pedidos\" (pedidos, espelho e NF).", "Botão \"← Voltar\" em todas as telas (barra no topo, junto com \"🏠 Início\"): volta para a tela anterior ou fecha o formulário aberto. Funciona também com o botão voltar do celular e Alt+←.", "App de Vendas agora abre direto na tela de Ferramentas (a Rotina de Hoje é o primeiro cartão).", "Botão \"🔄 Atualizar e baixar dados\" no menu (e na tela de login): envia o que estiver pendente, baixa todos os dados para uso offline, busca a versão mais nova do app e reinicia sozinho.", "Tela de login: olhinho para mostrar/ocultar o código de acesso.", "App de Vendas redesenhado: Rotina de Hoje com contadores no topo, cartões enxutos e botões de ligar e WhatsApp direto no cliente; Ferramentas em grade de 2 colunas, agrupadas por uso.", "Modo offline: o Hub abre e funciona sem internet (consulta, orçamentos, pedidos). As alterações ficam salvas no aparelho e sincronizam sozinhas quando a rede volta; um aviso no canto mostra o estado. Abra o Hub uma vez com internet em cada aparelho para habilitar.", "Importação de planilha de preços reconhece listas com colunas \"Item\", \"Preço\", \"Lote Mult.\" e \"Linha\" (Prat-K); quando a planilha tem uma só coluna de preço, ela vira o preço de venda dos produtos novos.", "Kalipso: o frete só fica CIF a partir de R$ 7.000,00; abaixo disso o pedido/orçamento fica FOB automaticamente (você ainda pode trocar na mão no novo pedido). Vale também ao editar o orçamento.", "Importação por cotação em PDF: o preço da cotação agora vira o preço de venda dos produtos novos (e dos existentes que estavam sem preço); produto que já tem preço de venda só ganha a nova tabela.", "Importação de preços da fábrica agora aceita cotação em PDF (Kalipso, Taschibra e Goedert/Nobre): lê só os itens (código, descrição e preço), ignora o cliente e já liga ao produto existente pelo código, referência ou nome.", "Kalipso: orçamento (PDF) com quadro \"Condições Comerciais\" (pagamento, validade, frete CIF/FOB, transportadora e redespacho) e \"Observações Gerais\". Novos campos Redespacho e Validade da proposta no pedido, no orçamento e na edição.", "Kalipso: o campo \"Observação para o cliente\" já vem preenchido com o pedido mínimo para Roraima (R$ 2.000,00, despacho em SP para a transportadora do cliente) e o frete CIF a partir de R$ 7.000,00; também sai no PDF do orçamento.", "Catálogo do orçamento redesenhado (cabeçalho, cartões grandes com foto, total em destaque) e botões \"Catálogo\" e \"Catálogo s/ preço\" direto no cartão do orçamento, sem abrir a edição.", "Orçamento e pedido: \"Condição de pagamento\" agora é uma lista com os prazos da representada (Kalipso: 16 prazos), em vez de campo de digitação.", "PDF do orçamento (e catálogo do orçamento) agora traz a foto de cada produto.", "Orçamentos: botão \"Gerar orçamento\" (PDF com preços) e \"Sem preço\" direto no cartão do orçamento, sem precisar abrir a edição.", "Catálogo agrupado por linha (Kalipso: Jaguar, Leopardo, Kronos, Tatex, Nitrili-Ka…): títulos por linha e filtro \"Linha\" no catálogo do pedido e em Produtos.", "Catálogo do pedido: filtra pelo que for digitado no campo Produto (código, nome, marca, referência, código de barras ou C.A.), Enter abre o catálogo, cada item mostra quantidade mínima e caixa master e o preço da tabela escolhida. Quantidade no pedido agora segue o múltiplo mínimo do item.", "Busca de imagens do produto: a foto escolhida fica guardada no Cloudinary (não depende mais do site de origem).", "Pedido Kalipso: a tabela de preço é escolhida pela classificação do cliente (Premium −7%, Standard −5%, Basic/novo com faixas de comissão 7% a 3%) e mostra a comissão.", "Cadastro de produto: busca de imagens na web, campo de endereço da imagem, abrir busca do Google e enviar do aparelho.", "Óculos Kalipso agora com foto da cor da lente (amarela, cinza, incolor, verde, AF, espelhada).", "Fotos Kalipso corrigidas por cor e tamanho (luvas, óculos Ibiza/Cancun, coletes, cones, etc.) usando as fotos do site da Kalipso.", "PDF do orçamento agora traz CNPJ, inscrição estadual e endereço completo do cliente.", "Botão \"Atualizar Fotos\" na seção Produtos — aparece ao filtrar uma representada com fotos mapeadas (somente master).", "Aviso automático de nova versão — banner aparece quando há atualização disponível no servidor.", "Importação de tabelas aprimorada — captura Un, Qtd. mínima, C.A., Família e Referência (Estruturado) da Kalipso.", "Bug corrigido — coluna Embalagem agora mostra a unidade real (PC, PR…) em vez de \"Caixa master\".", "Tabela de produtos — colunas Qtd. Mínima, Caixa Master e Referência adicionadas à visualização padrão.", "Reordenação e exclusão de clientes — arraste para reorganizar a lista, estilo Canva."];
+  const novidadesLista = ["Orçamento: no botão Editar há o novo \"📥 Atualizar com o retorno da fábrica (PDF / Excel)\". Envie o arquivo que a fábrica mandou (com código/referência, quantidade e preço): o Hub compara por código com os itens do orçamento, mostra o que muda (quantidade e preço, itens que não vieram, itens só da fábrica) e só aplica quando você confirma. Preços vindos da fábrica ficam fixos (não são refeitos ao mudar o desconto geral).", "Proteção contra aparelho desatualizado: se outro aparelho salvou alterações mais novas, o Hub agora junta as mudanças dos dois (item a item) em vez de gravar por cima, e guarda uma cópia de segurança do que estava no servidor. Evita perder, por exemplo, a política de uma representada ou pedidos feitos em outro aparelho.", "Ordem de compra do cliente em PDF \"Solicitação de Cotação de Preços\" (colunas Código, Referência, UM, Quantidade e peso, sem preço — ex.: Brasmol → Prat-K): a importação agora casa pela Referência com o catálogo, lê a quantidade da coluna certa, usa o preço da tabela com os descontos por item e escolhe o cliente pelo CNPJ (matriz ou filial).", "Busca em todos os seletores: qualquer lista com 8 ou mais opções (clientes, produtos, representadas, vendedores, transportadoras…) agora permite digitar para filtrar, mantendo a seta; listas curtas continuam como estavam. Inclui \"Já é cliente cadastrado?\" no cadastro de prospect.", "Cliente duplicado bloqueado: ao cadastrar um cliente que já está no sistema (mesmo CNPJ, ou mesmo nome quando falta o CNPJ) aparece um alerta e o cadastro é bloqueado — na Ficha Rápida, em Clientes, na importação de cadastros pendentes e de planilha e ao adicionar prospect.", "Ficha do cliente: no quadro \"Oportunidade SUFRAMA\" o botão \"🔎 Consultar na SUFRAMA\" fica ao lado do número da inscrição e abre a consulta de situação cadastral da SUFRAMA em outra aba, para quando a busca automática não trouxer a inscrição.", "Escolher cliente: o campo Cliente agora aceita digitar parte do nome para buscar (a lista com a seta continua funcionando) — no Novo pedido, na edição do orçamento, na Ficha Rápida, relatórios e demais telas.", "Fotos dos produtos: no catálogo (cartões), na tabela de produtos e na edição do produto a foto agora aparece inteira, ajustada ao tamanho do cartão (fundo branco), em vez de cortada — vale para as imagens que você envia direto no sistema.", "Referência da fábrica: aparece em cada item do pedido/orçamento (no Novo pedido, na edição e no detalhe do orçamento) e no PDF e no catálogo do orçamento, na coluna \"Ref. fábrica\" (vem do campo Referência do cadastro do produto).", "IPI à parte no orçamento: o IPI de cada produto (% do cadastro, ex.: Prat-K) aparece destacado no resultado do pedido, na edição do orçamento, no PDF e na mensagem do WhatsApp, somado em \"Total com IPI\". A caixa \"Excluir IPI do orçamento\" tira o IPI de tudo; o total do pedido (e a comissão) continuam sem IPI.", "Novo pedido: o quadro \"Descontos por item\" (comercial e extra) agora fica logo abaixo do botão Ver catálogo, perto da lista de itens.", "Descontos por item: cada item do pedido e do orçamento ganhou seus próprios campos de desconto comercial e extra, livres para editar (recalcula só o preço daquele item; \"↺ padrão\" volta ao desconto geral).", "Prat-K: os campos Desconto comercial (16,04%) e Desconto extra (15%) por item agora vêm sempre preenchidos no pedido e na edição do orçamento, mesmo que a política da representada seja regravada por outro aparelho.", "Ficha Rápida: ao escolher \"Cliente já cadastrado\" aparece só a lista de clientes; a busca por CNPJ e a ficha abrem depois que você escolhe o cliente.", "Catálogo no celular: agora mostra 3 itens por linha (cartões compactos, com quantidade e botão Add em cada um). Fotos das luvas Kalipso corrigidas: 93 modelos que mostravam só os pictogramas das normas (EN 388, EN 407…) passaram a mostrar a luva; K-30 e Faixa Lombar ganharam foto.", "Importar cotação ou ordem de compra do cliente (Novo pedido > Itens) agora lê também PDFs sem preço, só com código e quantidade (ex.: cotação da Perin para a Prat-K): casa pelo código, usa o preço da tabela com os descontos por item, mantém a quantidade pedida e avisa o que está fora do múltiplo do lote; também seleciona representada, cliente e nº da cotação quando estão no arquivo.", "Prat-K: tabela de preços atualizada (cotação 21/08: 441 preços novos, 128 itens novos, 136 itens fora da lista marcados como excluídos) e dois descontos por item no pedido e na edição do orçamento — comercial 16,04% e extra 15% — em cascata sobre o preço de tabela; os preços dos itens, o catálogo e o PDF já saem com os descontos.", "Condições de pagamento: dá para adicionar vários prazos de uma vez (ex.: 42/56/70/84/98); o que estiver digitado no campo ou no nome também entra ao salvar.", "Modelos prontos de orçamento no Novo pedido: escolha a marca e aparecem os modelos por segmento (Material de construção, Material elétrico, Home center, Restaurante, Supermercado, Bazar…). Crie com \"Criar modelos sugeridos\" (itens mais vendidos pelo histórico), pelo catálogo ou salvando os itens do pedido; um toque em \"Aplicar ao pedido\" preenche os itens.", "Catálogo com \"Adicionar\" no próprio cartão (quantidade − / + e botão), como no Vesh: dentro do pedido/orçamento soma o item na hora; em Produtos monta um orçamento em andamento com a barra \"Criar orçamento\", que abre o Novo pedido já como Orçamento com os itens.", "Produtos: ao clicar num cartão do catálogo, a edição do item abre na hora (no topo da tela) e, ao salvar ou cancelar, você volta ao catálogo na mesma posição em que estava.", "App de Vendas: o cartão voltou a se chamar \"Central de Pedidos\" (pedidos, espelho e NF).", "Botão \"← Voltar\" em todas as telas (barra no topo, junto com \"🏠 Início\"): volta para a tela anterior ou fecha o formulário aberto. Funciona também com o botão voltar do celular e Alt+←.", "App de Vendas agora abre direto na tela de Ferramentas (a Rotina de Hoje é o primeiro cartão).", "Botão \"🔄 Atualizar e baixar dados\" no menu (e na tela de login): envia o que estiver pendente, baixa todos os dados para uso offline, busca a versão mais nova do app e reinicia sozinho.", "Tela de login: olhinho para mostrar/ocultar o código de acesso.", "App de Vendas redesenhado: Rotina de Hoje com contadores no topo, cartões enxutos e botões de ligar e WhatsApp direto no cliente; Ferramentas em grade de 2 colunas, agrupadas por uso.", "Modo offline: o Hub abre e funciona sem internet (consulta, orçamentos, pedidos). As alterações ficam salvas no aparelho e sincronizam sozinhas quando a rede volta; um aviso no canto mostra o estado. Abra o Hub uma vez com internet em cada aparelho para habilitar.", "Importação de planilha de preços reconhece listas com colunas \"Item\", \"Preço\", \"Lote Mult.\" e \"Linha\" (Prat-K); quando a planilha tem uma só coluna de preço, ela vira o preço de venda dos produtos novos.", "Kalipso: o frete só fica CIF a partir de R$ 7.000,00; abaixo disso o pedido/orçamento fica FOB automaticamente (você ainda pode trocar na mão no novo pedido). Vale também ao editar o orçamento.", "Importação por cotação em PDF: o preço da cotação agora vira o preço de venda dos produtos novos (e dos existentes que estavam sem preço); produto que já tem preço de venda só ganha a nova tabela.", "Importação de preços da fábrica agora aceita cotação em PDF (Kalipso, Taschibra e Goedert/Nobre): lê só os itens (código, descrição e preço), ignora o cliente e já liga ao produto existente pelo código, referência ou nome.", "Kalipso: orçamento (PDF) com quadro \"Condições Comerciais\" (pagamento, validade, frete CIF/FOB, transportadora e redespacho) e \"Observações Gerais\". Novos campos Redespacho e Validade da proposta no pedido, no orçamento e na edição.", "Kalipso: o campo \"Observação para o cliente\" já vem preenchido com o pedido mínimo para Roraima (R$ 2.000,00, despacho em SP para a transportadora do cliente) e o frete CIF a partir de R$ 7.000,00; também sai no PDF do orçamento.", "Catálogo do orçamento redesenhado (cabeçalho, cartões grandes com foto, total em destaque) e botões \"Catálogo\" e \"Catálogo s/ preço\" direto no cartão do orçamento, sem abrir a edição.", "Orçamento e pedido: \"Condição de pagamento\" agora é uma lista com os prazos da representada (Kalipso: 16 prazos), em vez de campo de digitação.", "PDF do orçamento (e catálogo do orçamento) agora traz a foto de cada produto.", "Orçamentos: botão \"Gerar orçamento\" (PDF com preços) e \"Sem preço\" direto no cartão do orçamento, sem precisar abrir a edição.", "Catálogo agrupado por linha (Kalipso: Jaguar, Leopardo, Kronos, Tatex, Nitrili-Ka…): títulos por linha e filtro \"Linha\" no catálogo do pedido e em Produtos.", "Catálogo do pedido: filtra pelo que for digitado no campo Produto (código, nome, marca, referência, código de barras ou C.A.), Enter abre o catálogo, cada item mostra quantidade mínima e caixa master e o preço da tabela escolhida. Quantidade no pedido agora segue o múltiplo mínimo do item.", "Busca de imagens do produto: a foto escolhida fica guardada no Cloudinary (não depende mais do site de origem).", "Pedido Kalipso: a tabela de preço é escolhida pela classificação do cliente (Premium −7%, Standard −5%, Basic/novo com faixas de comissão 7% a 3%) e mostra a comissão.", "Cadastro de produto: busca de imagens na web, campo de endereço da imagem, abrir busca do Google e enviar do aparelho.", "Óculos Kalipso agora com foto da cor da lente (amarela, cinza, incolor, verde, AF, espelhada).", "Fotos Kalipso corrigidas por cor e tamanho (luvas, óculos Ibiza/Cancun, coletes, cones, etc.) usando as fotos do site da Kalipso.", "PDF do orçamento agora traz CNPJ, inscrição estadual e endereço completo do cliente.", "Botão \"Atualizar Fotos\" na seção Produtos — aparece ao filtrar uma representada com fotos mapeadas (somente master).", "Aviso automático de nova versão — banner aparece quando há atualização disponível no servidor.", "Importação de tabelas aprimorada — captura Un, Qtd. mínima, C.A., Família e Referência (Estruturado) da Kalipso.", "Bug corrigido — coluna Embalagem agora mostra a unidade real (PC, PR…) em vez de \"Caixa master\".", "Tabela de produtos — colunas Qtd. Mínima, Caixa Master e Referência adicionadas à visualização padrão.", "Reordenação e exclusão de clientes — arraste para reorganizar a lista, estilo Canva."];
   return /*#__PURE__*/ /*#__PURE__*/React.createElement("div", {
     className: "fixed inset-0 flex items-end justify-center px-4 pb-6 pointer-events-none", style: { zIndex: 9999 }
   }, /*#__PURE__*/React.createElement("div", {
@@ -18805,6 +18805,172 @@ function SelectBuscaCliente(props) {
       lista.length === 0 && React.createElement("div", { style: { padding: "8px 12px", fontSize: 13, opacity: .6 } }, "Nada encontrado"),
       lista.map((o, i) => React.createElement("div", { key: o.v, onMouseDown: e => { e.preventDefault(); escolher(o.v); }, onMouseEnter: () => setIdx(i), style: { padding: "8px 12px", fontSize: 13, cursor: "pointer", fontWeight: o.v === vAtual ? 700 : 400, background: i === idx ? "rgba(59,130,246,.18)" : "transparent" } }, o.t))));
 }
+// ===== Atualizar orçamento com o retorno da fábrica (PDF/Excel com código, quantidade e preço) =====
+// Compara por código (ou referência) com os itens do orçamento, mostra o que muda e só aplica quando você confirma.
+function numFabrica(v) {
+  if (typeof v === "number") return isFinite(v) ? v : NaN;
+  return numeroBRImport(String(v == null ? "" : v).replace(/^R\$\s*/i, "").trim());
+}
+async function lerRetornoFabrica(file, produtosDaRep) {
+  const nome = (file.name || "").toLowerCase();
+  const buf = await file.arrayBuffer();
+  const rows = [];
+  let formato = "";
+  if (/\.pdf$/.test(nome) || file.type === "application/pdf") {
+    const ls = await pdfParaLinhas(buf);
+    const lido = lerItensPdfCotacao(ls);
+    formato = lido.formato || "PDF";
+    (lido.itens || []).forEach(i => rows.push({ codigos: [String(i.codigo || "")], descricao: i.descricao || "", qtd: Number(i.qtd) || 0, preco: lido.semPreco ? 0 : Number(i.preco) || 0 }));
+    return { rows, ls, formato, semPreco: !!lido.semPreco };
+  }
+  const wb = XLSX.read(buf, { type: "array" });
+  formato = "planilha";
+  const todasLinhas = [];
+  wb.SheetNames.forEach(sn => {
+    const m = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: "", raw: true });
+    m.forEach(r => todasLinhas.push((r || []).map(c => String(c == null ? "" : c).trim())));
+    let hi = -1;
+    const cols = {};
+    for (let r = 0; r < Math.min(m.length, 40) && hi < 0; r++) {
+      const cs = (m[r] || []).map(c => String(c == null ? "" : c).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim());
+      const q = cs.findIndex(c => /^(qtd|qtde|qt|qde)\b/.test(c) || /quantidade/.test(c));
+      const k = cs.findIndex(c => /^(cod|codigo|ref|referencia|item)\b/.test(c));
+      if (q >= 0 && k >= 0) {
+        hi = r; cols.q = q; cols.k = k;
+        cols.ref = cs.findIndex(c => /^(ref|referencia)/.test(c));
+        cols.cod = cs.findIndex(c => /^cod/.test(c));
+        cols.d = cs.findIndex(c => /descri|produto|nome/.test(c));
+        cols.p = cs.findIndex(c => /(preco|unit|valor un|vl\.? ?un)/.test(c) && !/total|kg|peso/.test(c));
+      }
+    }
+    if (hi < 0) return;
+    for (let r = hi + 1; r < m.length; r++) {
+      const row = m[r] || [];
+      let codigos = [row[cols.cod], row[cols.ref]].filter((x, i) => (i === 0 ? cols.cod : cols.ref) >= 0 && x != null && String(x).trim() !== "").map(x => String(x).trim());
+      if (!codigos.length) { const x = row[cols.k]; if (x != null && String(x).trim() !== "") codigos = [String(x).trim()]; }
+      const qtd = numFabrica(row[cols.q]);
+      const preco = cols.p >= 0 ? numFabrica(row[cols.p]) : 0;
+      if (!codigos.length || !((qtd > 0) || (preco > 0))) continue;
+      rows.push({ codigos, descricao: cols.d >= 0 ? String(row[cols.d] || "") : "", qtd: qtd > 0 ? qtd : 0, preco: preco > 0 ? preco : 0 });
+    }
+  });
+  return { rows, ls: todasLinhas, formato, semPreco: !rows.some(r => r.preco > 0) };
+}
+function AtualizarComRetornoFabrica({ itens, produtosDaRep, precoDe, onAplicar }) {
+  const [est, setEst] = useState(null);
+  const [op, setOp] = useState({ preco: true, qtd: true, adicionar: false, remover: false });
+  const inputRef = useRef(null);
+  const brl2 = v => Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const chaves = it => {
+    const ks = new Set();
+    const k1 = chaveCodigoImport(it.codigo); if (k1.length >= 3) ks.add(k1);
+    const pr = it.produtoId && (produtosDaRep || []).find(x => x.id === it.produtoId);
+    if (pr) { const k2 = chaveCodigoImport(pr.referenciaFabrica); if (k2.length >= 3) ks.add(k2); const k3 = chaveCodigoImport(pr.codigo); if (k3.length >= 3) ks.add(k3); }
+    return ks;
+  };
+  const casar = (rows) => {
+    const porItem = new Map();
+    const semItem = [];
+    rows.forEach(r => {
+      const rk = r.codigos.map(chaveCodigoImport).filter(k => k.length >= 3);
+      const alvo = (itens || []).find(it => { const ks = chaves(it); return rk.some(k => ks.has(k)); });
+      if (alvo) {
+        const ja = porItem.get(alvo.id);
+        if (ja) { ja.qtd += r.qtd; if (r.preco > 0) ja.preco = r.preco; } else porItem.set(alvo.id, { ...r });
+      } else semItem.push(r);
+    });
+    return { porItem, semItem };
+  };
+  const aoEscolher = async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    setEst({ carregando: true, arquivo: f.name });
+    try {
+      let lido = await lerRetornoFabrica(f, produtosDaRep);
+      let m = casar(lido.rows);
+      if (m.porItem.size < Math.max(1, Math.floor((itens || []).length / 3)) && lido.ls) {
+        // leitor de colunas não bateu com os itens: procura o código do produto em qualquer parte da linha (como a importação de cotação)
+        const tokens = lido.ls.map(l => Array.isArray(l) ? l.filter(Boolean) : String(l).split(/\s+/).filter(Boolean));
+        const alt = lerCotacaoDeLinhas(tokens, (produtosDaRep || []).filter(p => !p.excluido), -1);
+        if (alt.itens.length) {
+          const rows2 = alt.itens.map(x => ({ codigos: [x.prod.codigo || ""], descricao: x.prod.nome || "", qtd: x.qtd, preco: 0 }));
+          const m2 = casar(rows2);
+          if (m2.porItem.size > m.porItem.size) { lido = { ...lido, rows: rows2, semPreco: true, formato: lido.formato + " (código achado na linha)" }; m = m2; }
+        }
+      }
+      setEst({ arquivo: f.name, formato: lido.formato, semPreco: lido.semPreco, rows: lido.rows, ...m });
+    } catch (err) { setEst({ erro: "Não consegui ler o arquivo: " + (err && err.message ? err.message : err), arquivo: f.name }); }
+  };
+  const plano = est && est.rows ? (() => {
+    const linhas = (itens || []).map(it => {
+      const r = est.porItem.get(it.id);
+      if (!r) return { it, achou: false, qtdNova: it.quantidade, precoNovo: it.precoUnitario };
+      const qtdNova = op.qtd && r.qtd > 0 ? Math.round(r.qtd) : it.quantidade;
+      const precoNovo = op.preco && r.preco > 0 ? Math.round(r.preco * 100) / 100 : it.precoUnitario;
+      return { it, achou: true, qtdNova, precoNovo, mudaQ: Number(qtdNova) !== Number(it.quantidade), mudaP: Math.abs(Number(precoNovo) - Number(it.precoUnitario)) > 0.004 };
+    });
+    const totalAntes = (itens || []).reduce((a, it) => a + (Number(it.quantidade) || 0) * (Number(it.precoUnitario) || 0), 0);
+    let totalDepois = linhas.reduce((a, l) => (l.achou || !op.remover) ? a + (Number(l.qtdNova) || 0) * (Number(l.precoNovo) || 0) : a, 0);
+    const novos = est.semItem.map(r => {
+      const rk = r.codigos.map(chaveCodigoImport).filter(k => k.length >= 3);
+      const prod = (produtosDaRep || []).find(x => !x.excluido && rk.some(k => k === chaveCodigoImport(x.codigo) || k === chaveCodigoImport(x.referenciaFabrica)));
+      const preco = r.preco > 0 ? Math.round(r.preco * 100) / 100 : (prod ? Number(precoDe(prod)) || 0 : 0);
+      return { r, prod, preco, qtd: Math.round(r.qtd) || 1 };
+    });
+    if (op.adicionar) totalDepois += novos.reduce((a, n) => a + n.preco * n.qtd, 0);
+    return { linhas, novos, totalAntes, totalDepois, nAtual: linhas.filter(l => l.achou && (l.mudaQ || l.mudaP)).length, nIgual: linhas.filter(l => l.achou && !l.mudaQ && !l.mudaP).length, nFalta: linhas.filter(l => !l.achou).length };
+  })() : null;
+  const aplicar = () => {
+    if (!plano) return;
+    const out = [];
+    plano.linhas.forEach(l => {
+      if (!l.achou) { if (!op.remover) out.push(l.it); return; }
+      const novo = { ...l.it, quantidade: l.qtdNova, precoUnitario: l.precoNovo };
+      if (l.mudaP) novo.precoFabrica = l.precoNovo;
+      out.push(novo);
+    });
+    if (op.adicionar) plano.novos.forEach(n => {
+      if (!(n.preco > 0)) return;
+      out.push({
+        id: uid(),
+        produto: n.prod ? (n.prod.codigo ? `${n.prod.codigo} ${n.prod.nome}` : n.prod.nome).replace(/\s+/g, " ").trim() : (n.r.codigos[0] + " " + (n.r.descricao || "")).trim(),
+        ...(n.prod ? { produtoId: n.prod.id, codigo: n.prod.codigo || "", qtdCaixaMaster: Number(n.prod.qtdEmbalagem) > 0 ? Number(n.prod.qtdEmbalagem) : 0 } : { codigo: n.r.codigos[0] }),
+        quantidade: n.qtd, precoUnitario: n.preco, ...(n.r.preco > 0 ? { precoFabrica: n.preco } : {})
+      });
+    });
+    onAplicar(out);
+    setEst(null);
+  };
+  const btn = { fontSize: 12, fontWeight: 700, padding: "6px 12px", borderRadius: 6, border: "1px solid " + LINE, color: INK, background: "transparent", cursor: "pointer" };
+  const chk = (k, rot) => React.createElement("label", { className: "flex items-center gap-2 text-xs", style: { color: INK, cursor: "pointer" } }, React.createElement("input", { type: "checkbox", checked: !!op[k], onChange: e => setOp(o => ({ ...o, [k]: e.target.checked })) }), rot);
+  return React.createElement("div", { className: "space-y-2", "data-testid": "retorno-fabrica" },
+    React.createElement("input", { ref: inputRef, type: "file", accept: ".pdf,.xlsx,.xls,.csv", style: { display: "none" }, "data-testid": "retorno-fabrica-input", onChange: aoEscolher }),
+    React.createElement("button", { type: "button", onClick: () => inputRef.current && inputRef.current.click(), style: { ...btn, borderColor: ROYAL, color: ROYAL } }, "📥 Atualizar com o retorno da fábrica (PDF / Excel)"),
+    est && est.carregando && React.createElement("p", { className: "text-xs", style: { color: "var(--mudo, #7a95b0)" } }, "Lendo " + est.arquivo + "…"),
+    est && est.erro && React.createElement("p", { className: "text-xs font-semibold", style: { color: "#b91c1c" } }, est.erro),
+    plano && React.createElement("div", { className: "rounded-lg border px-3 py-3 space-y-2", style: { borderColor: ROYAL, background: "var(--card)" } },
+      React.createElement("p", { className: "text-sm font-bold", style: { color: INK } }, est.arquivo + " — " + plano.nAtual + " item(ns) mudam, " + plano.nIgual + " iguais, " + plano.nFalta + " do orçamento não vieram no retorno" + (est.semItem.length ? ", " + est.semItem.length + " só vieram da fábrica" : "")),
+      est.semPreco && React.createElement("p", { className: "text-xs font-semibold", style: { color: "#B45309" } }, "Esse arquivo não trouxe preço (só quantidade): os preços do orçamento ficam como estão."),
+      React.createElement("div", { className: "flex flex-wrap gap-x-4 gap-y-1" }, chk("preco", "Atualizar preços"), chk("qtd", "Atualizar quantidades"), chk("adicionar", "Adicionar itens que só vieram da fábrica (" + plano.novos.length + ")"), chk("remover", "Remover itens que a fábrica não confirmou (" + plano.nFalta + ")")),
+      React.createElement("div", { style: { maxHeight: 280, overflowY: "auto" } },
+        React.createElement("table", { style: { width: "100%", fontSize: 12, borderCollapse: "collapse" } },
+          React.createElement("thead", null, React.createElement("tr", { style: { textAlign: "left", color: "var(--mudo, #7a95b0)" } }, ["Produto", "Qtd", "Preço", ""].map((h, i) => React.createElement("th", { key: i, style: { padding: "3px 6px" } }, h)))),
+          React.createElement("tbody", null,
+            plano.linhas.filter(l => !l.achou || l.mudaQ || l.mudaP).map(l => React.createElement("tr", { key: l.it.id, style: { borderTop: "1px solid " + LINE, opacity: !l.achou && op.remover ? .5 : 1 } },
+              React.createElement("td", { style: { padding: "3px 6px", color: INK } }, String(l.it.produto || "").slice(0, 60)),
+              React.createElement("td", { style: { padding: "3px 6px", whiteSpace: "nowrap", color: l.mudaQ ? "#B45309" : INK } }, l.achou ? (l.mudaQ ? l.it.quantidade + " → " + l.qtdNova : l.it.quantidade) : l.it.quantidade),
+              React.createElement("td", { style: { padding: "3px 6px", whiteSpace: "nowrap", color: l.mudaP ? "#B45309" : INK } }, l.achou ? (l.mudaP ? brl2(l.it.precoUnitario) + " → " + brl2(l.precoNovo) : brl2(l.it.precoUnitario)) : brl2(l.it.precoUnitario)),
+              React.createElement("td", { style: { padding: "3px 6px", fontSize: 11, color: l.achou ? "#047857" : "#b91c1c" } }, l.achou ? "atualiza" : (op.remover ? "será removido" : "não veio")))),
+            op.adicionar && plano.novos.map((n, i) => React.createElement("tr", { key: "n" + i, style: { borderTop: "1px solid " + LINE } },
+              React.createElement("td", { style: { padding: "3px 6px", color: INK } }, (n.prod ? n.prod.codigo + " " + n.prod.nome : n.r.codigos[0] + " " + (n.r.descricao || "")).slice(0, 60)),
+              React.createElement("td", { style: { padding: "3px 6px" } }, n.qtd), React.createElement("td", { style: { padding: "3px 6px" } }, brl2(n.preco)),
+              React.createElement("td", { style: { padding: "3px 6px", fontSize: 11, color: n.preco > 0 ? "#2F6FEF" : "#b91c1c" } }, n.preco > 0 ? "novo item" : "sem preço — não entra")))))),
+      React.createElement("p", { className: "text-sm font-bold", style: { color: INK } }, "Total: " + brl2(plano.totalAntes) + " → " + brl2(plano.totalDepois)),
+      React.createElement("p", { className: "text-[11px]", style: { color: "var(--mudo, #7a95b0)" } }, "Confira se o preço da fábrica é com ou sem IPI antes de aplicar. Nada muda no orçamento até você clicar em Aplicar e depois salvar."),
+      React.createElement("div", { className: "flex gap-2" },
+        React.createElement("button", { type: "button", onClick: aplicar, style: { ...btn, background: "#047857", borderColor: "#047857", color: "#fff" } }, "Aplicar no orçamento"),
+        React.createElement("button", { type: "button", onClick: () => setEst(null), style: btn }, "Cancelar"))));
+}
 function ModelosProntos({ representada, produtos, pedidosEspelho, clientes, modelos, setModelos, itensAtuais, tabelaPreco, onAplicar }) {
   const produtosDaRep = (produtos || []).filter(p => !p.excluido && norm(p.representada) === norm(representada));
   const meus = (modelos || []).filter(m => norm(m.representada) === norm(representada));
@@ -20875,7 +21041,7 @@ function Orcamentos({
     const fat = (1 - (Number(nf.descItemComercial) || 0) / 100) * (1 - (Number(nf.descItemExtra) || 0) / 100);
     nf.itens = (nf.itens || []).map(it => {
       const prod = it.produtoId && produtosDaRep.find(x => x.id === it.produtoId);
-      if (!prod) return it;
+      if (!prod || it.precoFabrica != null) return it;
       const fatIt = it.descIC != null ? (1 - (Number(it.descIC) || 0) / 100) * (1 - (Number(it.descIE) || 0) / 100) : fat; // item com desconto próprio não muda
       return { ...it, precoUnitario: Math.round((Number(precoNaTabela(prod, tabelaDoPedido)) || 0) * fatIt * 100) / 100 };
     });
@@ -20889,6 +21055,7 @@ function Orcamentos({
       const cAntes = it.descIC != null ? it.descIC : f.descItemComercial, eAntes = it.descIE != null ? it.descIE : f.descItemExtra;
       const fatAntes = (1 - (Number(cAntes) || 0) / 100) * (1 - (Number(eAntes) || 0) / 100) || 1;
       const novo = { ...it };
+      delete novo.precoFabrica;
       if (limpar) { delete novo.descIC; delete novo.descIE; }
       else { novo.descIC = String(campo === "descIC" ? valor : (cAntes == null ? "" : cAntes)); novo.descIE = String(campo === "descIE" ? valor : (eAntes == null ? "" : eAntes)); }
       const c = novo.descIC != null ? novo.descIC : f.descItemComercial, e = novo.descIE != null ? novo.descIE : f.descItemExtra;
@@ -21489,7 +21656,7 @@ ${condicoesComerciaisHTML(orc) || (orc.obsCliente ? `<div class="obs"><strong>Ob
       style: estiloLinha
     }, /*#__PURE__*/React.createElement("p", {
       className: "text-xs font-bold uppercase tracking-wide text-slate-500"
-    }, "Itens (", form.itens.length, ")"), form.itens.length === 0 ? /*#__PURE__*/React.createElement("p", {
+    }, "Itens (", form.itens.length, ")"), React.createElement(AtualizarComRetornoFabrica, { itens: form.itens, produtosDaRep: produtosDaRep, precoDe: prod => precoOrc(prod, tabelaDoPedido), onAplicar: novos => setForm(f => ({ ...f, itens: novos })) }), form.itens.length === 0 ? /*#__PURE__*/React.createElement("p", {
       className: "text-xs text-slate-400"
     }, "Sem itens neste orçamento.") : form.itens.map(i => {
       const qtdCx = caixaMasterDoItem(i, produtosDaRep);

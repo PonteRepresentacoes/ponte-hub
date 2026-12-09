@@ -625,7 +625,7 @@ const {
 } = React;
 
 // ---------- Brand tokens ----------
-const APP_VERSAO = "1.9.51";
+const APP_VERSAO = "1.9.52";
 const NOVIDADES_KEY = `ponte-hub-novidades-visto-v${APP_VERSAO}`;
 const APP_CHECK_URL = "https://raw.githubusercontent.com/PonteRepresentacoes/ponte-hub/main/index.html";
 const NAVY = "#0B1220";
@@ -1778,10 +1778,11 @@ function PonteHub({
     if (f.tag === "misto") return a + f.valor * (1 - (f.percentualEmpresa ?? 50) / 100);
     return a;
   }, 0);
-  const findVendedorByCliente = nomeCliente => {
+  const findVendedorByCliente = (nomeCliente, representada) => {
     const c = clientes.find(c => norm(c.nome) === norm(nomeCliente));
-    if (!c || !c.vendedorId) return null;
-    return vendedores.find(v => v.id === c.vendedorId) || null;
+    const vid = ponteVendedorIdDoCliente(c, representada);
+    if (!vid) return null;
+    return vendedores.find(v => v.id === vid) || null;
   };
   return /*#__PURE__*/ /*#__PURE__*/React.createElement(TemaContext.Provider, {
     value: tema
@@ -1894,7 +1895,8 @@ function PonteHub({
     condicoesPagamentoCadastro: condicoesPagamentoCadastro,
     camposOcultosCliente: camposOcultos.cliente,
     chaveSintegra: chaveSintegra,
-    setChaveSintegra: setChaveSintegra
+    setChaveSintegra: setChaveSintegra,
+    representadasCadastro: representadasCadastro
   })), KA("adm", "linha-tempo", React.createElement(LinhaDoTempo, {
     clientes: clientes,
     filaAtendimento: filaAtendimento,
@@ -2017,7 +2019,8 @@ function PonteHub({
     condicoesPagamentoCadastro: condicoesPagamentoCadastro,
     camposOcultosCliente: camposOcultos.cliente,
     chaveSintegra: chaveSintegra,
-    podeConfigurarChave: false
+    podeConfigurarChave: false,
+    representadasCadastro: representadasCadastro
   })), KA("vendas", "vendas-scanner", React.createElement(ScannerOportunidades, {
     clientes: clientes,
     oportunidades: oportunidades,
@@ -3154,7 +3157,7 @@ function Sidebar({
 function PopupNovidades({
   onFechar
 }) {
-  const novidadesLista = ["Lista de clientes: ao escolher o cliente, cada opção mostra razão social em destaque, \"Fantasia: ...\" e cidade · UF · CNPJ, para diferenciar filiais. A busca também acha por CNPJ e cidade.", "Produtos: a linha selecionada agora fica destacada (fundo azul e barra lateral), fácil de identificar antes de excluir ou aplicar ações em massa.", "Novo pedido mais simples: tudo numa tela só (representada, cliente e itens). Vendedor, pagamento, datas, frete e observações ficam em \"Mais detalhes\", que você abre só quando precisar.", "Novo pedido: em cada item aparece a última compra do cliente daquele item (data, quantidade e preço da NF-e mais recente, mesmo que seja antiga). Funciona para clientes que têm NF-e importadas na aba NF-e.", "Orçamento: no botão Editar há o novo \"📥 Atualizar com o retorno da fábrica (PDF / Excel)\". Envie o arquivo que a fábrica mandou (com código/referência, quantidade e preço): o Hub compara por código com os itens do orçamento, mostra o que muda (quantidade e preço, itens que não vieram, itens só da fábrica) e só aplica quando você confirma. Preços vindos da fábrica ficam fixos (não são refeitos ao mudar o desconto geral).", "Proteção contra aparelho desatualizado: se outro aparelho salvou alterações mais novas, o Hub agora junta as mudanças dos dois (item a item) em vez de gravar por cima, e guarda uma cópia de segurança do que estava no servidor. Evita perder, por exemplo, a política de uma representada ou pedidos feitos em outro aparelho.", "Ordem de compra do cliente em PDF \"Solicitação de Cotação de Preços\" (colunas Código, Referência, UM, Quantidade e peso, sem preço — ex.: Brasmol → Prat-K): a importação agora casa pela Referência com o catálogo, lê a quantidade da coluna certa, usa o preço da tabela com os descontos por item e escolhe o cliente pelo CNPJ (matriz ou filial).", "Busca em todos os seletores: qualquer lista com 8 ou mais opções (clientes, produtos, representadas, vendedores, transportadoras…) agora permite digitar para filtrar, mantendo a seta; listas curtas continuam como estavam. Inclui \"Já é cliente cadastrado?\" no cadastro de prospect.", "Cliente duplicado bloqueado: ao cadastrar um cliente que já está no sistema (mesmo CNPJ, ou mesmo nome quando falta o CNPJ) aparece um alerta e o cadastro é bloqueado — na Ficha Rápida, em Clientes, na importação de cadastros pendentes e de planilha e ao adicionar prospect.", "Ficha do cliente: no quadro \"Oportunidade SUFRAMA\" o botão \"🔎 Consultar na SUFRAMA\" fica ao lado do número da inscrição e abre a consulta de situação cadastral da SUFRAMA em outra aba, para quando a busca automática não trouxer a inscrição.", "Escolher cliente: o campo Cliente agora aceita digitar parte do nome para buscar (a lista com a seta continua funcionando) — no Novo pedido, na edição do orçamento, na Ficha Rápida, relatórios e demais telas.", "Fotos dos produtos: no catálogo (cartões), na tabela de produtos e na edição do produto a foto agora aparece inteira, ajustada ao tamanho do cartão (fundo branco), em vez de cortada — vale para as imagens que você envia direto no sistema.", "Referência da fábrica: aparece em cada item do pedido/orçamento (no Novo pedido, na edição e no detalhe do orçamento) e no PDF e no catálogo do orçamento, na coluna \"Ref. fábrica\" (vem do campo Referência do cadastro do produto).", "IPI à parte no orçamento: o IPI de cada produto (% do cadastro, ex.: Prat-K) aparece destacado no resultado do pedido, na edição do orçamento, no PDF e na mensagem do WhatsApp, somado em \"Total com IPI\". A caixa \"Excluir IPI do orçamento\" tira o IPI de tudo; o total do pedido (e a comissão) continuam sem IPI.", "Novo pedido: o quadro \"Descontos por item\" (comercial e extra) agora fica logo abaixo do botão Ver catálogo, perto da lista de itens.", "Descontos por item: cada item do pedido e do orçamento ganhou seus próprios campos de desconto comercial e extra, livres para editar (recalcula só o preço daquele item; \"↺ padrão\" volta ao desconto geral).", "Prat-K: os campos Desconto comercial (16,04%) e Desconto extra (15%) por item agora vêm sempre preenchidos no pedido e na edição do orçamento, mesmo que a política da representada seja regravada por outro aparelho.", "Ficha Rápida: ao escolher \"Cliente já cadastrado\" aparece só a lista de clientes; a busca por CNPJ e a ficha abrem depois que você escolhe o cliente.", "Catálogo no celular: agora mostra 3 itens por linha (cartões compactos, com quantidade e botão Add em cada um). Fotos das luvas Kalipso corrigidas: 93 modelos que mostravam só os pictogramas das normas (EN 388, EN 407…) passaram a mostrar a luva; K-30 e Faixa Lombar ganharam foto.", "Importar cotação ou ordem de compra do cliente (Novo pedido > Itens) agora lê também PDFs sem preço, só com código e quantidade (ex.: cotação da Perin para a Prat-K): casa pelo código, usa o preço da tabela com os descontos por item, mantém a quantidade pedida e avisa o que está fora do múltiplo do lote; também seleciona representada, cliente e nº da cotação quando estão no arquivo.", "Prat-K: tabela de preços atualizada (cotação 21/08: 441 preços novos, 128 itens novos, 136 itens fora da lista marcados como excluídos) e dois descontos por item no pedido e na edição do orçamento — comercial 16,04% e extra 15% — em cascata sobre o preço de tabela; os preços dos itens, o catálogo e o PDF já saem com os descontos.", "Condições de pagamento: dá para adicionar vários prazos de uma vez (ex.: 42/56/70/84/98); o que estiver digitado no campo ou no nome também entra ao salvar.", "Modelos prontos de orçamento no Novo pedido: escolha a marca e aparecem os modelos por segmento (Material de construção, Material elétrico, Home center, Restaurante, Supermercado, Bazar…). Crie com \"Criar modelos sugeridos\" (itens mais vendidos pelo histórico), pelo catálogo ou salvando os itens do pedido; um toque em \"Aplicar ao pedido\" preenche os itens.", "Catálogo com \"Adicionar\" no próprio cartão (quantidade − / + e botão), como no Vesh: dentro do pedido/orçamento soma o item na hora; em Produtos monta um orçamento em andamento com a barra \"Criar orçamento\", que abre o Novo pedido já como Orçamento com os itens.", "Produtos: ao clicar num cartão do catálogo, a edição do item abre na hora (no topo da tela) e, ao salvar ou cancelar, você volta ao catálogo na mesma posição em que estava.", "App de Vendas: o cartão voltou a se chamar \"Central de Pedidos\" (pedidos, espelho e NF).", "Botão \"← Voltar\" em todas as telas (barra no topo, junto com \"🏠 Início\"): volta para a tela anterior ou fecha o formulário aberto. Funciona também com o botão voltar do celular e Alt+←.", "App de Vendas agora abre direto na tela de Ferramentas (a Rotina de Hoje é o primeiro cartão).", "Botão \"🔄 Atualizar e baixar dados\" no menu (e na tela de login): envia o que estiver pendente, baixa todos os dados para uso offline, busca a versão mais nova do app e reinicia sozinho.", "Tela de login: olhinho para mostrar/ocultar o código de acesso.", "App de Vendas redesenhado: Rotina de Hoje com contadores no topo, cartões enxutos e botões de ligar e WhatsApp direto no cliente; Ferramentas em grade de 2 colunas, agrupadas por uso.", "Modo offline: o Hub abre e funciona sem internet (consulta, orçamentos, pedidos). As alterações ficam salvas no aparelho e sincronizam sozinhas quando a rede volta; um aviso no canto mostra o estado. Abra o Hub uma vez com internet em cada aparelho para habilitar.", "Importação de planilha de preços reconhece listas com colunas \"Item\", \"Preço\", \"Lote Mult.\" e \"Linha\" (Prat-K); quando a planilha tem uma só coluna de preço, ela vira o preço de venda dos produtos novos.", "Kalipso: o frete só fica CIF a partir de R$ 7.000,00; abaixo disso o pedido/orçamento fica FOB automaticamente (você ainda pode trocar na mão no novo pedido). Vale também ao editar o orçamento.", "Importação por cotação em PDF: o preço da cotação agora vira o preço de venda dos produtos novos (e dos existentes que estavam sem preço); produto que já tem preço de venda só ganha a nova tabela.", "Importação de preços da fábrica agora aceita cotação em PDF (Kalipso, Taschibra e Goedert/Nobre): lê só os itens (código, descrição e preço), ignora o cliente e já liga ao produto existente pelo código, referência ou nome.", "Kalipso: orçamento (PDF) com quadro \"Condições Comerciais\" (pagamento, validade, frete CIF/FOB, transportadora e redespacho) e \"Observações Gerais\". Novos campos Redespacho e Validade da proposta no pedido, no orçamento e na edição.", "Kalipso: o campo \"Observação para o cliente\" já vem preenchido com o pedido mínimo para Roraima (R$ 2.000,00, despacho em SP para a transportadora do cliente) e o frete CIF a partir de R$ 7.000,00; também sai no PDF do orçamento.", "Catálogo do orçamento redesenhado (cabeçalho, cartões grandes com foto, total em destaque) e botões \"Catálogo\" e \"Catálogo s/ preço\" direto no cartão do orçamento, sem abrir a edição.", "Orçamento e pedido: \"Condição de pagamento\" agora é uma lista com os prazos da representada (Kalipso: 16 prazos), em vez de campo de digitação.", "PDF do orçamento (e catálogo do orçamento) agora traz a foto de cada produto.", "Orçamentos: botão \"Gerar orçamento\" (PDF com preços) e \"Sem preço\" direto no cartão do orçamento, sem precisar abrir a edição.", "Catálogo agrupado por linha (Kalipso: Jaguar, Leopardo, Kronos, Tatex, Nitrili-Ka…): títulos por linha e filtro \"Linha\" no catálogo do pedido e em Produtos.", "Catálogo do pedido: filtra pelo que for digitado no campo Produto (código, nome, marca, referência, código de barras ou C.A.), Enter abre o catálogo, cada item mostra quantidade mínima e caixa master e o preço da tabela escolhida. Quantidade no pedido agora segue o múltiplo mínimo do item.", "Busca de imagens do produto: a foto escolhida fica guardada no Cloudinary (não depende mais do site de origem).", "Pedido Kalipso: a tabela de preço é escolhida pela classificação do cliente (Premium −7%, Standard −5%, Basic/novo com faixas de comissão 7% a 3%) e mostra a comissão.", "Cadastro de produto: busca de imagens na web, campo de endereço da imagem, abrir busca do Google e enviar do aparelho.", "Óculos Kalipso agora com foto da cor da lente (amarela, cinza, incolor, verde, AF, espelhada).", "Fotos Kalipso corrigidas por cor e tamanho (luvas, óculos Ibiza/Cancun, coletes, cones, etc.) usando as fotos do site da Kalipso.", "PDF do orçamento agora traz CNPJ, inscrição estadual e endereço completo do cliente.", "Botão \"Atualizar Fotos\" na seção Produtos — aparece ao filtrar uma representada com fotos mapeadas (somente master).", "Aviso automático de nova versão — banner aparece quando há atualização disponível no servidor.", "Importação de tabelas aprimorada — captura Un, Qtd. mínima, C.A., Família e Referência (Estruturado) da Kalipso.", "Bug corrigido — coluna Embalagem agora mostra a unidade real (PC, PR…) em vez de \"Caixa master\".", "Tabela de produtos — colunas Qtd. Mínima, Caixa Master e Referência adicionadas à visualização padrão.", "Reordenação e exclusão de clientes — arraste para reorganizar a lista, estilo Canva."];
+  const novidadesLista = ["Vendedor por marca: na ficha do cliente, seção \"Vendedor por marca (exceções)\" — o cliente mantém o vendedor padrão e você indica só as marcas em que o vendedor é outro. Vale no novo pedido, nas comissões, na NF-e, no que o vendedor enxerga e nos filtros/lista de clientes.", "Lista de clientes: ao escolher o cliente, cada opção mostra razão social em destaque, \"Fantasia: ...\" e cidade · UF · CNPJ, para diferenciar filiais. A busca também acha por CNPJ e cidade.", "Produtos: a linha selecionada agora fica destacada (fundo azul e barra lateral), fácil de identificar antes de excluir ou aplicar ações em massa.", "Novo pedido mais simples: tudo numa tela só (representada, cliente e itens). Vendedor, pagamento, datas, frete e observações ficam em \"Mais detalhes\", que você abre só quando precisar.", "Novo pedido: em cada item aparece a última compra do cliente daquele item (data, quantidade e preço da NF-e mais recente, mesmo que seja antiga). Funciona para clientes que têm NF-e importadas na aba NF-e.", "Orçamento: no botão Editar há o novo \"📥 Atualizar com o retorno da fábrica (PDF / Excel)\". Envie o arquivo que a fábrica mandou (com código/referência, quantidade e preço): o Hub compara por código com os itens do orçamento, mostra o que muda (quantidade e preço, itens que não vieram, itens só da fábrica) e só aplica quando você confirma. Preços vindos da fábrica ficam fixos (não são refeitos ao mudar o desconto geral).", "Proteção contra aparelho desatualizado: se outro aparelho salvou alterações mais novas, o Hub agora junta as mudanças dos dois (item a item) em vez de gravar por cima, e guarda uma cópia de segurança do que estava no servidor. Evita perder, por exemplo, a política de uma representada ou pedidos feitos em outro aparelho.", "Ordem de compra do cliente em PDF \"Solicitação de Cotação de Preços\" (colunas Código, Referência, UM, Quantidade e peso, sem preço — ex.: Brasmol → Prat-K): a importação agora casa pela Referência com o catálogo, lê a quantidade da coluna certa, usa o preço da tabela com os descontos por item e escolhe o cliente pelo CNPJ (matriz ou filial).", "Busca em todos os seletores: qualquer lista com 8 ou mais opções (clientes, produtos, representadas, vendedores, transportadoras…) agora permite digitar para filtrar, mantendo a seta; listas curtas continuam como estavam. Inclui \"Já é cliente cadastrado?\" no cadastro de prospect.", "Cliente duplicado bloqueado: ao cadastrar um cliente que já está no sistema (mesmo CNPJ, ou mesmo nome quando falta o CNPJ) aparece um alerta e o cadastro é bloqueado — na Ficha Rápida, em Clientes, na importação de cadastros pendentes e de planilha e ao adicionar prospect.", "Ficha do cliente: no quadro \"Oportunidade SUFRAMA\" o botão \"🔎 Consultar na SUFRAMA\" fica ao lado do número da inscrição e abre a consulta de situação cadastral da SUFRAMA em outra aba, para quando a busca automática não trouxer a inscrição.", "Escolher cliente: o campo Cliente agora aceita digitar parte do nome para buscar (a lista com a seta continua funcionando) — no Novo pedido, na edição do orçamento, na Ficha Rápida, relatórios e demais telas.", "Fotos dos produtos: no catálogo (cartões), na tabela de produtos e na edição do produto a foto agora aparece inteira, ajustada ao tamanho do cartão (fundo branco), em vez de cortada — vale para as imagens que você envia direto no sistema.", "Referência da fábrica: aparece em cada item do pedido/orçamento (no Novo pedido, na edição e no detalhe do orçamento) e no PDF e no catálogo do orçamento, na coluna \"Ref. fábrica\" (vem do campo Referência do cadastro do produto).", "IPI à parte no orçamento: o IPI de cada produto (% do cadastro, ex.: Prat-K) aparece destacado no resultado do pedido, na edição do orçamento, no PDF e na mensagem do WhatsApp, somado em \"Total com IPI\". A caixa \"Excluir IPI do orçamento\" tira o IPI de tudo; o total do pedido (e a comissão) continuam sem IPI.", "Novo pedido: o quadro \"Descontos por item\" (comercial e extra) agora fica logo abaixo do botão Ver catálogo, perto da lista de itens.", "Descontos por item: cada item do pedido e do orçamento ganhou seus próprios campos de desconto comercial e extra, livres para editar (recalcula só o preço daquele item; \"↺ padrão\" volta ao desconto geral).", "Prat-K: os campos Desconto comercial (16,04%) e Desconto extra (15%) por item agora vêm sempre preenchidos no pedido e na edição do orçamento, mesmo que a política da representada seja regravada por outro aparelho.", "Ficha Rápida: ao escolher \"Cliente já cadastrado\" aparece só a lista de clientes; a busca por CNPJ e a ficha abrem depois que você escolhe o cliente.", "Catálogo no celular: agora mostra 3 itens por linha (cartões compactos, com quantidade e botão Add em cada um). Fotos das luvas Kalipso corrigidas: 93 modelos que mostravam só os pictogramas das normas (EN 388, EN 407…) passaram a mostrar a luva; K-30 e Faixa Lombar ganharam foto.", "Importar cotação ou ordem de compra do cliente (Novo pedido > Itens) agora lê também PDFs sem preço, só com código e quantidade (ex.: cotação da Perin para a Prat-K): casa pelo código, usa o preço da tabela com os descontos por item, mantém a quantidade pedida e avisa o que está fora do múltiplo do lote; também seleciona representada, cliente e nº da cotação quando estão no arquivo.", "Prat-K: tabela de preços atualizada (cotação 21/08: 441 preços novos, 128 itens novos, 136 itens fora da lista marcados como excluídos) e dois descontos por item no pedido e na edição do orçamento — comercial 16,04% e extra 15% — em cascata sobre o preço de tabela; os preços dos itens, o catálogo e o PDF já saem com os descontos.", "Condições de pagamento: dá para adicionar vários prazos de uma vez (ex.: 42/56/70/84/98); o que estiver digitado no campo ou no nome também entra ao salvar.", "Modelos prontos de orçamento no Novo pedido: escolha a marca e aparecem os modelos por segmento (Material de construção, Material elétrico, Home center, Restaurante, Supermercado, Bazar…). Crie com \"Criar modelos sugeridos\" (itens mais vendidos pelo histórico), pelo catálogo ou salvando os itens do pedido; um toque em \"Aplicar ao pedido\" preenche os itens.", "Catálogo com \"Adicionar\" no próprio cartão (quantidade − / + e botão), como no Vesh: dentro do pedido/orçamento soma o item na hora; em Produtos monta um orçamento em andamento com a barra \"Criar orçamento\", que abre o Novo pedido já como Orçamento com os itens.", "Produtos: ao clicar num cartão do catálogo, a edição do item abre na hora (no topo da tela) e, ao salvar ou cancelar, você volta ao catálogo na mesma posição em que estava.", "App de Vendas: o cartão voltou a se chamar \"Central de Pedidos\" (pedidos, espelho e NF).", "Botão \"← Voltar\" em todas as telas (barra no topo, junto com \"🏠 Início\"): volta para a tela anterior ou fecha o formulário aberto. Funciona também com o botão voltar do celular e Alt+←.", "App de Vendas agora abre direto na tela de Ferramentas (a Rotina de Hoje é o primeiro cartão).", "Botão \"🔄 Atualizar e baixar dados\" no menu (e na tela de login): envia o que estiver pendente, baixa todos os dados para uso offline, busca a versão mais nova do app e reinicia sozinho.", "Tela de login: olhinho para mostrar/ocultar o código de acesso.", "App de Vendas redesenhado: Rotina de Hoje com contadores no topo, cartões enxutos e botões de ligar e WhatsApp direto no cliente; Ferramentas em grade de 2 colunas, agrupadas por uso.", "Modo offline: o Hub abre e funciona sem internet (consulta, orçamentos, pedidos). As alterações ficam salvas no aparelho e sincronizam sozinhas quando a rede volta; um aviso no canto mostra o estado. Abra o Hub uma vez com internet em cada aparelho para habilitar.", "Importação de planilha de preços reconhece listas com colunas \"Item\", \"Preço\", \"Lote Mult.\" e \"Linha\" (Prat-K); quando a planilha tem uma só coluna de preço, ela vira o preço de venda dos produtos novos.", "Kalipso: o frete só fica CIF a partir de R$ 7.000,00; abaixo disso o pedido/orçamento fica FOB automaticamente (você ainda pode trocar na mão no novo pedido). Vale também ao editar o orçamento.", "Importação por cotação em PDF: o preço da cotação agora vira o preço de venda dos produtos novos (e dos existentes que estavam sem preço); produto que já tem preço de venda só ganha a nova tabela.", "Importação de preços da fábrica agora aceita cotação em PDF (Kalipso, Taschibra e Goedert/Nobre): lê só os itens (código, descrição e preço), ignora o cliente e já liga ao produto existente pelo código, referência ou nome.", "Kalipso: orçamento (PDF) com quadro \"Condições Comerciais\" (pagamento, validade, frete CIF/FOB, transportadora e redespacho) e \"Observações Gerais\". Novos campos Redespacho e Validade da proposta no pedido, no orçamento e na edição.", "Kalipso: o campo \"Observação para o cliente\" já vem preenchido com o pedido mínimo para Roraima (R$ 2.000,00, despacho em SP para a transportadora do cliente) e o frete CIF a partir de R$ 7.000,00; também sai no PDF do orçamento.", "Catálogo do orçamento redesenhado (cabeçalho, cartões grandes com foto, total em destaque) e botões \"Catálogo\" e \"Catálogo s/ preço\" direto no cartão do orçamento, sem abrir a edição.", "Orçamento e pedido: \"Condição de pagamento\" agora é uma lista com os prazos da representada (Kalipso: 16 prazos), em vez de campo de digitação.", "PDF do orçamento (e catálogo do orçamento) agora traz a foto de cada produto.", "Orçamentos: botão \"Gerar orçamento\" (PDF com preços) e \"Sem preço\" direto no cartão do orçamento, sem precisar abrir a edição.", "Catálogo agrupado por linha (Kalipso: Jaguar, Leopardo, Kronos, Tatex, Nitrili-Ka…): títulos por linha e filtro \"Linha\" no catálogo do pedido e em Produtos.", "Catálogo do pedido: filtra pelo que for digitado no campo Produto (código, nome, marca, referência, código de barras ou C.A.), Enter abre o catálogo, cada item mostra quantidade mínima e caixa master e o preço da tabela escolhida. Quantidade no pedido agora segue o múltiplo mínimo do item.", "Busca de imagens do produto: a foto escolhida fica guardada no Cloudinary (não depende mais do site de origem).", "Pedido Kalipso: a tabela de preço é escolhida pela classificação do cliente (Premium −7%, Standard −5%, Basic/novo com faixas de comissão 7% a 3%) e mostra a comissão.", "Cadastro de produto: busca de imagens na web, campo de endereço da imagem, abrir busca do Google e enviar do aparelho.", "Óculos Kalipso agora com foto da cor da lente (amarela, cinza, incolor, verde, AF, espelhada).", "Fotos Kalipso corrigidas por cor e tamanho (luvas, óculos Ibiza/Cancun, coletes, cones, etc.) usando as fotos do site da Kalipso.", "PDF do orçamento agora traz CNPJ, inscrição estadual e endereço completo do cliente.", "Botão \"Atualizar Fotos\" na seção Produtos — aparece ao filtrar uma representada com fotos mapeadas (somente master).", "Aviso automático de nova versão — banner aparece quando há atualização disponível no servidor.", "Importação de tabelas aprimorada — captura Un, Qtd. mínima, C.A., Família e Referência (Estruturado) da Kalipso.", "Bug corrigido — coluna Embalagem agora mostra a unidade real (PC, PR…) em vez de \"Caixa master\".", "Tabela de produtos — colunas Qtd. Mínima, Caixa Master e Referência adicionadas à visualização padrão.", "Reordenação e exclusão de clientes — arraste para reorganizar a lista, estilo Canva."];
   return /*#__PURE__*/ /*#__PURE__*/React.createElement("div", {
     className: "fixed inset-0 flex items-end justify-center px-4 pb-6 pointer-events-none", style: { zIndex: 9999 }
   }, /*#__PURE__*/React.createElement("div", {
@@ -5352,11 +5355,12 @@ function montarContextoAssistente({
   const cortar = arr => arr.slice(0, CAP);
   return {
     visao: meuId ? `Somente os dados do vendedor ${sessao.nome} (não mostre nem misture dados de outros vendedores)` : "Visão completa do ADM — todos os vendedores",
-    clientes: cortar(escopo(clientes)).map(c => ({
+    clientes: cortar(meuId ? (clientes || []).filter(c => ponteClienteDoVendedor(c, meuId)) : clientes || []).map(c => ({
       nome: c.nome,
       cidade: c.municipio || c.cidade || "",
       estado: c.estado || "",
       vendedor: nomeVendedor(c.vendedorId),
+      vendedorPorMarca: (c.vendedoresPorMarca || []).filter(e => e && e.representada).map(e => e.representada + ": " + (nomeVendedor(e.vendedorId) || "Venda direta")).join("; "),
       classificacao: c.classificacao || "",
       perfilCompra: c.perfilCompra || "",
       origemCliente: c.origemCliente || "",
@@ -5650,7 +5654,7 @@ function RotinaHoje({
   const deHoje = [...compromissosEscopo.filter(c => c.data === hoje)].sort((a, b) => (a.hora || "99:99").localeCompare(b.hora || "99:99"));
   const negociosEscopo = escopo(negociosFunil).filter(n => n.status === "Aberto");
   const negociosAtencao = [...negociosEscopo.filter(n => n.vencimento && n.vencimento <= amanha)].sort((a, b) => (a.vencimento || "").localeCompare(b.vencimento || ""));
-  const clientesEscopo = meuId ? (clientes || []).filter(c => c.vendedorId === meuId) : clientes;
+  const clientesEscopo = meuId ? (clientes || []).filter(c => ponteClienteDoVendedor(c, meuId)) : clientes;
   const metrica = useMemo(() => calcularMetricaNorte({
     pedidos: escopo(pedidosEspelho),
     clientes: clientesEscopo,
@@ -6176,6 +6180,7 @@ function blankFicha(cnpj = "") {
     suframaNumero: "",
     suframaSituacao: "",
     vendedorId: null,
+    vendedoresPorMarca: [],
     contatos: [],
     anexos: [],
     tabelasPreco: [],
@@ -6415,6 +6420,54 @@ function fichaCompletude(f) {
     total: campos.length
   };
 }
+// Vendedor por marca (Carlos, 09/12/2026): o cliente tem um vendedor padrão (vendedorId) e, opcionalmente, exceções por
+// representada em vendedoresPorMarca: [{ representada, vendedorId }] (vendedorId "" = venda direta da Ponte naquela marca).
+function ponteVendedorIdDoCliente(c, representada) {
+  if (!c) return null;
+  const rep = normNomePessoa(representada);
+  if (rep && Array.isArray(c.vendedoresPorMarca)) {
+    const ex = c.vendedoresPorMarca.find(e => e && e.representada && normNomePessoa(e.representada) === rep);
+    if (ex) return ex.vendedorId || null;
+  }
+  return c.vendedorId || null;
+}
+function ponteClienteDoVendedor(c, vendedorId) {
+  if (!c || !vendedorId) return false;
+  if (c.vendedorId === vendedorId) return true;
+  return Array.isArray(c.vendedoresPorMarca) && c.vendedoresPorMarca.some(e => e && e.representada && e.vendedorId === vendedorId);
+}
+function VendedorPorMarca({ ficha, setFicha, vendedores, representadasCadastro }) {
+  const lista = Array.isArray(ficha.vendedoresPorMarca) ? ficha.vendedoresPorMarca : [];
+  const marcas = (representadasCadastro || []).filter(r => !r.excluida && r.nome).map(r => r.nome);
+  const atualizar = nova => setFicha(f => ({ ...f, vendedoresPorMarca: nova }));
+  const usadas = lista.map(e => normNomePessoa(e.representada));
+  const livres = marcas.filter(m => !usadas.includes(normNomePessoa(m)));
+  const cls = "w-full border rounded-md px-3 py-2 text-sm";
+  const padrao = (vendedores || []).find(v => v.id === ficha.vendedorId);
+  return React.createElement("div", { className: "md:col-span-2 col-span-full", "data-testid": "vendedor-por-marca" },
+    React.createElement("div", { className: "text-xs font-semibold mb-1", style: { color: "var(--mudo)" } }, "Vendedor por marca (exceções)"),
+    React.createElement("p", { className: "text-[11px] mb-2", style: { color: "var(--mudo)" } },
+      "Quem não estiver na lista usa o vendedor padrão acima (", padrao ? padrao.nome : "Venda direta (Ponte)", "). Só inclua as marcas em que o vendedor é outro."),
+    lista.map((e, i) => React.createElement("div", { key: i, className: "flex gap-2 mb-2 items-center" },
+      React.createElement("select", {
+        value: e.representada || "", className: cls, style: { borderColor: LINE },
+        onChange: ev => atualizar(lista.map((x, j) => j === i ? { ...x, representada: ev.target.value } : x))
+      }, React.createElement("option", { value: "" }, "Marca..."),
+        [...new Set([...(e.representada && !marcas.includes(e.representada) ? [e.representada] : []), ...marcas.filter(m => m === e.representada || livres.includes(m))])].map(m => React.createElement("option", { key: m, value: m }, m))),
+      React.createElement("select", {
+        value: e.vendedorId || "", className: cls, style: { borderColor: LINE },
+        onChange: ev => atualizar(lista.map((x, j) => j === i ? { ...x, vendedorId: ev.target.value } : x))
+      }, React.createElement("option", { value: "" }, "Venda direta (Ponte)"),
+        (vendedores || []).map(v => React.createElement("option", { key: v.id, value: v.id }, v.nome))),
+      React.createElement("button", {
+        type: "button", title: "Remover exceção", className: "text-xs px-2 py-1 rounded border", style: { borderColor: LINE },
+        onClick: () => atualizar(lista.filter((_, j) => j !== i))
+      }, "✕"))),
+    livres.length > 0 && React.createElement("button", {
+      type: "button", "data-testid": "vendedor-por-marca-add", className: "text-xs font-semibold text-blue-600 hover:underline",
+      onClick: () => atualizar([...lista, { representada: livres[0], vendedorId: "" }])
+    }, "+ Adicionar exceção por marca"));
+}
 function FichaRapida({
   clientes,
   setClientes,
@@ -6424,7 +6477,8 @@ function FichaRapida({
   onAbriu,
   camposOcultosCliente,
   chaveSintegra,
-  podeConfigurarChave
+  podeConfigurarChave,
+  representadasCadastro
 }) {
   const visivel = id => !(camposOcultosCliente || []).includes(id);
   const [modo, setModo] = useState("novo"); // "novo" | "existente"
@@ -7206,7 +7260,12 @@ function FichaRapida({
   React.createElement("option", {
     key: v.id,
     value: v.id
-  }, v.nome)))))), /*#__PURE__*/React.createElement(Card, {
+  }, v.nome)))), React.createElement(VendedorPorMarca, {
+    ficha: ficha,
+    setFicha: setFicha,
+    vendedores: vendedores,
+    representadasCadastro: representadasCadastro
+  }))), /*#__PURE__*/React.createElement(Card, {
     title: "Dados fiscais e de crédito",
     subtitle: "IE/regime usados no termômetro de completude da ficha"
   }, /*#__PURE__*/React.createElement("div", {
@@ -12018,11 +12077,11 @@ function ResumoFunilPorAtendente({
   const total = calc(lista);
   // Negócios antigos sem responsável cujo cliente é da carteira de um vendedor — oferece passar
   // pro vendedor da carteira (com um clique; nada muda sozinho).
-  const semResp = lista.filter(n => !n.vendedorId && n.clienteId && ((clientes || []).find(c => c.id === n.clienteId) || {}).vendedorId);
+  const semResp = lista.filter(n => !n.vendedorId && n.clienteId && ponteVendedorIdDoCliente((clientes || []).find(c => c.id === n.clienteId), n.representada));
   const atribuirPelaCarteira = () => {
     const mapa = {};
     semResp.forEach(n => {
-      mapa[n.id] = (clientes.find(c => c.id === n.clienteId) || {}).vendedorId;
+      mapa[n.id] = ponteVendedorIdDoCliente(clientes.find(c => c.id === n.clienteId), n.representada);
     });
     setNegocios(lista.map(n => mapa[n.id] ? {
       ...n,
@@ -12652,7 +12711,7 @@ function FunilVendas({
         ...f,
         clienteId: e.target.value,
         clienteNome: c ? c.nome : "",
-        vendedorId: meuId || f.vendedorId || c && c.vendedorId || ""
+        vendedorId: meuId || f.vendedorId || ponteVendedorIdDoCliente(c, f.representada) || ""
       }));
     },
     className: "w-full border rounded-md px-3 py-2 text-sm",
@@ -15223,7 +15282,7 @@ function ClientesProximos({
       timeout: 10000
     });
   };
-  const clientesFiltrados = clientes.filter(c => !c.excluido && (restritoAoVendedor ? c.vendedorId === sessao.vendedorId : filtroVendedorId === "todos" || c.vendedorId === filtroVendedorId));
+  const clientesFiltrados = clientes.filter(c => !c.excluido && (restritoAoVendedor ? ponteClienteDoVendedor(c, sessao.vendedorId) : filtroVendedorId === "todos" || ponteClienteDoVendedor(c, filtroVendedorId)));
   const comLocalizacao = clientesFiltrados.filter(c => c.latitude && c.longitude && !isNaN(Number(c.latitude)) && !isNaN(Number(c.longitude)));
   const semLocalizacao = clientesFiltrados.length - comLocalizacao.length;
   const listaOrdenada = localizacao ? comLocalizacao.map(c => ({
@@ -16992,7 +17051,8 @@ function nfeAplicar(linhas, pedidosEspelho, clientes, vendedores) {
     tipo
   }) => {
     const cliente = nfeAcharCliente(nf, clientes);
-    const vendedor = cliente && cliente.vendedorId ? (vendedores || []).find(v => v.id === cliente.vendedorId) : null;
+    const vendedorIdNF = ponteVendedorIdDoCliente(cliente, representada);
+    const vendedor = vendedorIdNF ? (vendedores || []).find(v => v.id === vendedorIdNF) || null : null;
     nfePartes(nf).forEach(parte => {
       const entry = {
         chave: nf.chaveAcesso,
@@ -19272,8 +19332,14 @@ function NovoPedidoEspelho({
   const icmsInfo = cliente ? tabelaICMS.find(t => t.uf === (cliente.estado || "").toUpperCase()) : null;
   useEffect(() => {
     setAplicarSuframa(elegibilSuframa);
-    if (cliente && cliente.vendedorId) setVendedorId(cliente.vendedorId);
   }, [clienteId]);
+  // Vendedor do pedido = vendedor do cliente para a marca escolhida (exceção por marca) ou o padrão do cliente.
+  useEffect(() => {
+    if (!cliente) return;
+    const vid = ponteVendedorIdDoCliente(cliente, representada);
+    if (vid) setVendedorId(vid);
+    else if (Array.isArray(cliente.vendedoresPorMarca) && cliente.vendedoresPorMarca.some(e => e && e.representada && normNomePessoa(e.representada) === normNomePessoa(representada))) setVendedorId("");
+  }, [clienteId, representada]);
   // Produtos do catálogo da representada escolhida, e as faixas de preço (tabelas) que eles têm
   // cadastradas — alimenta o autocomplete de produto e o seletor de tabela de preço logo abaixo.
   // Pedido mínimo de frete da representada escolhida, conforme a modalidade (FOB/CIF) marcada na
@@ -24436,7 +24502,8 @@ function Clientes({
   condicoesPagamentoCadastro,
   camposOcultosCliente,
   chaveSintegra,
-  setChaveSintegra
+  setChaveSintegra,
+  representadasCadastro
 }) {
   const [sub, setSub] = useState("lista"); // "rapido" | "completa" | "lista"
   const [busca, setBusca] = useState("");
@@ -24762,7 +24829,8 @@ function Clientes({
     onAbriu: () => setClienteParaAbrir(null),
     camposOcultosCliente: camposOcultosCliente,
     chaveSintegra: chaveSintegra,
-    podeConfigurarChave: true
+    podeConfigurarChave: true,
+    representadasCadastro: representadasCadastro
   }), sub === "rapido" &&
   /*#__PURE__*/
   /*#__PURE__*/
@@ -24970,7 +25038,14 @@ function Clientes({
     }, v.nome) :
     React.createElement("span", {
       className: "text-[11px] font-bold px-2 py-1 rounded border border-slate-300 text-slate-500"
-    }, "Direto (100% Ponte)"), /*#__PURE__*/React.createElement("button", {
+    }, "Direto (100% Ponte)"), !c.provisorio && (c.vendedoresPorMarca || []).filter(e => e && e.representada).map((e, i) => {
+      const ve = vendedores.find(x => x.id === e.vendedorId);
+      return React.createElement("span", {
+        key: "vm" + i,
+        title: "Exceção por marca",
+        className: "text-[11px] font-semibold px-2 py-1 rounded border border-slate-300 text-slate-600"
+      }, e.representada + ": " + (ve ? ve.nome : "Direto"));
+    }), /*#__PURE__*/React.createElement("button", {
       onClick: () => abrirFicha(c.id),
       className: "text-[11px] font-semibold text-blue-600 hover:underline"
     }, c.provisorio ? "Completar cadastro" : "Ver / Editar"), /*#__PURE__*/React.createElement("button", {
@@ -33528,7 +33603,7 @@ function Comissoes({
       // Ignora linhas que são claramente cabeçalhos, mesmo sem keyword
       if (/^(?:CLIENTE|NOME|COMPRADOR|NF|NOTA|DATA|VALOR|COMISS)/i.test(clienteNome)) continue;
 
-      const vendedor = findVendedorByCliente(clienteNome);
+      const vendedor = findVendedorByCliente(clienteNome, representadaHeader);
       const imposto = valorComissao * (taxaImposto / 100);
       const base = valorComissao - imposto;
       const percentual = vendedor ? vendedor.percentual : 0;
@@ -33586,7 +33661,7 @@ function Comissoes({
           const valorBruto = Number(pickField(row, ["valor", "comissão", "comissao"])) || 0;
           const representada = pickField(row, ["representada", "fabrica", "fábrica"]) || "";
           const dataReferencia = excelDateToISO(pickField(row, ["data", "data de fatura", "data fatura", "competencia", "competência", "data de liquidez"])) || new Date().toISOString().slice(0, 10);
-          const vendedor = findVendedorByCliente(clienteNome);
+          const vendedor = findVendedorByCliente(clienteNome, representada);
           const imposto = valorBruto * (taxaImposto / 100);
           const base = valorBruto - imposto;
           const percentual = vendedor ? vendedor.percentual : 0;

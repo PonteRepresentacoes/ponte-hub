@@ -137,13 +137,13 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
   <div class="card">
     <h2>Fotos</h2>
     <div class="f">
-      <label id="lbR">Foto da ressalva (verso da NF / CT-e) <span class="req">*</span></label>
+      <label id="lbR">Foto da ressalva (verso da NF / CT-e) <span class="hint" style="display:inline">(obrigatória se você escreveu a ressalva)</span></label>
       <div class="drop" id="dropR"><strong id="dropRt">📷 Tirar foto ou escolher</strong><span id="dropRs">Verso da nota com a ressalva escrita à mão</span></div>
       <input type="file" id="fileR" accept="image/*" multiple hidden>
       <div class="thumbs" id="thR"></div>
     </div>
     <div class="f">
-      <label>Fotos da avaria / falta (embalagem, produto, etiquetas) <span class="req">*</span></label>
+      <label>Fotos da avaria / falta (embalagem, produto, etiquetas) <span class="hint" style="display:inline">(envie ao menos uma foto ou documento)</span></label>
       <div class="drop" id="dropF"><strong>📷 Tirar fotos ou escolher</strong>Mostre a caixa fechada, o dano e o produto</div>
       <input type="file" id="fileF" accept="image/*" multiple hidden>
       <div class="thumbs" id="thF"></div>
@@ -221,7 +221,7 @@ var TIPOS_POS={troca:"Avaria da área de troca",defeito:"Produto testado com def
 var DICAS_POS={troca:"Área de troca: informe a nota de compra (se tiver) e descreva de onde veio o produto danificado (devolução de consumidor, dano no depósito ou na loja, vencido…).",defeito:"Produto testado: diga qual teste foi feito (ex.: ligado na tomada, não acende, não esquenta) e envie foto ou vídeo curto do defeito, se possível.",interna:"Avaria interna: explique como e onde o produto foi danificado dentro da loja ou do depósito (queda, umidade, manuseio…)."};
 function isTroca(){return !!TIPOS_POS[$("tipo").value]}
 $("tipo").addEventListener("change",function(){var t=isTroca();$("blocoRessalva").hidden=t;$("trocaHint").hidden=!t;$("trocaHint").textContent=t?(DICAS_POS[$("tipo").value]+" Não é preciso ressalva no verso da nota."):"";
-  $("lbR").innerHTML=t?'Foto da nota, etiqueta ou do defeito <span class="hint" style="display:inline">(se tiver)</span>':'Foto da ressalva (verso da NF / CT-e) <span class="req">*</span>';
+  $("lbR").innerHTML=t?'Foto da nota, etiqueta ou do defeito <span class="hint" style="display:inline">(se tiver)</span>':'Foto da ressalva (verso da NF / CT-e) <span class="hint" style="display:inline">(obrigatória se você escreveu a ressalva)</span>';
   $("dropRs").textContent=t?"Nota fiscal, etiqueta, código do produto ou o defeito":"Verso da nota com a ressalva escrita à mão"});
 $("ressalva").addEventListener("change",function(){$("ressalvaHint").hidden=this.value!=="nao"});
 
@@ -296,8 +296,8 @@ $("frm").addEventListener("submit",async function(ev){ev.preventDefault();erro("
   var troca=isTroca();
   if(!res&&!troca)return erro("Diga se escreveu a ressalva no verso da NF/CT-e.");
   if(!rel)return erro("Descreva o que aconteceu.");
-  if(!fotosR.length&&!troca)return erro("Envie a foto do verso da NF/CT-e (ressalva). Se não escreveu a ressalva, fotografe o verso da nota mesmo assim.");
-  if(!fotosF.length)return erro("Envie ao menos uma foto da avaria ou da mercadoria.");
+  if(res==="sim"&&!fotosR.length&&!troca)return erro("Você informou que escreveu a ressalva — envie a foto do verso da NF/CT-e com ela.");
+  if(!fotosR.length&&!fotosF.length&&!docs.length)return erro("Envie ao menos uma foto ou um documento (PDF/Excel) da ocorrência. Em caso de falta, fotografe a nota, os volumes e a etiqueta da caixa.");
   var itens=[].slice.call(document.querySelectorAll("#itens .item")).map(function(r){return{produto:r.querySelector(".i-d").value.trim(),qtd:r.querySelector(".i-q").value.trim(),obs:r.querySelector(".i-o").value.trim()}}).filter(function(i){return i.produto||i.qtd});
   var btn=$("enviar");btn.disabled=true;btn.textContent="Enviando…";$("progBox").hidden=false;
   var total=fotosR.length+fotosF.length+docs.length,feitas=0;

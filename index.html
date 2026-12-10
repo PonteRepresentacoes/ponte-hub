@@ -33153,7 +33153,7 @@ function LancarPorTexto({
   const inp = { border: "1px solid " + LINE, borderRadius: 6, padding: "6px 8px", fontSize: 13, background: "#fff", minWidth: 0 };
   const rotulo = { fontSize: 10, fontWeight: 700, color: "#64748b", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 2 };
   const campo = (titulo, el, largura) => h("div", { style: { display: "flex", flexDirection: "column", flex: largura || "1 1 110px", minWidth: 0 } }, h("div", { style: rotulo }, titulo), el);
-  const linha = x => h("div", { key: x.id, style: { border: "1px solid " + LINE, borderLeft: "4px solid " + (x.tipo === "entrada" ? "#16A34A" : "#DC2626"), borderRadius: 8, padding: 10, background: "#F8FAFF", marginTop: 8 } },
+  const linha = x => h("div", { key: x.id, style: { border: "1px solid " + LINE, borderLeft: "4px solid " + (x.tipo === "entrada" ? "#16A34A" : "#DC2626"), borderRadius: 8, padding: 10, background: "rgba(47,111,239,.08)", marginTop: 8 } },
     h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "flex-end" } },
       campo("Tipo", h("select", { value: x.tipo, onChange: e => upd(x.id, { tipo: e.target.value }), style: inp }, h("option", { value: "saida" }, "Saída (gasto)"), h("option", { value: "entrada" }, "Entrada (receita)")), "0 0 130px"),
       campo("Descrição / categoria", h("input", { type: "text", list: "lanc-cats", value: x.descricao, onChange: e => upd(x.id, { descricao: e.target.value }), style: inp }), "2 1 170px"),
@@ -33174,7 +33174,7 @@ function LancarPorTexto({
     h("datalist", { id: "lanc-cats" }, CATEGORIAS_FLUXO_CAIXA.map(c => h("option", { key: c, value: c }))),
     msg ? h("p", { style: { marginTop: 10, fontSize: 13, fontWeight: 600, color: msg.startsWith("✓") ? "#16A34A" : "#B45309" }, "data-testid": "lancar-msg" }, msg) : null,
     itens ? h("div", { style: { marginTop: 12 }, "data-testid": "lancar-previa" },
-      h("div", { style: { fontSize: 12, fontWeight: 700, color: "#334155" } }, `Confira ${itens.length} lançamento(s) antes de gravar:`),
+      h("div", { style: { fontSize: 12, fontWeight: 700, color: "#94a3b8" } }, `Confira ${itens.length} lançamento(s) antes de gravar:`),
       itens.map(linha),
       h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginTop: 12 } },
         h("div", { style: { fontSize: 13, color: "#334155" } }, "Saldo destes itens: ", h("b", { style: { color: total >= 0 ? "#16A34A" : "#DC2626" } }, moeda(total))),

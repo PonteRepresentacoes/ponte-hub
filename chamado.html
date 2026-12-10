@@ -59,6 +59,7 @@ textarea{min-height:110px;resize:vertical}
 .linha{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .linha:last-child{border:none}.linha span:first-child{color:var(--mut)}
 .resp{white-space:pre-wrap;background:rgba(47,111,239,.1);border:1px solid rgba(47,111,239,.4);border-radius:10px;padding:12px;margin-top:10px;font-size:14px}
+.op{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;margin:0}.op input{width:auto;margin:0;accent-color:var(--az)}
 .hp{position:absolute;left:-9999px;opacity:0}
 footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
 [hidden]{display:none!important}
@@ -95,6 +96,14 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
     <div class="g2">
       <div class="f"><label for="tel">WhatsApp / telefone <span class="req">*</span></label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(95) 9 0000-0000"></div>
       <div class="f"><label for="email">E-mail <span class="hint" style="display:inline">(opcional)</span></label><input id="email" type="email" autocomplete="email" placeholder="voce@empresa.com.br"></div>
+    </div>
+    <div class="f" style="margin-bottom:0">
+      <label>Como você prefere receber o retorno? <span class="req">*</span></label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <label class="op"><input type="checkbox" id="rWa" checked> WhatsApp</label>
+        <label class="op"><input type="checkbox" id="rEm"> E-mail</label>
+      </div>
+      <div class="hint">Pode marcar os dois. Vamos avisar sobre o andamento do chamado pelo(s) canal(is) escolhido(s) — se marcar e-mail, preencha o e-mail acima.</div>
     </div>
   </div>
 
@@ -158,6 +167,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
   <div style="font-size:42px">✅</div>
   <h2 style="text-transform:none;font-size:20px;color:var(--ink);margin:6px 0">Chamado enviado!</h2>
   <p class="sub">Guarde o número do protocolo. Com ele você acompanha o andamento aqui mesmo.</p>
+  <p class="sub" id="retornoOk"></p>
   <div class="proto" id="protoOk"></div>
   <button class="btn" id="copiar" type="button">Copiar protocolo</button>
   <button class="btn sec" id="acompOk" type="button">Acompanhar este chamado</button>
@@ -275,7 +285,10 @@ $("frm").addEventListener("submit",async function(ev){ev.preventDefault();erro("
       tipo=TIPOS_POS[$("tipo").value]||($("tipo").value==="outro"?"Outra situação":$("tipo").value),nf=$("nf").value.trim(),rel=$("relato").value.trim(),res=$("ressalva").value;
   if(!nome||!resp)return erro("Informe o nome da empresa e o seu nome.");
   if(!cnpjOk(cnpj))return erro("CNPJ inválido. Confira os 14 números.");
+  var rWa=$("rWa").checked,rEm=$("rEm").checked,mail=$("email").value.trim();
   if(tel.length<10)return erro("Informe um WhatsApp ou telefone com DDD.");
+  if(!rWa&&!rEm)return erro("Escolha como prefere receber o retorno: WhatsApp, e-mail ou os dois.");
+  if(rEm&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return erro("Você escolheu receber por e-mail — informe um e-mail válido.");
   if(!$("tipo").value)return erro("Selecione o tipo da ocorrência.");
   if(!nf)return erro("Informe o número da nota fiscal.");
   var troca=isTroca();
@@ -298,14 +311,14 @@ $("frm").addEventListener("submit",async function(ev){ev.preventDefault();erro("
     var agora=new Date().toISOString();
     await db.collection(COLECAO).doc(proto).set({
       protocolo:proto,criadoEm:agora,atualizadoEm:agora,status:"Novo",resposta:"",
-      empresa:nome,cnpj:cnpj,responsavel:resp,telefone:tel,email:$("email").value.trim(),
+      empresa:nome,cnpj:cnpj,responsavel:resp,telefone:tel,email:mail,retornoWhatsapp:rWa,retornoEmail:rEm,
       tipo:tipo,numeroNF:nf,dataRecebimento:$("dataRec").value||"",transportadora:$("transp").value.trim(),
       ressalvaNoVerso:res==="sim",areaTroca:$("tipo").value==="troca",posRecebimento:troca,tipoCodigo:$("tipo").value,itens:itens,relato:rel,fotosRessalva:urlsR,fotos:urlsF,documentos:urlsD,
       origem:"link-cliente",agente:(navigator.userAgent||"").slice(0,160)
     });
     try{localStorage.setItem("ponte-ultimo-chamado",proto)}catch(e){}
-    $("protoOk").textContent=proto;$("progBox").hidden=true;show("vOk");
-    $("frm").reset();fotosR=[];fotosF=[];docs=[];renderDocs();renderThumbs(fotosR,$("thR"));renderThumbs(fotosF,$("thF"));$("itens").innerHTML="";addItem();
+    $("protoOk").textContent=proto;$("retornoOk").textContent="Vamos avisar você pelo "+(rWa&&rEm?"WhatsApp e pelo e-mail":rWa?"WhatsApp":"e-mail")+" a cada atualização.";$("progBox").hidden=true;show("vOk");
+    $("frm").reset();$("rWa").checked=true;fotosR=[];fotosF=[];docs=[];renderDocs();renderThumbs(fotosR,$("thR"));renderThumbs(fotosF,$("thF"));$("itens").innerHTML="";addItem();
   }catch(e){console.error(e);$("progBox").hidden=true;erro("Não consegui enviar agora. Confira a internet e tente de novo — seus dados e fotos continuam na tela. ("+(e&&e.message?e.message:"erro")+")")}
   finally{btn.disabled=false;btn.textContent="Enviar chamado"}
 });

@@ -118,6 +118,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
       <div class="f"><label for="dataRec">Data do recebimento</label><input id="dataRec" type="date"></div>
       <div class="f"><label for="transp">Transportadora / nº do CT-e</label><input id="transp" placeholder="Nome da transportadora ou nº do CT-e"></div>
     </div>
+    <div class="f"><label for="marca">Marca / indústria do produto <span class="hint" style="display:inline">(opcional)</span></label>
+      <input id="marca" list="marcas" placeholder="Ex.: Brinox, Taschibra, Coza, Prat-K, Kalipso…"><datalist id="marcas"><option value="Brinox"><option value="Taschibra"><option value="Coza"><option value="Prat-K"><option value="Kalipso"><option value="Nobre"></datalist></div>
     <div id="blocoRessalva"><div class="f"><label for="ressalva">Você escreveu a ressalva no verso da NF/CT-e? <span class="req">*</span></label>
       <select id="ressalva"><option value="">Selecione…</option><option value="sim">Sim, escrevi a ressalva à mão</option><option value="nao">Não escrevi</option></select>
       <div class="hint" id="ressalvaHint" hidden>Sem a ressalva escrita no ato do recebimento, a análise pode ser mais difícil. Mesmo assim, abra o chamado e envie as fotos.</div></div></div>
@@ -312,7 +314,7 @@ $("frm").addEventListener("submit",async function(ev){ev.preventDefault();erro("
     await db.collection(COLECAO).doc(proto).set({
       protocolo:proto,criadoEm:agora,atualizadoEm:agora,status:"Novo",resposta:"",
       empresa:nome,cnpj:cnpj,responsavel:resp,telefone:tel,email:mail,retornoWhatsapp:rWa,retornoEmail:rEm,
-      tipo:tipo,numeroNF:nf,dataRecebimento:$("dataRec").value||"",transportadora:$("transp").value.trim(),
+      tipo:tipo,numeroNF:nf,dataRecebimento:$("dataRec").value||"",transportadora:$("transp").value.trim(),marca:$("marca").value.trim(),
       ressalvaNoVerso:res==="sim",areaTroca:$("tipo").value==="troca",posRecebimento:troca,tipoCodigo:$("tipo").value,itens:itens,relato:rel,fotosRessalva:urlsR,fotos:urlsF,documentos:urlsD,
       origem:"link-cliente",agente:(navigator.userAgent||"").slice(0,160)
     });

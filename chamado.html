@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ocorrência de recebimento · Ponte Representações</title>
+<style>
+:root{--bg:#0b1220;--card:#111b2e;--line:#22314d;--ink:#e8eefb;--mut:#93a4c3;--az:#2f6fef;--az2:#1d4ed8;--ok:#22c55e;--er:#f87171;--am:#fbbf24}
+@media (prefers-color-scheme: light){:root{--bg:#f3f6fb;--card:#fff;--line:#d5deee;--ink:#0f1b33;--mut:#5a6b8c}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 48px}
+.wrap{max-width:720px;margin:0 auto}
+header{padding:22px 0 8px}
+.marca{font-weight:800;letter-spacing:.04em;font-size:13px;color:var(--mut);text-transform:uppercase}
+h1{font-size:23px;margin:6px 0 4px;line-height:1.2}
+.sub{color:var(--mut);font-size:14px;margin:0}
+.aviso{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.5);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0}
+.aviso b{color:var(--am)}
+@media (prefers-color-scheme: light){.aviso b{color:#a16207}}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tab{flex:1;padding:11px 12px;border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:10px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.tab.on{background:var(--az);border-color:var(--az);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 5px}
+.f{margin-bottom:12px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
+select option{color:#000}
+input:focus,select:focus,textarea:focus{border-color:var(--az);box-shadow:0 0 0 3px rgba(47,111,239,.25)}
+textarea{min-height:110px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.g2{grid-template-columns:1fr}}
+.req{color:var(--er)}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+.item{display:grid;grid-template-columns:1.4fr .5fr 1fr 34px;gap:8px;margin-bottom:8px}
+@media (max-width:560px){.item{grid-template-columns:1fr 90px 34px}.item .obs{grid-column:1 / 3}}
+.item button{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:10px;cursor:pointer;font-size:16px}
+.link{background:none;border:none;color:var(--az);font:inherit;font-weight:700;cursor:pointer;padding:4px 0}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mut);cursor:pointer;font-size:14px}
+.drop:hover{border-color:var(--az)}
+.drop strong{display:block;color:var(--ink);margin-bottom:2px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:10px}
+.th{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0003}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:none;background:#000a;color:#fff;cursor:pointer;font-size:14px;line-height:1}
+.btn{width:100%;padding:15px;border:none;border-radius:12px;background:var(--az);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--ink);margin-top:10px}
+.erro{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.6);color:var(--er);border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:12px 0 4px}
+.prog i{display:block;height:100%;width:0;background:var(--az);transition:width .2s}
+.ok{text-align:center}
+.proto{font:800 28px/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.5);border-radius:12px;padding:16px;margin:12px 0;color:var(--ok);word-break:break-all}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid var(--line)}
+.c-Novo{color:var(--az);border-color:var(--az)}.c-Em{color:var(--am);border-color:var(--am)}.c-Res{color:var(--ok);border-color:var(--ok)}.c-Rec{color:var(--er);border-color:var(--er)}
+.linha{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.linha:last-child{border:none}.linha span:first-child{color:var(--mut)}
+.resp{white-space:pre-wrap;background:rgba(47,111,239,.1);border:1px solid rgba(47,111,239,.4);border-radius:10px;padding:12px;margin-top:10px;font-size:14px}
+.hp{position:absolute;left:-9999px;opacity:0}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="marca">Ponte Representações</div>
+  <h1>Ocorrência de recebimento</h1>
+  <p class="sub">Avaria, falta, defeito ou divergência na mercadoria? Abra um chamado aqui e envie as fotos.</p>
+</header>
+
+<div class="aviso">
+  <b>Importante:</b> a ressalva só vale se for escrita <b>à mão, de próprio punho, no verso da NF e do CT-e</b> no momento do recebimento (com nome legível, data e assinatura). Fotografe esse verso e envie junto — ela é a principal prova da ocorrência.
+</div>
+
+<div class="tabs">
+  <button class="tab on" id="tabNovo" type="button">Abrir chamado</button>
+  <button class="tab" id="tabAcomp" type="button">Acompanhar chamado</button>
+</div>
+
+<!-- ABRIR -->
+<section id="vNovo">
+<form id="frm" novalidate autocomplete="on">
+  <input class="hp" type="text" name="site" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="card">
+    <h2>Quem está abrindo</h2>
+    <div class="f"><label for="nome">Empresa / nome <span class="req">*</span></label><input id="nome" autocomplete="organization" placeholder="Razão social ou nome fantasia"></div>
+    <div class="g2">
+      <div class="f"><label for="cnpj">CNPJ <span class="req">*</span></label><input id="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00"></div>
+      <div class="f"><label for="resp">Seu nome <span class="req">*</span></label><input id="resp" autocomplete="name" placeholder="Quem recebeu a mercadoria"></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label for="tel">WhatsApp / telefone <span class="req">*</span></label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(95) 9 0000-0000"></div>
+      <div class="f"><label for="email">E-mail <span class="hint" style="display:inline">(opcional)</span></label><input id="email" type="email" autocomplete="email" placeholder="voce@empresa.com.br"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>A ocorrência</h2>
+    <div class="g2">
+      <div class="f"><label for="tipo">Tipo <span class="req">*</span></label>
+        <select id="tipo"><option value="">Selecione…</option><option>Avaria (produto quebrado ou danificado)</option><option>Falta de mercadoria</option><option>Avaria e falta</option><option>Produto trocado / divergente</option><option value="troca">Avaria da área de troca (produto já está na loja)</option><option value="defeito">Produto testado com defeito (não funciona)</option><option value="interna">Avaria interna (danificado na loja ou no depósito)</option><option value="outro">Outra situação (descreva abaixo)</option></select></div>
+      <div class="f"><label for="nf">Nº da nota fiscal <span class="req">*</span></label><input id="nf" placeholder="Ex.: 123456 (ou \"sem nota\")"></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label for="dataRec">Data do recebimento</label><input id="dataRec" type="date"></div>
+      <div class="f"><label for="transp">Transportadora / nº do CT-e</label><input id="transp" placeholder="Nome da transportadora ou nº do CT-e"></div>
+    </div>
+    <div id="blocoRessalva"><div class="f"><label for="ressalva">Você escreveu a ressalva no verso da NF/CT-e? <span class="req">*</span></label>
+      <select id="ressalva"><option value="">Selecione…</option><option value="sim">Sim, escrevi a ressalva à mão</option><option value="nao">Não escrevi</option></select>
+      <div class="hint" id="ressalvaHint" hidden>Sem a ressalva escrita no ato do recebimento, a análise pode ser mais difícil. Mesmo assim, abra o chamado e envie as fotos.</div></div></div>
+    <div class="hint" id="trocaHint" hidden>Área de troca: informe a nota de compra (se tiver) e descreva de onde veio o produto danificado (devolução de consumidor, dano no depósito ou na loja, vencido…). Não é preciso ressalva no verso da nota.</div>
+  </div>
+
+  <div class="card">
+    <h2>Itens afetados</h2>
+    <div id="itens"></div>
+    <button type="button" class="link" id="addItem">+ Adicionar outro item</button>
+    <div class="f" style="margin-top:12px"><label for="relato">O que aconteceu? <span class="req">*</span></label>
+      <textarea id="relato" placeholder="Descreva: como a mercadoria chegou, o estado da embalagem/caixa, quantas caixas ou volumes estavam afetados…"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h2>Fotos</h2>
+    <div class="f">
+      <label id="lbR">Foto da ressalva (verso da NF / CT-e) <span class="req">*</span></label>
+      <div class="drop" id="dropR"><strong id="dropRt">📷 Tirar foto ou escolher</strong><span id="dropRs">Verso da nota com a ressalva escrita à mão</span></div>
+      <input type="file" id="fileR" accept="image/*" multiple hidden>
+      <div class="thumbs" id="thR"></div>
+    </div>
+    <div class="f">
+      <label>Fotos da avaria / falta (embalagem, produto, etiquetas) <span class="req">*</span></label>
+      <div class="drop" id="dropF"><strong>📷 Tirar fotos ou escolher</strong>Mostre a caixa fechada, o dano e o produto</div>
+      <input type="file" id="fileF" accept="image/*" multiple hidden>
+      <div class="thumbs" id="thF"></div>
+      <div class="hint">Até 12 fotos no total. Elas são reduzidas automaticamente antes do envio.</div>
+    </div>
+  </div>
+
+  <div class="erro" id="erro" hidden></div>
+  <div id="progBox" hidden><div class="prog"><i id="progBar"></i></div><div class="hint" id="progTxt"></div></div>
+  <button class="btn" id="enviar" type="submit">Enviar chamado</button>
+</form>
+</section>
+
+<!-- SUCESSO -->
+<section id="vOk" class="card ok" hidden>
+  <div style="font-size:42px">✅</div>
+  <h2 style="text-transform:none;font-size:20px;color:var(--ink);margin:6px 0">Chamado enviado!</h2>
+  <p class="sub">Guarde o número do protocolo. Com ele você acompanha o andamento aqui mesmo.</p>
+  <div class="proto" id="protoOk"></div>
+  <button class="btn" id="copiar" type="button">Copiar protocolo</button>
+  <button class="btn sec" id="acompOk" type="button">Acompanhar este chamado</button>
+  <button class="btn sec" id="outro" type="button">Abrir outro chamado</button>
+</section>
+
+<!-- ACOMPANHAR -->
+<section id="vAcomp" hidden>
+  <div class="card">
+    <h2>Acompanhar</h2>
+    <div class="f"><label for="pIn">Número do protocolo</label><input id="pIn" placeholder="CH-2026-XXXXX" autocapitalize="characters"></div>
+    <button class="btn" id="buscar" type="button">Consultar</button>
+    <div class="erro" id="erroA" hidden></div>
+  </div>
+  <div class="card" id="res" hidden></div>
+</section>
+
+<footer>Ponte Representações · Roraima<br>Em caso de urgência, fale também com seu vendedor.</footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+"use strict";
+firebase.initializeApp({apiKey:"AIzaSyCTjE53vhBz9sQrD_6e_6t0fQjkQciwvZU",authDomain:"ponte-hub.firebaseapp.com",projectId:"ponte-hub",storageBucket:"ponte-hub.firebasestorage.app",messagingSenderId:"591701694553",appId:"1:591701694553:web:92f941ca92c7c19ed3b948"});
+var db=firebase.firestore();
+var COLECAO="chamadosClientes", CLOUD="fsilapsf", PRESET="ponte-hub-produtos", MAX_FOTOS=12;
+var $=function(id){return document.getElementById(id)};
+var fotosR=[], fotosF=[];   // {file, url(preview)}
+
+function show(v){["vNovo","vOk","vAcomp"].forEach(function(x){$(x).hidden=(x!==v)});
+  $("tabNovo").classList.toggle("on",v!=="vAcomp");$("tabAcomp").classList.toggle("on",v==="vAcomp");window.scrollTo(0,0)}
+$("tabNovo").onclick=function(){show("vNovo")};
+$("tabAcomp").onclick=function(){show("vAcomp")};
+$("outro").onclick=function(){show("vNovo")};
+
+// ---- máscaras / validações
+function soDig(s){return String(s||"").replace(/\D/g,"")}
+function cnpjOk(c){c=soDig(c);if(c.length!==14||/^(\d)\1+$/.test(c))return false;
+  function dv(b,n){var s=0,p=n-7;for(var i=0;i<n;i++){s+=+b[i]*p--;if(p<2)p=9}var r=s%11;return r<2?0:11-r}
+  return dv(c,12)==c[12]&&dv(c,13)==c[13]}
+$("cnpj").addEventListener("input",function(){var d=soDig(this.value).slice(0,14),o=d;
+  if(d.length>12)o=d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{0,2}).*/,"$1.$2.$3/$4-$5");
+  else if(d.length>8)o=d.replace(/^(\d{2})(\d{3})(\d{3})(\d{0,4}).*/,"$1.$2.$3/$4");
+  else if(d.length>5)o=d.replace(/^(\d{2})(\d{3})(\d{0,3}).*/,"$1.$2.$3");
+  else if(d.length>2)o=d.replace(/^(\d{2})(\d{0,3}).*/,"$1.$2");this.value=o});
+var TIPOS_POS={troca:"Avaria da área de troca",defeito:"Produto testado com defeito",interna:"Avaria interna (loja/depósito)"};
+var DICAS_POS={troca:"Área de troca: informe a nota de compra (se tiver) e descreva de onde veio o produto danificado (devolução de consumidor, dano no depósito ou na loja, vencido…).",defeito:"Produto testado: diga qual teste foi feito (ex.: ligado na tomada, não acende, não esquenta) e envie foto ou vídeo curto do defeito, se possível.",interna:"Avaria interna: explique como e onde o produto foi danificado dentro da loja ou do depósito (queda, umidade, manuseio…)."};
+function isTroca(){return !!TIPOS_POS[$("tipo").value]}
+$("tipo").addEventListener("change",function(){var t=isTroca();$("blocoRessalva").hidden=t;$("trocaHint").hidden=!t;$("trocaHint").textContent=t?(DICAS_POS[$("tipo").value]+" Não é preciso ressalva no verso da nota."):"";
+  $("lbR").innerHTML=t?'Foto da nota, etiqueta ou do defeito <span class="hint" style="display:inline">(se tiver)</span>':'Foto da ressalva (verso da NF / CT-e) <span class="req">*</span>';
+  $("dropRs").textContent=t?"Nota fiscal, etiqueta, código do produto ou o defeito":"Verso da nota com a ressalva escrita à mão"});
+$("ressalva").addEventListener("change",function(){$("ressalvaHint").hidden=this.value!=="nao"});
+
+// ---- itens
+function addItem(v){v=v||{};var d=document.createElement("div");d.className="item";
+  d.innerHTML='<input class="i-d" placeholder="Produto (código ou descrição)"><input class="i-q" inputmode="numeric" placeholder="Qtd."><input class="i-o obs" placeholder="Obs. (opcional)"><button type="button" title="Remover">✕</button>';
+  d.querySelector("button").onclick=function(){if($("itens").children.length>1)d.remove();else{d.querySelectorAll("input").forEach(function(i){i.value=""})}};
+  $("itens").appendChild(d)}
+$("addItem").onclick=function(){addItem()};addItem();
+
+// ---- fotos
+function renderThumbs(lista,box){box.innerHTML="";lista.forEach(function(f,i){var d=document.createElement("div");d.className="th";
+  var im=document.createElement("img");im.src=f.url;im.alt="";var b=document.createElement("button");b.type="button";b.textContent="✕";b.title="Remover";
+  b.onclick=function(){URL.revokeObjectURL(f.url);lista.splice(i,1);renderThumbs(lista,box)};d.appendChild(im);d.appendChild(b);box.appendChild(d)})}
+function addFotos(files,lista,box){var arr=Array.prototype.slice.call(files||[]);
+  arr.forEach(function(f){if(fotosR.length+fotosF.length>=MAX_FOTOS)return;if(!/^image\//.test(f.type)&&!/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name))return;
+    lista.push({file:f,url:URL.createObjectURL(f)})});renderThumbs(lista,box)}
+$("dropR").onclick=function(){$("fileR").click()};$("dropF").onclick=function(){$("fileF").click()};
+$("fileR").onchange=function(){addFotos(this.files,fotosR,$("thR"));this.value=""};
+$("fileF").onchange=function(){addFotos(this.files,fotosF,$("thF"));this.value=""};
+
+function reduzir(file){return new Promise(function(ok){
+  var fim=function(b){ok(b||file)};
+  try{var u=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){var M=1600,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,M/Math.max(w,h));
+      var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);c.toBlob(fim,"image/jpeg",.82)};
+    im.onerror=function(){URL.revokeObjectURL(u);fim(null)};im.src=u}catch(e){fim(null)}})}
+async function subir(file,tent){
+  var blob=await reduzir(file);
+  var fd=new FormData();fd.append("file",blob,(file.name||"foto").replace(/\.[^.]+$/,"")+".jpg");fd.append("upload_preset",PRESET);fd.append("tags","chamado-cliente");
+  var r=await fetch("https://api.cloudinary.com/v1_1/"+CLOUD+"/image/upload",{method:"POST",body:fd});
+  var j=await r.json().catch(function(){return{}});
+  if(!r.ok||!j.secure_url){if((tent||0)<1)return subir(file,1);throw new Error((j.error&&j.error.message)||"Falha no envio da foto")}
+  return j.secure_url}
+
+// ---- protocolo
+function novoProtocolo(){var A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="";var b=new Uint8Array(5);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*256}}).getRandomValues(b);
+  for(var i=0;i<5;i++)s+=A[b[i]%A.length];return "CH-"+new Date().getFullYear()+"-"+s}
+function erro(msg,id){var e=$(id||"erro");e.textContent=msg;e.hidden=!msg;if(msg)e.scrollIntoView({behavior:"smooth",block:"center"})}
+
+$("frm").addEventListener("submit",async function(ev){ev.preventDefault();erro("");
+  if($("hp").value)return;
+  var nome=$("nome").value.trim(),cnpj=soDig($("cnpj").value),resp=$("resp").value.trim(),tel=soDig($("tel").value),
+      tipo=TIPOS_POS[$("tipo").value]||($("tipo").value==="outro"?"Outra situação":$("tipo").value),nf=$("nf").value.trim(),rel=$("relato").value.trim(),res=$("ressalva").value;
+  if(!nome||!resp)return erro("Informe o nome da empresa e o seu nome.");
+  if(!cnpjOk(cnpj))return erro("CNPJ inválido. Confira os 14 números.");
+  if(tel.length<10)return erro("Informe um WhatsApp ou telefone com DDD.");
+  if(!$("tipo").value)return erro("Selecione o tipo da ocorrência.");
+  if(!nf)return erro("Informe o número da nota fiscal.");
+  var troca=isTroca();
+  if(!res&&!troca)return erro("Diga se escreveu a ressalva no verso da NF/CT-e.");
+  if(!rel)return erro("Descreva o que aconteceu.");
+  if(!fotosR.length&&!troca)return erro("Envie a foto do verso da NF/CT-e (ressalva). Se não escreveu a ressalva, fotografe o verso da nota mesmo assim.");
+  if(!fotosF.length)return erro("Envie ao menos uma foto da avaria ou da mercadoria.");
+  var itens=[].slice.call(document.querySelectorAll("#itens .item")).map(function(r){return{produto:r.querySelector(".i-d").value.trim(),qtd:r.querySelector(".i-q").value.trim(),obs:r.querySelector(".i-o").value.trim()}}).filter(function(i){return i.produto||i.qtd});
+  var btn=$("enviar");btn.disabled=true;btn.textContent="Enviando…";$("progBox").hidden=false;
+  var total=fotosR.length+fotosF.length,feitas=0;
+  function prog(){$("progBar").style.width=Math.round(feitas/(total+1)*100)+"%";$("progTxt").textContent=feitas<total?("Enviando foto "+(feitas+1)+" de "+total+"…"):"Gravando o chamado…"}
+  try{
+    prog();var urlsR=[],urlsF=[];
+    for(var i=0;i<fotosR.length;i++){urlsR.push(await subir(fotosR[i].file));feitas++;prog()}
+    for(var j=0;j<fotosF.length;j++){urlsF.push(await subir(fotosF[j].file));feitas++;prog()}
+    var proto,tent=0;
+    do{proto=novoProtocolo();var ex=await db.collection(COLECAO).doc(proto).get();if(!ex.exists)break;tent++}while(tent<5);
+    var agora=new Date().toISOString();
+    await db.collection(COLECAO).doc(proto).set({
+      protocolo:proto,criadoEm:agora,atualizadoEm:agora,status:"Novo",resposta:"",
+      empresa:nome,cnpj:cnpj,responsavel:resp,telefone:tel,email:$("email").value.trim(),
+      tipo:tipo,numeroNF:nf,dataRecebimento:$("dataRec").value||"",transportadora:$("transp").value.trim(),
+      ressalvaNoVerso:res==="sim",areaTroca:$("tipo").value==="troca",posRecebimento:troca,tipoCodigo:$("tipo").value,itens:itens,relato:rel,fotosRessalva:urlsR,fotos:urlsF,
+      origem:"link-cliente",agente:(navigator.userAgent||"").slice(0,160)
+    });
+    try{localStorage.setItem("ponte-ultimo-chamado",proto)}catch(e){}
+    $("protoOk").textContent=proto;$("progBox").hidden=true;show("vOk");
+    $("frm").reset();fotosR=[];fotosF=[];renderThumbs(fotosR,$("thR"));renderThumbs(fotosF,$("thF"));$("itens").innerHTML="";addItem();
+  }catch(e){console.error(e);$("progBox").hidden=true;erro("Não consegui enviar agora. Confira a internet e tente de novo — seus dados e fotos continuam na tela. ("+(e&&e.message?e.message:"erro")+")")}
+  finally{btn.disabled=false;btn.textContent="Enviar chamado"}
+});
+$("copiar").onclick=function(){var t=$("protoOk").textContent;var b=this;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copiado ✓"}).catch(function(){b.textContent="Anote: "+t})};
+$("acompOk").onclick=function(){$("pIn").value=$("protoOk").textContent;show("vAcomp");consultar()};
+
+// ---- acompanhar
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function cls(s){return s==="Resolvido"?"c-Res":s==="Recusado"?"c-Rec":s==="Em análise"?"c-Em":"c-Novo"}
+function fmt(iso){try{return new Date(iso).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}catch(e){return iso||""}}
+async function consultar(){erro("","erroA");$("res").hidden=true;
+  var p=$("pIn").value.trim().toUpperCase();if(!/^CH-\d{4}-[A-Z0-9]{5}$/.test(p))return erro("Digite o protocolo completo, como CH-2026-ABCDE.","erroA");
+  $("buscar").disabled=true;$("buscar").textContent="Consultando…";
+  try{var d=await db.collection(COLECAO).doc(p).get();
+    if(!d.exists){erro("Protocolo não encontrado. Confira as letras e números.","erroA");return}
+    var c=d.data(),st=c.status||"Novo";
+    $("res").innerHTML='<h2>Protocolo '+esc(p)+'</h2><p style="margin:0 0 8px"><span class="chip '+cls(st)+'">'+esc(st)+'</span></p>'+
+      '<div class="linha"><span>Aberto em</span><span>'+esc(fmt(c.criadoEm))+'</span></div>'+
+      '<div class="linha"><span>Tipo</span><span>'+esc(c.tipo)+'</span></div>'+
+      '<div class="linha"><span>Nota fiscal</span><span>'+esc(c.numeroNF)+'</span></div>'+
+      (c.atualizadoEm&&c.atualizadoEm!==c.criadoEm?'<div class="linha"><span>Última atualização</span><span>'+esc(fmt(c.atualizadoEm))+'</span></div>':'')+
+      (c.resposta?'<div class="resp"><b>Resposta da Ponte:</b>\n'+esc(c.resposta)+'</div>':'<p class="hint" style="margin-top:12px">Recebemos seu chamado e vamos analisar. Assim que houver uma resposta, ela aparece aqui.</p>');
+    $("res").hidden=false
+  }catch(e){erro("Não consegui consultar agora. Tente novamente em instantes.","erroA")}
+  finally{$("buscar").disabled=false;$("buscar").textContent="Consultar"}}
+$("buscar").onclick=consultar;
+
+var q=new URLSearchParams(location.search).get("p");
+if(q){$("pIn").value=q;show("vAcomp");consultar()}
+else{try{var u=localStorage.getItem("ponte-ultimo-chamado");if(u)$("pIn").value=u}catch(e){}}
+})();
+</script>
+</body>
+</html>

@@ -41,6 +41,7 @@ textarea{min-height:110px;resize:vertical}
 .drop{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mut);cursor:pointer;font-size:14px}
 .drop:hover{border-color:var(--az)}
 .drop strong{display:block;color:var(--ink);margin-bottom:2px}
+.doc{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px}.doc span{flex:1;word-break:break-all}.doc button{border:none;background:none;color:var(--mut);cursor:pointer;font-size:16px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:10px}
 .th{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0003}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
@@ -137,6 +138,13 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
       <div class="thumbs" id="thF"></div>
       <div class="hint">Até 12 fotos no total. Elas são reduzidas automaticamente antes do envio.</div>
     </div>
+    <div class="f">
+      <label>Documentos em PDF ou Excel <span class="hint" style="display:inline">(opcional)</span></label>
+      <div class="drop" id="dropD"><strong>📎 Anexar PDF ou planilha</strong>Nota em PDF, planilha de itens faltantes ou avariados, laudo…</div>
+      <input type="file" id="fileD" accept=".pdf,.xls,.xlsx,.csv,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" multiple hidden>
+      <div id="listD"></div>
+      <div class="hint">Até 5 arquivos de 10 MB cada.</div>
+    </div>
   </div>
 
   <div class="erro" id="erro" hidden></div>
@@ -179,7 +187,7 @@ firebase.initializeApp({apiKey:"AIzaSyCTjE53vhBz9sQrD_6e_6t0fQjkQciwvZU",authDom
 var db=firebase.firestore();
 var COLECAO="chamadosClientes", CLOUD="fsilapsf", PRESET="ponte-hub-produtos", MAX_FOTOS=12;
 var $=function(id){return document.getElementById(id)};
-var fotosR=[], fotosF=[];   // {file, url(preview)}
+var fotosR=[], fotosF=[], docs=[];   // {file, url(preview)}
 
 function show(v){["vNovo","vOk","vAcomp"].forEach(function(x){$(x).hidden=(x!==v)});
   $("tabNovo").classList.toggle("on",v!=="vAcomp");$("tabAcomp").classList.toggle("on",v==="vAcomp");window.scrollTo(0,0)}
@@ -223,6 +231,24 @@ $("dropR").onclick=function(){$("fileR").click()};$("dropF").onclick=function(){
 $("fileR").onchange=function(){addFotos(this.files,fotosR,$("thR"));this.value=""};
 $("fileF").onchange=function(){addFotos(this.files,fotosF,$("thF"));this.value=""};
 
+var EXT_DOC=/\.(pdf|xlsx?|csv)$/i, MAX_DOCS=5, MAX_DOC_MB=10;
+function renderDocs(){var b=$("listD");b.innerHTML="";docs.forEach(function(f,i){var d=document.createElement("div");d.className="doc";
+  var t=document.createElement("span");t.textContent=(/\.pdf$/i.test(f.name)?"📄 ":"📊 ")+f.name+" ("+(f.size/1048576).toFixed(1)+" MB)";var x=document.createElement("button");x.type="button";x.textContent="✕";x.title="Remover";
+  x.onclick=function(){docs.splice(i,1);renderDocs()};d.appendChild(t);d.appendChild(x);b.appendChild(d)})}
+$("dropD").onclick=function(){$("fileD").click()};
+$("fileD").onchange=function(){var rej=[];[].slice.call(this.files||[]).forEach(function(f){
+  if(!EXT_DOC.test(f.name)){rej.push(f.name+" (só PDF ou Excel)");return}
+  if(f.size>MAX_DOC_MB*1048576){rej.push(f.name+" (maior que "+MAX_DOC_MB+" MB)");return}
+  if(docs.length>=MAX_DOCS){rej.push(f.name+" (limite de "+MAX_DOCS+" arquivos)");return}
+  docs.push(f)});this.value="";renderDocs();erro(rej.length?"Não anexei: "+rej.join("; "):"")};
+async function subirDoc(file){
+  var fd,r,j,ext=(file.name.match(/\.([^.]+)$/)||[])[1]||"";
+  async function envia(f,nome){fd=new FormData();fd.append("file",f,nome);fd.append("upload_preset",PRESET);fd.append("tags","chamado-cliente");
+    r=await fetch("https://api.cloudinary.com/v1_1/"+CLOUD+"/raw/upload",{method:"POST",body:fd});j=await r.json().catch(function(){return{}});return r.ok&&j.secure_url}
+  // PDF: o Cloudinary não entrega .pdf desta conta, então vai com extensão .dat e o Hub baixa com o nome certo.
+  if(!/^pdf$/i.test(ext)&&await envia(file,file.name))return j.secure_url;
+  if(await envia(file,file.name.replace(/\.[^.]+$/,"")+"."+(ext||"x")+".dat"))return j.secure_url;
+  throw new Error((j.error&&j.error.message)||"Falha no envio do arquivo")}
 function reduzir(file){return new Promise(function(ok){
   var fim=function(b){ok(b||file)};
   try{var u=URL.createObjectURL(file),im=new Image();
@@ -259,12 +285,14 @@ $("frm").addEventListener("submit",async function(ev){ev.preventDefault();erro("
   if(!fotosF.length)return erro("Envie ao menos uma foto da avaria ou da mercadoria.");
   var itens=[].slice.call(document.querySelectorAll("#itens .item")).map(function(r){return{produto:r.querySelector(".i-d").value.trim(),qtd:r.querySelector(".i-q").value.trim(),obs:r.querySelector(".i-o").value.trim()}}).filter(function(i){return i.produto||i.qtd});
   var btn=$("enviar");btn.disabled=true;btn.textContent="Enviando…";$("progBox").hidden=false;
-  var total=fotosR.length+fotosF.length,feitas=0;
+  var total=fotosR.length+fotosF.length+docs.length,feitas=0;
   function prog(){$("progBar").style.width=Math.round(feitas/(total+1)*100)+"%";$("progTxt").textContent=feitas<total?("Enviando foto "+(feitas+1)+" de "+total+"…"):"Gravando o chamado…"}
   try{
     prog();var urlsR=[],urlsF=[];
     for(var i=0;i<fotosR.length;i++){urlsR.push(await subir(fotosR[i].file));feitas++;prog()}
     for(var j=0;j<fotosF.length;j++){urlsF.push(await subir(fotosF[j].file));feitas++;prog()}
+    var urlsD=[];
+    for(var k=0;k<docs.length;k++){var uD=await subirDoc(docs[k]);urlsD.push({nome:docs[k].name,url:uD,tipo:/\.pdf$/i.test(docs[k].name)?"pdf":"excel",tamanho:docs[k].size});feitas++;prog()}
     var proto,tent=0;
     do{proto=novoProtocolo();var ex=await db.collection(COLECAO).doc(proto).get();if(!ex.exists)break;tent++}while(tent<5);
     var agora=new Date().toISOString();
@@ -272,12 +300,12 @@ $("frm").addEventListener("submit",async function(ev){ev.preventDefault();erro("
       protocolo:proto,criadoEm:agora,atualizadoEm:agora,status:"Novo",resposta:"",
       empresa:nome,cnpj:cnpj,responsavel:resp,telefone:tel,email:$("email").value.trim(),
       tipo:tipo,numeroNF:nf,dataRecebimento:$("dataRec").value||"",transportadora:$("transp").value.trim(),
-      ressalvaNoVerso:res==="sim",areaTroca:$("tipo").value==="troca",posRecebimento:troca,tipoCodigo:$("tipo").value,itens:itens,relato:rel,fotosRessalva:urlsR,fotos:urlsF,
+      ressalvaNoVerso:res==="sim",areaTroca:$("tipo").value==="troca",posRecebimento:troca,tipoCodigo:$("tipo").value,itens:itens,relato:rel,fotosRessalva:urlsR,fotos:urlsF,documentos:urlsD,
       origem:"link-cliente",agente:(navigator.userAgent||"").slice(0,160)
     });
     try{localStorage.setItem("ponte-ultimo-chamado",proto)}catch(e){}
     $("protoOk").textContent=proto;$("progBox").hidden=true;show("vOk");
-    $("frm").reset();fotosR=[];fotosF=[];renderThumbs(fotosR,$("thR"));renderThumbs(fotosF,$("thF"));$("itens").innerHTML="";addItem();
+    $("frm").reset();fotosR=[];fotosF=[];docs=[];renderDocs();renderThumbs(fotosR,$("thR"));renderThumbs(fotosF,$("thF"));$("itens").innerHTML="";addItem();
   }catch(e){console.error(e);$("progBox").hidden=true;erro("Não consegui enviar agora. Confira a internet e tente de novo — seus dados e fotos continuam na tela. ("+(e&&e.message?e.message:"erro")+")")}
   finally{btn.disabled=false;btn.textContent="Enviar chamado"}
 });

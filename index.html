@@ -625,7 +625,7 @@ const {
 } = React;
 
 // ---------- Brand tokens ----------
-const APP_VERSAO = "1.9.74";
+const APP_VERSAO = "1.9.75";
 const NOVIDADES_KEY = `ponte-hub-novidades-visto-v${APP_VERSAO}`;
 const APP_CHECK_URL = "https://raw.githubusercontent.com/PonteRepresentacoes/ponte-hub/main/index.html";
 const NAVY = "#0B1220";
@@ -34795,7 +34795,7 @@ h1{font-size:18px;margin:0 0 3px}.sub{font-size:11px;color:#64748B}h2{font-size:
 .resumo{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 6px}.resumo div{font-size:10px;color:#64748B}.resumo b{display:block;font-size:14px;color:#0F172A;margin-top:2px}
 table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:4px}th{text-align:left;background:#F1F5F9;padding:5px;border-bottom:2px solid #CBD5E1;font-size:9px;text-transform:uppercase}
 td{padding:5px;border-bottom:1px solid #E2E8F0}.n{text-align:right;white-space:nowrap}.nw{white-space:nowrap}tfoot td{font-weight:bold;background:#F8FAFC;border-top:2px solid #CBD5E1}
-.obs{margin-top:16px;padding-top:8px;border-top:1px solid #CBD5E1;font-size:10px;color:#475569;line-height:1.5}.rod{margin-top:6px;text-align:center;font-size:9px;color:#94A3B8}
+.obs{margin-top:16px;padding-top:8px;border-top:1px solid #CBD5E1;font-size:10px;color:#B91C1C;font-weight:bold;line-height:1.5}.rod{margin-top:6px;text-align:center;font-size:9px;color:#94A3B8}
 @page{size:A4 landscape;margin:10mm}@media print{body{padding:0}}
 </style></head><body>
 <div class="cab"><div><h1>Relatório de comissões</h1><div class="sub">${esc(filtros)}</div></div><div style="text-align:right" class="sub"><b style="display:block;font-size:13px;color:#0F172A">Ponte Representações</b>Emitido em ${new Date().toLocaleDateString("pt-BR")}</div></div>
@@ -35005,10 +35005,11 @@ ${blocos}
     l: l
   })))), /*#__PURE__*/React.createElement("p", {
     "data-testid": "obs-rodape-comissoes",
-    className: "text-[11px] text-slate-500 leading-relaxed",
+    className: "text-[11px] font-semibold leading-relaxed",
     style: {
       borderTop: "1px solid " + LINE,
-      paddingTop: 8
+      paddingTop: 8,
+      color: "#DC2626"
     }
   }, OBS_REPASSE_VENDEDOR));
 }

@@ -625,7 +625,7 @@ const {
 } = React;
 
 // ---------- Brand tokens ----------
-const APP_VERSAO = "1.9.73";
+const APP_VERSAO = "1.9.74";
 const NOVIDADES_KEY = `ponte-hub-novidades-visto-v${APP_VERSAO}`;
 const APP_CHECK_URL = "https://raw.githubusercontent.com/PonteRepresentacoes/ponte-hub/main/index.html";
 const NAVY = "#0B1220";
@@ -34529,6 +34529,9 @@ function Comissoes({
 }) {
   const [preview, setPreview] = useState([]);
   const [msg, setMsg] = useState("");
+  const [relMes, setRelMes] = useState("");
+  const [relVendedor, setRelVendedor] = useState("");
+  const [relRep, setRelRep] = useState("");
 
   // Converte linhas brutas do PDF de comissão em lançamentos calculados
   const parsePdfComissaoLinhas = linhas => {
@@ -34756,6 +34759,64 @@ function Comissoes({
     setPreview([]);
     setMsg(`Lançado no financeiro${novasContasPagar.length > 0 ? `, no fluxo de caixa e em ${novasContasPagar.length} conta(s) a pagar` : " e no fluxo de caixa"} com sucesso.`);
   };
+  const mesesRel = [...new Set(lancamentos.map(l => String(l.dataReferencia || "").slice(0, 7)).filter(Boolean))].sort().reverse();
+  const repsRel = [...new Set(lancamentos.map(l => l.representada).filter(Boolean))].sort();
+  const vendsRel = [...new Set(lancamentos.map(l => l.vendedorNome).filter(Boolean))].sort();
+  const gerarRelatorioPdf = () => {
+    const esc = v => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const lista = lancamentos.filter(l => (!relMes || String(l.dataReferencia || "").slice(0, 7) === relMes) && (!relVendedor || l.vendedorNome === relVendedor) && (!relRep || l.representada === relRep)).slice().sort((x, y) => String(x.vendedorNome).localeCompare(String(y.vendedorNome)) || String(x.dataReferencia || "").localeCompare(String(y.dataReferencia || "")) || String(x.cliente).localeCompare(String(y.cliente)));
+    if (!lista.length) {
+      alert("Não há lançamentos de comissão para esse filtro.");
+      return;
+    }
+    const soma = arr => ({
+      bruto: arr.reduce((t, l) => t + (Number(l.valorBruto) || 0), 0),
+      imposto: arr.reduce((t, l) => t + (Number(l.imposto) || 0), 0),
+      base: arr.reduce((t, l) => t + (Number(l.base) || 0), 0),
+      repasse: arr.reduce((t, l) => t + (Number(l.repasse) || 0), 0),
+      ponte: arr.reduce((t, l) => t + (Number(l.ficaComPonte) || 0), 0)
+    });
+    const grupos = {};
+    lista.forEach(l => {
+      (grupos[l.vendedorNome || "Sem vínculo (100% Ponte)"] = grupos[l.vendedorNome || "Sem vínculo (100% Ponte)"] || []).push(l);
+    });
+    const dBR = iso => iso ? String(iso).slice(0, 10).split("-").reverse().join("/") : "—";
+    const tot = soma(lista);
+    const blocos = Object.entries(grupos).map(([nome, arr]) => {
+      const t = soma(arr);
+      return `<h2>${esc(nome)}</h2><table><thead><tr><th>Data</th><th>Cliente</th><th>Representada</th><th class="n">Comissão bruta</th><th class="n">Imposto</th><th class="n">Base</th><th class="n">%</th><th class="n">Repasse</th><th class="n">Fica com a Ponte</th></tr></thead><tbody>${arr.map(l => `<tr><td class="nw">${dBR(l.dataReferencia)}</td><td>${esc(l.cliente)}</td><td>${esc(l.representada)}</td><td class="n">${esc(brl(l.valorBruto))}</td><td class="n">${esc(brl(l.imposto))}</td><td class="n">${esc(brl(l.base))}</td><td class="n">${Number(l.percentual) || 0}%</td><td class="n">${esc(brl(l.repasse))}</td><td class="n">${esc(brl(l.ficaComPonte))}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="3">Subtotal — ${esc(nome)}</td><td class="n">${esc(brl(t.bruto))}</td><td class="n">${esc(brl(t.imposto))}</td><td class="n">${esc(brl(t.base))}</td><td></td><td class="n">${esc(brl(t.repasse))}</td><td class="n">${esc(brl(t.ponte))}</td></tr></tfoot></table>`;
+    }).join("");
+    const periodo = relMes ? relMes.split("-").reverse().join("/") : "Todo o histórico";
+    const filtros = [`Período: ${periodo}`, `Vendedor: ${relVendedor || "todos"}`, `Representada: ${relRep || "todas"}`].join(" · ");
+    const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8" /><title>Relatório de comissões — ${esc(periodo)}</title><style>
+*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#0F172A;margin:0;padding:18px;font-size:11px}
+.cab{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1D4ED8;padding-bottom:10px;margin-bottom:12px}
+h1{font-size:18px;margin:0 0 3px}.sub{font-size:11px;color:#64748B}h2{font-size:13px;margin:16px 0 6px;color:#1D4ED8}
+.resumo{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 6px}.resumo div{font-size:10px;color:#64748B}.resumo b{display:block;font-size:14px;color:#0F172A;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:4px}th{text-align:left;background:#F1F5F9;padding:5px;border-bottom:2px solid #CBD5E1;font-size:9px;text-transform:uppercase}
+td{padding:5px;border-bottom:1px solid #E2E8F0}.n{text-align:right;white-space:nowrap}.nw{white-space:nowrap}tfoot td{font-weight:bold;background:#F8FAFC;border-top:2px solid #CBD5E1}
+.obs{margin-top:16px;padding-top:8px;border-top:1px solid #CBD5E1;font-size:10px;color:#475569;line-height:1.5}.rod{margin-top:6px;text-align:center;font-size:9px;color:#94A3B8}
+@page{size:A4 landscape;margin:10mm}@media print{body{padding:0}}
+</style></head><body>
+<div class="cab"><div><h1>Relatório de comissões</h1><div class="sub">${esc(filtros)}</div></div><div style="text-align:right" class="sub"><b style="display:block;font-size:13px;color:#0F172A">Ponte Representações</b>Emitido em ${new Date().toLocaleDateString("pt-BR")}</div></div>
+<div class="resumo"><div>Lançamentos<b>${lista.length}</b></div><div>Comissão bruta<b>${esc(brl(tot.bruto))}</b></div><div>Imposto<b>${esc(brl(tot.imposto))}</b></div><div>Base (líquido)<b>${esc(brl(tot.base))}</b></div><div>Repasse aos vendedores<b>${esc(brl(tot.repasse))}</b></div><div>Fica com a Ponte<b>${esc(brl(tot.ponte))}</b></div></div>
+${blocos}
+<div class="obs">${esc(OBS_REPASSE_VENDEDOR)}</div>
+<div class="rod">Ponte Representações · Representante Carlos Filho</div>
+</body></html>`;
+    const w = window.open("", "_blank");
+    if (!w) {
+      alert("Habilite pop-ups no navegador para gerar o PDF.");
+      return;
+    }
+    w.document.write(html);
+    w.document.close();
+    setTimeout(() => {
+      try {
+        w.print();
+      } catch (e) {}
+    }, 500);
+  };
   const exportCSV = () => {
     const header = "Data,Cliente,Vendedor,Representada,Bruto,Imposto,Base,Percentual,Repasse,FicaComPonte\n";
     const body = lancamentos.map(l => [l.dataReferencia || "", l.cliente, l.vendedorNome, l.representada, l.valorBruto, l.imposto, l.base, l.percentual, l.repasse, l.ficaComPonte].map(v => `"${v}"`).join(",")).join("\n");
@@ -34870,6 +34931,52 @@ function Comissoes({
     value: brl(totals.totalPonte),
     tone: "royal"
   })), /*#__PURE__*/React.createElement(Card, {
+    title: "Relatório em PDF",
+    subtitle: "Escolha o período e o vendedor, depois salve como PDF na janela de impressão"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 md:grid-cols-4 gap-3 items-end",
+    "data-testid": "relatorio-comissoes"
+  }, /*#__PURE__*/React.createElement("label", {
+    className: "text-xs font-semibold"
+  }, "Período", /*#__PURE__*/React.createElement("select", {
+    value: relMes,
+    onChange: e => setRelMes(e.target.value),
+    className: "w-full border rounded-md px-3 py-2 text-sm mt-1"
+  }, /*#__PURE__*/React.createElement("option", {
+    value: ""
+  }, "Todo o histórico"), mesesRel.map(m => /*#__PURE__*/React.createElement("option", {
+    key: m,
+    value: m
+  }, m.split("-").reverse().join("/"))))), /*#__PURE__*/React.createElement("label", {
+    className: "text-xs font-semibold"
+  }, "Vendedor", /*#__PURE__*/React.createElement("select", {
+    value: relVendedor,
+    onChange: e => setRelVendedor(e.target.value),
+    className: "w-full border rounded-md px-3 py-2 text-sm mt-1"
+  }, /*#__PURE__*/React.createElement("option", {
+    value: ""
+  }, "Todos"), vendsRel.map(v => /*#__PURE__*/React.createElement("option", {
+    key: v,
+    value: v
+  }, v)))), /*#__PURE__*/React.createElement("label", {
+    className: "text-xs font-semibold"
+  }, "Representada", /*#__PURE__*/React.createElement("select", {
+    value: relRep,
+    onChange: e => setRelRep(e.target.value),
+    className: "w-full border rounded-md px-3 py-2 text-sm mt-1"
+  }, /*#__PURE__*/React.createElement("option", {
+    value: ""
+  }, "Todas"), repsRel.map(r => /*#__PURE__*/React.createElement("option", {
+    key: r,
+    value: r
+  }, r)))), /*#__PURE__*/React.createElement("button", {
+    onClick: gerarRelatorioPdf,
+    disabled: lancamentos.length === 0,
+    className: "text-white text-xs font-bold uppercase px-4 py-2.5 rounded-md disabled:opacity-40",
+    style: {
+      background: ROYAL
+    }
+  }, "Gerar relatório PDF"))), /*#__PURE__*/React.createElement(Card, {
     title: `Histórico de comissões (${lancamentos.length})`
   }, lancamentos.length > 0 &&
   /*#__PURE__*/

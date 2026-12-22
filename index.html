@@ -625,7 +625,7 @@ const {
 } = React;
 
 // ---------- Brand tokens ----------
-const APP_VERSAO = "1.9.71";
+const APP_VERSAO = "1.9.72";
 const NOVIDADES_KEY = `ponte-hub-novidades-visto-v${APP_VERSAO}`;
 const APP_CHECK_URL = "https://raw.githubusercontent.com/PonteRepresentacoes/ponte-hub/main/index.html";
 const NAVY = "#0B1220";
@@ -1783,7 +1783,15 @@ function PonteHub({
     return a;
   }, 0);
   const findVendedorByCliente = (nomeCliente, representada) => {
-    const c = clientes.find(c => norm(c.nome) === norm(nomeCliente));
+    // O relatorio da fabrica traz a razao social ("... LTDA"); no Hub o cliente pode estar so pelo nome curto
+    const nc = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\b(ltda|epp|eireli|me|s a|sa|cia|comercio|com)\b/g, " ").replace(/\s+/g, " ").trim();
+    const alvo = nc(nomeCliente);
+    const nomesDe = c => [c.nome, c.razaoSocial, c.fantasia].map(nc).filter(Boolean);
+    let c = clientes.find(c => norm(c.nome) === norm(nomeCliente)) || clientes.find(c => nomesDe(c).includes(alvo));
+    if (!c && alvo.length >= 8) {
+      const cand = clientes.filter(c => nomesDe(c).some(n => n.length >= 8 && (n.startsWith(alvo) || alvo.startsWith(n))));
+      if (cand.length === 1) c = cand[0];
+    }
     const vid = ponteVendedorIdDoCliente(c, representada);
     if (!vid) return null;
     return vendedores.find(v => v.id === vid) || null;

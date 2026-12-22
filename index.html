@@ -625,7 +625,7 @@ const {
 } = React;
 
 // ---------- Brand tokens ----------
-const APP_VERSAO = "1.9.75";
+const APP_VERSAO = "1.9.76";
 const NOVIDADES_KEY = `ponte-hub-novidades-visto-v${APP_VERSAO}`;
 const APP_CHECK_URL = "https://raw.githubusercontent.com/PonteRepresentacoes/ponte-hub/main/index.html";
 const NAVY = "#0B1220";
@@ -34599,6 +34599,37 @@ function Comissoes({
     return resultados;
   };
 
+  // Evita lancar duas vezes o mesmo relatorio: ignora o que ja esta no historico (mesmo cliente, valor, data e representada)
+  const semDuplicados = calc => {
+    const chave = l => [norm(l.cliente), Number(l.valorBruto).toFixed(2), l.dataReferencia || "", norm(l.representada)].join("|");
+    const existentes = {};
+    lancamentos.forEach(l => {
+      existentes[chave(l)] = (existentes[chave(l)] || 0) + 1;
+    });
+    const novos = [];
+    calc.forEach(l => {
+      const k = chave(l);
+      if (existentes[k] > 0) existentes[k]--;else novos.push(l);
+    });
+    return {
+      novos,
+      ignorados: calc.length - novos.length
+    };
+  };
+  const aplicarPreview = (calc, origem) => {
+    const {
+      novos,
+      ignorados
+    } = semDuplicados(calc);
+    setPreview(novos);
+    if (!novos.length) {
+      setMsg(`Atenção: os ${calc.length} lançamento(s) deste arquivo já estão no histórico — nada novo para confirmar.`);
+    } else if (ignorados > 0) {
+      setMsg(`Atenção: ${ignorados} lançamento(s) já estavam no histórico e foram ignorados. ${novos.length} novo(s) ${origem} — confira os valores antes de confirmar.`);
+    } else {
+      setMsg(`${novos.length} lançamento(s) ${origem} — confira os valores antes de confirmar.`);
+    }
+  };
   const processFile = e => {
     const file = e.target.files[0];
     if (!file) return;
@@ -34614,8 +34645,7 @@ function Comissoes({
             setMsg("Não encontrei comissões neste PDF. Verifique se é o relatório correto ou use Excel.");
             return;
           }
-          setPreview(calc);
-          setMsg(`${calc.length} lançamento(s) encontrados no PDF — confira os valores antes de confirmar.`);
+          aplicarPreview(calc, "encontrados no PDF");
         }).catch(err => setMsg("Erro ao ler PDF: " + (err.message || String(err))));
         e.target.value = "";
         return;
@@ -34651,8 +34681,7 @@ function Comissoes({
             ficaComPonte
           };
         });
-        setPreview(calc);
-        setMsg(`${calc.length} lançamento(s) prontos para confirmar.`);
+        aplicarPreview(calc, "prontos para confirmar");
       } catch (err) {
         setMsg("Não consegui ler o arquivo. Confira se é um .xlsx válido.");
       }
